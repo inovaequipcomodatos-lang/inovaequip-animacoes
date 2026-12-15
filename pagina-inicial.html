@@ -1272,15 +1272,24 @@ document.querySelectorAll('.modelos[role="group"]').forEach(function(g){
     aviso('Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.',false,url);});
 })();
 </script><script>
-// links internos (#proposta, #perguntas...): rola a página do Wix até o ponto, dentro deste bloco
-document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
-  var id=a.getAttribute('href').slice(1);var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return;
-  e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});
-  if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},700);}});
-// cabeçalho do Wix (outro bloco, mesma origem) pede para ir a um ponto da página
-function vaiPara(id){var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return false;el.scrollIntoView({behavior:'smooth',block:'start'});return true;}
+// Dentro do Wix o bloco não consegue rolar nem trocar a página sozinho: ele pede ao Wix
+// (código da página no Wix: mensagem {inovaequip:'rolar', y} e {inovaequip:'abrir', url})
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+function alvo(id){return id==='topo'?document.body.firstElementChild:document.getElementById(id);}
+function vaiPara(id){var el=alvo(id);if(!el)return false;
+  var y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-8);
+  avisaWix({inovaequip:'rolar',y:y});try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
+  if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},900);}
+  return true;}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href');
+  if(h.charAt(0)==='#'){if(vaiPara(h.slice(1)))e.preventDefault();return;}
+  if(/(^|\.)inovaequip\.com\.br$/.test(a.hostname)){e.preventDefault();avisaWix({inovaequip:'abrir',url:a.href});}});
+// o cabeçalho (outro bloco) pede para ir a um ponto da página
 try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
-try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1200);}}catch(_){}
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.inovaequip==='ir'&&d.id)vaiPara(d.id);});
+try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1500);}}catch(_){}
+try{var q=new URLSearchParams(location.search).get('ir');if(q)setTimeout(function(){vaiPara(q);},1500);}catch(_){}
 // perguntas: uma aberta por vez (a altura do bloco no Wix é fixa)
 document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#perguntas details[open]').forEach(function(o){if(o!==d)o.removeAttribute('open');});});});
 </script></body></html>

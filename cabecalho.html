@@ -363,9 +363,15 @@ header .wrap{padding:0 20px}
 </nav></div></header>
 <script>
 (function(){var canal=null;try{canal=new BroadcastChannel('inovaequip-menu');}catch(_){}
-document.addEventListener('click',function(e){var a=e.target.closest('a[data-ir]');if(!a)return;e.preventDefault();var id=a.getAttribute('data-ir'),feito=false;
-  function abre(){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}window.top.location.href=a.href;}
-  if(!canal){abre();return;}
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;e.preventDefault();
+  var id=a.getAttribute('data-ir');
+  if(!id){avisaWix({inovaequip:'abrir',url:a.href});return;}
+  var feito=false;
+  function abre(){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}
+    avisaWix({inovaequip:'abrir',url:a.href,ir:id});}
+  avisaWix({inovaequip:'ir',id:id});
+  if(!canal){setTimeout(abre,350);return;}
   canal.onmessage=function(m){if(m.data&&m.data.ok===id)feito=true;};
   canal.postMessage({ir:id});setTimeout(function(){if(!feito)abre();},350);});
 })();
