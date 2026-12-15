@@ -1,0 +1,64 @@
+# Gera os blocos das páginas de apoio (Quem somos e as outras do mesmo molde) a partir da prévia
+# aprovada (site-online/equipamentos/<pagina>.html): só o miolo da página; cabeçalho e rodapé ficam no Wix.
+# Uso: python3 _gera_apoio.py quem-somos [outra-pagina ...]
+import re, sys, pathlib
+AQUI = pathlib.Path(__file__).parent
+SITE = AQUI.parent / 'site-online' / 'equipamentos'
+
+W = 'https://www.inovaequip.com.br/'
+LINKS = {
+    'aluguel-de-eletrocardiografo.html': W + 'comodato-equipamentos-m%C3%A9dicos-eletrocardiograma',
+    'aluguel-de-eletroencefalografo.html': W + 'comodato-equipamentos-m%C3%A9dicos-eletroencefalograma',
+    'aluguel-de-espirometro.html': W + 'comodato-equipamentos-medicos-espirometria',
+    'aluguel-de-holter.html': W + 'comodato-equipamentos-m%C3%A9dicos-holter24horas',
+    'aluguel-de-mapa.html': W + 'comodato-equipamentos-m%C3%A9dico-mapa24hrs',
+    'condicoes-gerais.html': W + 'condi%C3%A7%C3%B5es-gerais',
+    'politica-de-calibracao.html': W + 'pol%C3%ADticas-de-calibra%C3%A7%C3%A3o',
+    'quem-somos.html': W + 'quem-somos',
+    '../blog/index.html': W + 'blog',
+    '../index.html': W,
+}
+
+EXTRA_CSS = '''
+html,body{overflow:hidden}
+.wa-float{display:none!important}
+'''
+
+SCRIPT = '''<script>
+// Dentro do Wix o bloco não troca a página sozinho: pede ao Wix ({inovaequip:'abrir', url}).
+// Link para um ponto da página inicial (#proposta): deixa o pedido guardado e a página inicial rola até lá.
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  if(!/(^|\\.)inovaequip\\.com\\.br$/.test(a.hostname))return;
+  e.preventDefault();
+  var id=(a.getAttribute('data-ir')||'');
+  if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
+  avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+avisaWix({inovaequip:'pronto'});
+</script>'''
+
+
+def gera(nome):
+    s = (SITE / (nome + '.html')).read_text()
+    css = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
+    ini = s.index('<main id="topo">') + len('<main id="topo">')
+    fim = s.index('</main>')
+    corpo = s[ini:fim]
+    # link para um ponto da página inicial: guarda o destino
+    corpo = re.sub(r'href="\.\./index\.html#([\w-]+)"', lambda m: 'href="%s" data-ir="%s"' % (W, m.group(1)), corpo)
+    for a, b in LINKS.items():
+        corpo = corpo.replace('href="%s"' % a, 'href="%s"' % b)
+    corpo = re.sub(r'\sdata-local="[^"]*"', '', corpo)
+    sobra = re.findall(r'href="((?!https?:|mailto:|#)[^"]+)"', corpo)
+    assert not sobra, sobra
+    html = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">'
+            '<style>' + css + EXTRA_CSS + '</style></head><body><main id="topo">' + corpo +
+            '</main>' + SCRIPT + '</body></html>')
+    (AQUI / (nome + '.html')).write_text(html)
+    print(nome, len(html))
+
+
+for n in (sys.argv[1:] or ['quem-somos']):
+    gera(n)
