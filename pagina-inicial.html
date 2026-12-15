@@ -1,0 +1,1286 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top"><style>
+:root{
+  --verde:#40B078; --verde-esc:#2E8A5C; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#6B727A; --linha:#E3E6E9;
+  --frio:#EEF1F4; --frio-esc:#5E6873; --frio-traco:#A9B2BC;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:20px;max-width:22ch}
+h1,h2,.hero .titulo{text-wrap:balance}
+h2 .linha{display:block;text-wrap:balance}
+h2 .linha{display:block}
+h3{font-size:19px;margin-bottom:6px}
+p+p{margin-top:14px}
+section{padding:72px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-esc)}
+
+/* botoes */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#25724C}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media (max-width:860px){header nav a.l{display:none}}
+.menu-cel{display:none;position:relative}
+.menu-cel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--texto)}
+.menu-cel summary::-webkit-details-marker{display:none}
+.menu-cel[open] summary{background:rgba(0,0,0,.06)}
+.menu-cel-lista{position:fixed;right:12px;top:auto;margin-top:8px;min-width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:8px;display:flex;flex-direction:column;z-index:60}
+.menu-cel-lista a.mc{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:600}
+.menu-cel-lista a.mc:hover,.menu-cel-lista a.mc[aria-current]{background:rgba(64,176,120,.12);color:var(--verde-esc)}
+@media (max-width:860px){.menu-cel{display:block} header nav{gap:10px}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+/* hero */
+.hero{padding:56px 0 0;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;max-width:1380px}
+.hero h1{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-esc);margin-bottom:18px}
+.hero .titulo{font-size:clamp(34px,5.6vw,56px);line-height:1.08;color:var(--grafite);font-weight:700;letter-spacing:-.02em;margin-bottom:20px;max-width:16ch}
+.hero .sub{font-size:clamp(17px,2vw,19px);max-width:56ch}
+.hero .sub strong{color:var(--grafite)}
+.monitor{background:var(--grafite);border-radius:20px;padding:22px;box-shadow:0 30px 60px -30px rgba(46,50,54,.5)}
+.monitor .tela{background:#1F2326;border-radius:12px;padding:12px 14px 10px;position:relative;overflow:hidden}
+.monitor .tela::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(64,176,120,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(64,176,120,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.tela-topo{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;min-height:34px}
+.ex-nome{font-size:13px;font-weight:700;color:#E6EBEF;line-height:1.25;letter-spacing:.01em}
+.ex-nome small{display:block;font-size:10.5px;font-weight:600;color:#A3ABB3;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.ex-valor{font-size:13px;font-weight:700;color:var(--verde);text-align:right;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.monitor canvas{position:relative;display:block;width:100%;aspect-ratio:16/10}
+.abas{display:flex;gap:6px;margin-top:14px}
+.abas button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 2px 4px;background:none;border:0;border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;color:#A3ABB3;cursor:pointer;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+.abas button:hover{color:#E6EBEF}
+.abas button[aria-selected="true"]{color:#fff}
+.abas .curto{display:none}
+.abas i{display:block;position:relative;height:8px;border-radius:4px;background:#3A4045;overflow:hidden}
+.abas button[aria-selected="true"] i{background:rgba(64,176,120,.35)}
+.abas i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--verde);border-radius:4px}
+.abas button[aria-selected="true"] i b{width:var(--p,100%)}
+.abas button:focus-visible{outline-offset:1px}
+.monitor{container-type:inline-size}
+@container (max-width:400px){.abas .longo{display:none}.abas .curto{display:inline}}
+@media (max-width:420px){.monitor{padding:16px}.monitor .tela{padding:10px 10px 8px}.monitor canvas{aspect-ratio:4/3}.ex-nome{font-size:12.5px}.ex-valor{font-size:12px}}
+/* cenas do topo (fotos em crossfade; gráfico do exame desenhado na tela do computador) */
+.cenas{position:relative;aspect-ratio:var(--ar,1.16);border-radius:20px;overflow:hidden;background:#F1F4F6;border:1px dashed #CBD2D9}
+.cenas.tem-foto{border:0;background:#E9EDF0;box-shadow:0 30px 60px -30px rgba(46,50,54,.5)}
+.cenas-palco{position:absolute;inset:0}
+.cena{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s cubic-bezier(.45,0,.55,1)}
+.cena.ativa{opacity:1}
+.cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cena canvas{position:absolute;left:var(--tx,52%);top:var(--ty,16%);width:var(--tw,36%);height:var(--th,32%);transform:var(--tt,none);transform-origin:0 0;border-radius:3px}
+.cena:not(.tem-foto){display:none}
+.cenas-provisorio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:20px;text-align:center;color:#8A939C;font-size:15px;font-weight:600}
+.cenas.tem-foto .cenas-provisorio{display:none}
+.cenas-etiqueta{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#5B636B;font-size:11px;font-weight:700;letter-spacing:.04em;display:none}
+.cenas.tem-foto .cenas-etiqueta{display:block}
+@media (max-width:420px){.cenas{aspect-ratio:var(--ar-cel,.95)}}
+@media (prefers-reduced-motion:reduce){.cena{transition:none}}
+.cena.ativa{animation:cena-respira 14s ease-in-out infinite alternate;transform-origin:45% 55%}
+@keyframes cena-respira{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.045) translate(-.6%,-.4%)}}
+.mov{position:absolute;inset:0;background:center/cover no-repeat;pointer-events:none;will-change:transform;
+ -webkit-mask:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 45%,transparent 100%);
+ mask:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 45%,transparent 100%);
+ transform-origin:var(--cx) calc(var(--cy) + var(--ry) * .8)}
+.resp-pac{animation:resp-pac 4s ease-in-out infinite}
+.resp-pro{animation:resp-pro 4.6s ease-in-out infinite}
+@keyframes resp-pac{0%,100%{transform:scale(1,1)}45%{transform:scale(1.006,1.022)}}
+@keyframes resp-pro{0%,100%{transform:scale(1,1)}45%{transform:scale(1.008,1.016)}}
+@media (prefers-reduced-motion:reduce){.cena.ativa,.mov{animation:none}}
+/* seção do monitor dos 5 exames */
+.exames{background:#F7F9FA}
+.exames h2{margin-left:auto;margin-right:auto;text-align:center;max-width:none}
+.exames-apoio{text-align:center;color:var(--suave);margin:-8px auto 32px;max-width:56ch}
+.exames .monitor{max-width:640px;margin:0 auto}
+.provas{margin-top:56px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:#fff}
+.provas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.provas li{display:flex;align-items:center;gap:12px;padding:22px 18px;font-weight:600;color:var(--grafite);font-size:15px;line-height:1.35}
+.provas li+li{border-left:1px solid var(--linha)}
+.provas svg{width:26px;height:26px;flex:none;color:var(--verde)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .provas ul{grid-template-columns:1fr 1fr}
+  .provas li:nth-child(3){border-left:none}
+  .provas li:nth-child(n+3){border-top:1px solid var(--linha)}
+}
+@media (max-width:420px){.provas li{padding:16px 10px;font-size:14px;gap:8px}.provas svg{width:22px;height:22px}}
+
+/* equipamentos */
+.equip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:36px}
+.equip-grid>.card{grid-column:span 2}
+.equip-grid>.card:nth-child(4){grid-column:2/4}.equip-grid>.card:nth-child(5){grid-column:4/6}
+#equipamentos .foto{aspect-ratio:1/1}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(46,138,92,.45)}
+/* foto do fabricante: flutua de leve e inclina ao passar o mouse ou arrastar */
+.foto{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;perspective:700px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.foto .incl{position:absolute;inset:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.foto.ativa .incl{transition:transform .08s linear}
+.foto img{width:100%;height:100%;object-fit:contain;animation:flutua 5.5s ease-in-out infinite;animation-delay:var(--atraso,0s)}
+@keyframes flutua{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.foto img{animation:none}.foto .incl{transform:none!important}}
+/* modelo 3D por cima da foto: a foto fica enquanto carrega e como reserva */
+.foto canvas.v3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s;cursor:grab}
+.foto canvas.v3d:active{cursor:grabbing}
+.foto:not(.tem3d) canvas.v3d{pointer-events:none}
+.foto.tem3d canvas.v3d{opacity:1}
+.foto.tem3d .incl{opacity:0;transition:opacity .45s}
+.selo3d{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--verde-esc);opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .selo3d{opacity:1}
+.modelos{display:flex;flex-wrap:wrap;gap:4px;padding:10px 8px 0;min-height:40px;align-items:center}
+.modelos button{font:inherit;font-size:11.5px;font-weight:700;min-height:30px;padding:0 7px;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--texto);cursor:pointer;white-space:nowrap}
+.modelos button:hover{border-color:var(--verde)}
+.modelos button[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.card .medidas{flex:none;display:flex;align-items:center;gap:6px;margin:0;padding:4px 14px 0;font-size:12px;line-height:1.3;color:var(--suave);font-variant-numeric:tabular-nums}
+.medidas svg{width:18px;height:9px;flex:none;color:var(--suave)}
+.cmp3d{position:absolute;top:8px;left:8px;font:inherit;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--texto);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .cmp3d{opacity:1;pointer-events:auto}
+.cmp3d[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelo-nome{font-size:12.5px;font-weight:700;color:var(--suave);padding:0 6px;letter-spacing:.01em}
+.card .foto{border-bottom:1px solid var(--linha)}
+.card .corpo{padding-top:12px}
+.card .corpo{min-width:0;padding:18px;display:flex;flex-direction:column;flex:1}
+.card p{font-size:15px;line-height:1.5;flex:1}
+.card .ver{margin-top:14px;font-weight:700;font-size:15px;color:var(--verde-esc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.card .ver:hover{text-decoration:underline}
+@media (max-width:1000px){.equip-grid{grid-template-columns:repeat(4,1fr)}.equip-grid>.card,.equip-grid>.card:nth-child(4){grid-column:span 2}.equip-grid>.card:nth-child(5){grid-column:2/4}}
+@media (max-width:680px){.equip-grid{grid-template-columns:1fr}.equip-grid>.card,.equip-grid>.card:nth-child(4),.equip-grid>.card:nth-child(5){grid-column:auto}#equipamentos .foto{aspect-ratio:4/3}}
+@media (pointer:coarse){.modelos button{min-height:34px}}
+
+/* custo (lado frio) */
+.frio{background:var(--frio)}
+.frio h2{color:#3B434B}
+.custo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.custo-texto p{color:#4F5861}
+.custo-texto .fecho{margin-top:22px;padding-left:16px;border-left:4px solid var(--frio-esc);font-weight:700;color:#3B434B}
+.parado{background:#fff;border:1px solid #D9DEE3;border-radius:var(--raio);padding:24px}
+.frio .custo-texto{max-width:760px}
+.defeitos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.painel-defeito{grid-column:span 2;min-width:0}
+.painel-defeito:nth-child(4){grid-column:2/4}.painel-defeito:nth-child(5){grid-column:4/6}
+.mon{background:var(--grafite);border-radius:16px;padding:14px;box-shadow:0 24px 48px -30px rgba(46,50,54,.5)}
+.mon .tela{background:#1F2326;border-radius:10px;padding:10px 12px 8px;position:relative;overflow:hidden}
+.mon .tela::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(64,176,120,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(64,176,120,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.mon .tela-topo{margin-bottom:6px}
+.mon .ex-nome small{white-space:nowrap}
+.mon-param{position:relative;font-size:11px;font-weight:700;color:#A3ABB3;text-align:right;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mon canvas{position:relative;width:100%;aspect-ratio:4/3;display:block}
+.mon-leituras{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid rgba(230,235,239,.14)}
+.mon-leituras span{display:flex;flex-direction:column;min-width:0}
+.mon-leituras i{font-style:normal;font-size:10.5px;font-weight:600;color:#A3ABB3;letter-spacing:.04em}
+.mon-leituras b{font-size:15px;font-weight:700;color:var(--verde);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mon-leituras em{font-style:normal;font-size:10.5px;color:#A3ABB3}
+.alarme{position:relative;display:flex;align-items:center;gap:8px;margin:0 -12px 6px;padding:7px 12px;background:rgba(192,138,62,.22);border-top:1px solid rgba(214,150,60,.6);border-bottom:1px solid rgba(214,150,60,.6);color:#F0C27F;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1.3;min-height:44px}
+.alarme[hidden]{display:flex;visibility:hidden}
+.alarme svg{width:16px;height:16px;flex:none;animation:alerta 1.6s ease-in-out infinite}
+@keyframes alerta{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.alarme svg{animation:none}}
+.parado{max-width:620px;margin:28px auto 0}
+.defeito-texto{max-width:620px;margin:48px auto 0}
+.defeito-texto h3{font-size:clamp(21px,2.6vw,26px);color:#3B434B;margin-bottom:10px;text-wrap:balance}
+.defeito-texto p{color:#4F5861}
+@media (max-width:1000px){.defeitos{grid-template-columns:1fr 1fr}.painel-defeito,.painel-defeito:nth-child(4),.painel-defeito:nth-child(5){grid-column:auto}}
+@media (max-width:640px){.defeitos{grid-template-columns:1fr}}
+.aviso{position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:6px;border:1.5px solid #5E6873;background:#F4F6F8;color:#3B434B;font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1.4;animation:pisca 1s steps(2,jump-none) infinite}
+.aviso[hidden]{display:none}
+@keyframes pisca{0%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.aviso{animation:none}}
+.fila{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin-top:20px}
+.fila i{aspect-ratio:1;border-radius:50%;background:#C3CAD1;transition:background .25s}
+.fila i.on{background:#5E6873}
+.num b{font-variant-numeric:tabular-nums}
+.num{display:flex;align-items:baseline;gap:12px;margin-top:20px;color:#3B434B}
+.num b{font-size:44px;line-height:1;font-weight:700}
+.num span{font-size:15px;color:var(--frio-esc);font-weight:600}
+@media (max-width:860px){.custo-grid{grid-template-columns:1fr;gap:32px}}
+
+/* cuidado */
+.cuida-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.item{background:var(--verde-claro);border:1px solid var(--verde-borda);border-radius:var(--raio);padding:24px}
+.item .ic{width:48px;height:48px;border-radius:12px;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.item .ic svg{width:26px;height:26px}
+.item p{font-size:15.5px;line-height:1.55}
+@media (max-width:1000px){.cuida-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cuida-grid{grid-template-columns:1fr}}
+
+/* perguntas */
+.perg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.perg ol{list-style:none;counter-reset:q;display:grid;gap:14px}
+.perg li{counter-increment:q;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:20px;font-size:18px;color:var(--grafite);font-weight:700;line-height:1.4}
+.perg li::before{content:counter(q);flex:none;width:38px;height:38px;border-radius:50%;background:var(--grafite);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.perg .resp{margin-top:20px}
+.perg .resp strong{color:var(--verde-esc)}
+@media (max-width:860px){.perg{grid-template-columns:1fr;gap:28px}}
+
+/* enfermagem */
+.enf{background:#F7F9FA}
+.tracos{display:grid;gap:14px}
+.traco{border-radius:12px;padding:16px 18px;border:1px solid var(--linha);background:#fff}
+.traco svg{width:100%;height:56px;display:block}
+.enf-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.enf-grid{grid-template-columns:1fr;gap:28px}}
+
+/* passos */
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:26px 22px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.passos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:18px;margin-bottom:14px;border:2px solid var(--verde)}
+.passos p{font-size:15.5px;line-height:1.55}
+.passos strong{color:var(--grafite)}
+@media (max-width:1000px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+/* prova social */
+.verde-esc{background:var(--grafite);color:#D5DADF}
+.verde-esc h2{color:#fff}
+.social{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big div{border:1px solid #474D53;border-radius:var(--raio);padding:24px}
+.big b{display:block;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--verde);font-weight:700}
+.big span{display:block;margin-top:8px;font-size:15px}
+.caso{margin-top:20px;padding:20px;border-left:4px solid var(--verde);background:#363B40;border-radius:0 12px 12px 0}
+.inserir{margin-top:16px;padding:12px 16px;border:1px dashed #6B727A;border-radius:10px;font-size:14px;color:#AEB5BC}
+@media (max-width:860px){.social{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:400px){.big div{padding:18px 14px}.big b{font-size:38px}}
+
+/* regra */
+.regra-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.regra-lista div{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:#fff}
+.regra-lista div.nos{background:var(--verde-claro);border-color:var(--verde-borda)}
+.regra-lista h3{font-size:17px}
+.regra-lista p{font-size:15.5px;line-height:1.55}
+@media (max-width:860px){.regra-lista{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;color:var(--grafite);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--verde-esc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px}
+.faq a{color:var(--verde-esc);font-weight:700}
+
+/* fechamento + form */
+.fecha{background:linear-gradient(160deg,#2E8A5C 0%,#40B078 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(32px,5vw,48px)}
+.fecha-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fecha .lead{font-size:19px;max-width:40ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.fecha .btn-sec:hover{border-color:#fff}
+form{background:#fff;color:var(--texto);border-radius:18px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+form h3{font-size:22px;margin-bottom:4px}
+form .nota{font-size:14px;color:var(--suave);margin-bottom:18px}
+.campo{margin-bottom:14px}
+.campo label,fieldset legend{display:block;font-weight:700;font-size:14px;color:var(--grafite);margin-bottom:6px}
+.campo input{width:100%;min-height:48px;border:1px solid #CDD2D7;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:var(--grafite)}
+.campo input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(64,176,120,.2)}
+fieldset{border:none;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #CDD2D7;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:42px}
+.chips input{accent-color:var(--verde);width:18px;height:18px}
+.chips label:has(input:checked){border-color:var(--verde);background:var(--verde-claro);color:var(--verde-esc)}
+form .btn{width:100%}
+.fecha form .btn-pri{background:var(--verde-esc);color:#fff}
+.fecha form .btn-pri:hover{background:#25724C}
+form [aria-invalid="true"]{border-color:#C0392B !important;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.ok.erro{background:#FDECEA;color:#A93226}
+.ok a{color:inherit;font-weight:700}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--verde-claro);color:var(--verde-esc);font-weight:600;font-size:15px}
+@media (max-width:860px){.fecha-grid{grid-template-columns:1fr;gap:32px}}
+@media (max-width:420px){form{padding:20px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float{transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media (max-width:560px){section{padding:56px 0}}
+footer.rodape{background:#fff;border-top:1px solid var(--linha);padding:44px 0 96px;font-size:14px;color:var(--suave)}
+footer.rodape .wrap{display:block}
+footer.rodape .rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:start}
+footer.rodape img{height:30px;width:auto;display:block;margin-bottom:12px}
+footer.rodape p{margin:0;line-height:1.55}
+footer.rodape .rod-tit{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);margin-bottom:10px}
+footer.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.rodape a{color:var(--verde-esc);font-weight:600;text-decoration:none}
+footer.rodape a:hover{text-decoration:underline}
+footer.rodape .rod-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--linha);font-size:13px;line-height:1.6}
+@media (max-width:760px){footer.rodape .rod-grid{grid-template-columns:1fr 1fr}footer.rodape .rod-marca{grid-column:1/-1}}
+@media (max-width:420px){footer.rodape .rod-grid{grid-template-columns:1fr}}
+
+html,body{overflow:hidden}
+.wa-float{display:none!important}
+section[id]{scroll-margin-top:72px}
+.planos-sec{padding:72px 0;background:#fff}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.planos .pl{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px 24px;border-top:4px solid var(--verde)}
+.planos .pl h3{font-size:22px;margin:0 0 10px}
+.planos .pl p{margin:0;font-size:16px;line-height:1.55}
+@media(max-width:760px){.planos-sec{padding:48px 0}.planos{grid-template-columns:1fr}}
+</style></head><body><main id="topo"><section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Comodato de equipamentos médicos para clínicas e hospitais</h1>
+      <h2 class="titulo">O aparelho mais caro da sua clínica é aquele que está parado.</h2>
+      <p class="sub">ECG, espirometria, Holter, MAPA e EEG por aluguel mensal, com calibração feita na sua clínica, certificado rastreável e assistência técnica inclusa. <strong>Você atende. A gente cuida do aparelho.</strong></p>
+      <div class="btns">
+        <a class="btn btn-pri" href="#proposta">Peça sua proposta</a>
+        <a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato%20de%20equipamentos." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+          Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="cenas" style="--ar:1.6;--ar-cel:1.6" role="group" aria-label="Cenas dos exames, imagem ilustrativa">
+      <!-- 5 cenas: quando as fotos chegarem, ponha o caminho em data-src (ex.: fotos/cenas/ecg.webp)
+           e ajuste no style da figure a posição da tela do computador na foto (--tx, --ty, --tw, --th, em %) -->
+      <div class="cenas-palco">
+        <figure class="cena" data-ex="0" aria-hidden="true" data-quad="69.61,23.19 89.14,25.25 88.40,44.94 69.10,41.62">
+          <img data-src="fotos/cenas/ecg.webp" alt="Pessoa fazendo eletrocardiograma, com o traçado na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/ecg.webp);--cx:28.9%;--cy:50%;--rx:13%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/ecg.webp);--cx:54%;--cy:34%;--rx:7.5%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="1" aria-hidden="true" data-quad="65.00,31.62 80.94,31.50 80.78,46.38 64.84,46.12">
+          <img data-src="fotos/cenas/espirometria.webp" alt="Pessoa soprando no espirômetro, com a curva fluxo-volume na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/espirometria.webp);--cx:25.8%;--cy:47%;--rx:8%;--ry:7%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/espirometria.webp);--cx:54.3%;--cy:34%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="2" aria-hidden="true" data-quad="71.17,37.00 93.20,36.88 93.20,57.12 71.09,57.00">
+          <img data-src="fotos/cenas/holter.webp" alt="Pessoa com Holter, com a tendência da frequência cardíaca na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/holter.webp);--cx:31%;--cy:52%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/holter.webp);--cx:55%;--cy:40%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="3" aria-hidden="true" data-quad="70.39,38.75 92.89,38.75 92.89,59.75 70.39,59.75">
+          <img data-src="fotos/cenas/mapa.webp" alt="Pessoa com o aparelho de MAPA, com a pressão de 24 horas na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/mapa.webp);--cx:26.6%;--cy:50%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/mapa.webp);--cx:54.5%;--cy:36%;--rx:7%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="4" aria-hidden="true" data-quad="64.45,27.25 81.17,27.25 81.09,43.88 64.38,43.50">
+          <img data-src="fotos/cenas/eeg.webp" alt="Pessoa fazendo eletroencefalograma, com os canais na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/eeg.webp);--cx:28%;--cy:50%;--rx:9%;--ry:8%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/eeg.webp);--cx:42.2%;--cy:29%;--rx:6%;--ry:9%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p class="cenas-provisorio">[cena do exame em breve]</p>
+      </div>
+      <span class="cenas-etiqueta">imagem ilustrativa</span>
+    </div>
+  </div>
+  <div class="provas">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Mais de 100 clínicas atendidas</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 2 6 1.5-3H18M8 21h8"/></svg>Mais de 600 equipamentos em operação</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Equipamentos certificados pela ANVISA</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Atendimento em todo o Brasil</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 1b · Os 5 exames funcionando (monitor animado) -->
+<section class="exames" id="exames">
+  <div class="wrap">
+    <h2>Veja cada exame funcionando</h2>
+    <p class="exames-apoio">Simulação ilustrativa de como cada exame aparece na tela.</p>
+      <div class="monitor" role="group" aria-label="Simulação ilustrativa dos 5 exames">
+        <div class="tela" id="tela-exame" role="tabpanel" aria-labelledby="aba-ecg">
+          <div class="tela-topo">
+            <div class="ex-nome"><span id="ex-nome">ECG · ritmo sinusal</span><small>simulação ilustrativa</small></div>
+            <div class="ex-valor" id="ex-valor">FC 72 bpm</div>
+          </div>
+          <canvas id="tela-canvas" role="img" aria-label="ECG com 3 derivações em ritmo sinusal, simulação ilustrativa"></canvas>
+        </div>
+        <div class="abas" role="tablist" aria-label="Exames">
+          <button type="button" role="tab" id="aba-ecg" aria-controls="tela-exame" aria-selected="true" data-ex="0"><span>ECG</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-espiro" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="1"><span><span class="longo">Espirometria</span><span class="curto">Espiro</span></span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-holter" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="2"><span>Holter</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-mapa" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="3"><span>MAPA</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-eeg" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="4"><span>EEG</span><i><b></b></i></button>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- 2 · Os 5 equipamentos -->
+<section id="equipamentos">
+  <div class="wrap">
+    <h2><span class="linha">Escolha o aparelho...</span> <span class="linha">O cuidado vem junto!</span></h2>
+    <div class="equip-grid">
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-ecg90a" style="--atraso:-0.0s"><div class="incl"><img src="fotos/contec-90a/foto.webp" alt="Eletrocardiógrafo Contec 90A" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do eletrocardiógrafo"><button type="button" data-modelo="contec-90a" data-modelo3d="contec-ecg90a" aria-pressed="true">Contec 90A</button><button type="button" data-modelo="ecafix-12s-pc" data-modelo3d="ecafix-12s-pc" aria-pressed="false">ECAFIX 12S PC</button></div>
+        <p class="medidas" aria-label="Medidas: 20,7 × 9,6 × 6,2 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>20,7 × 9,6 × 6,2 cm</span></p>
+        <div class="corpo"><h3>Eletrocardiógrafo</h3><p>ECG com traçado limpo, software instalado e laudo incluso.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletrocardiograma">Ver ECG →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-sp80b" style="--atraso:-1.1s"><div class="incl"><img src="fotos/contec-sp80b/foto.webp" alt="Espirômetro Contec SP80B" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do espirômetro"><button type="button" data-modelo="contec-sp80b" data-modelo3d="contec-sp80b" aria-pressed="true">Contec SP80B</button><button type="button" data-modelo="mir-minispir" data-modelo3d="mir-minispir" aria-pressed="false">MIR Minispir</button></div>
+        <p class="medidas" aria-label="Medidas: 16 × 6,5 × 4,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>16 × 6,5 × 4,5 cm</span></p>
+        <div class="corpo"><h3>Espirômetro</h3><p>Espirometria ocupacional com equipamento chinês ou MIR importado.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-medicos-espirometria">Ver espirometria →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-tlc9824" style="--atraso:-2.2s"><div class="incl"><img src="fotos/contec-tlc9824/foto.webp" alt="Gravador Holter Contec" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos"><span class="modelo-nome">Contec TLC9824</span></div>
+        <p class="medidas" aria-label="Medidas: 11,1 × 6,1 × 2,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>11,1 × 6,1 × 2,5 cm</span></p>
+        <div class="corpo"><h3>Holter 24 horas</h3><p>Gravação contínua, pronta para o laudo.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-holter24horas">Ver Holter →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-abpm50" style="--atraso:-3.3s"><div class="incl"><img src="fotos/contec-abpm50/foto.webp" alt="Monitor de MAPA Contec ABPM50 com braçadeira" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos"><span class="modelo-nome">Contec ABPM50</span></div>
+        <p class="medidas" aria-label="Medidas: 12,8 × 6,9 × 3,6 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>12,8 × 6,9 × 3,6 cm</span></p>
+        <div class="corpo"><h3>MAPA 24 horas</h3><p>Monitorização da pressão com aparelho calibrado.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dico-mapa24hrs">Ver MAPA →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-kt88" style="--atraso:-4.4s"><div class="incl"><img src="fotos/contec-kt88/foto.webp" alt="Eletroencefalógrafo Contec KT88" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do eletroencefalógrafo"><button type="button" data-modelo="contec-kt88" data-modelo3d="contec-kt88" aria-pressed="true">Contec KT88</button><button type="button" data-modelo="vertex-sc823" data-modelo3d="vertex-sc823" aria-pressed="false">Vertex SC823</button></div>
+        <p class="medidas" aria-label="Medidas: 18,6 × 13,5 cm (frente)"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>18,6 × 13,5 cm (frente)</span></p>
+        <div class="corpo"><h3>Eletroencefalógrafo</h3><p>EEG para clínica e hospital, com treinamento da equipe.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletroencefalograma">Ver EEG →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · O custo que não aparece -->
+<section class="frio">
+  <div class="wrap">
+    <div class="custo-texto">
+      <h2>Na hora de fechar, todo mundo compara o aluguel. Ninguém compara o aparelho parado.</h2>
+      <p>Uma clínica ocupacional faz até 50 exames por dia.</p>
+      <p>Se o aparelho para três dias esperando calibração em outra cidade, são 150 pacientes remarcados. É a recepção ligando para remarcar, a empresa cliente cobrando e a fila do dia seguinte maior que a de hoje.</p>
+      <p>E tem o custo que só aparece na fiscalização: a calibração que venceu sem ninguém perceber.</p>
+      <p class="fecho">O aluguel mais barato da mesa pode sair caro. Quem paga a diferença é a sua agenda.</p>
+    </div>
+    <div class="defeitos" aria-hidden="true">
+      <div class="painel-defeito" data-exame="ecg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>ECG · repouso</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="espiro">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Espirometria</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="holter">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Holter 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="mapa">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>MAPA 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="eeg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>EEG · 8 canais</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+    </div>
+    <div class="defeito-texto">
+      <h3>Cada defeito desses vira agenda perdida.</h3>
+      <p>Aparelho com esses problemas gera exame repetido, paciente remarcado e agenda cancelada. E ainda expõe a clínica a risco jurídico e sanitário: exame feito em aparelho sem calibração comprovada é difícil de defender numa fiscalização ou num processo.</p>
+    </div>
+    <div class="parado" aria-hidden="true">
+      <div class="fila" id="fila"></div>
+      <div class="num"><b id="fila-num">150</b><span>pacientes remarcados</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Como cuidamos -->
+<section>
+  <div class="wrap">
+    <h2><span class="linha">Você aluga o aparelho.</span> <span class="linha">O cuidado com ele está incluso.</span></h2>
+    <div class="cuida-grid">
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="m10 12 1.5 1.5L14 11"/></svg></div><h3>Calibração dentro da sua clínica.</h3><p>O técnico vai até você, todo ano, sem custo. O aparelho fica parado algumas horas, não dias. Você recebe certificado rastreável.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></div><h3>Assistência técnica inclusa.</h3><p>Deu problema, você abre um chamado e a nossa assistência cuida. Sua equipe não perde a manhã procurando conserto.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><h3>Periféricos novos todo ano.</h3><p>Cabos, eletrodos e acessórios trocados uma vez por ano, sem custo.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Laudos inclusos.</h3><p>O pacote de laudos é feito por uma empresa parceira especializada e já vem no contrato.</p></div>
+    </div>
+    <div class="btns"><a class="btn btn-pri" href="#proposta">Peça sua proposta</a></div>
+  </div>
+</section>
+
+<!-- 5 · Antes de aceitar aparelho de graça -->
+<section class="frio">
+  <div class="wrap perg">
+    <div>
+      <h2>Aparelho de graça tem preço. Ele só não aparece no contrato.</h2>
+      <p>Antes de fechar com qualquer fornecedor, faça três perguntas:</p>
+    </div>
+    <div>
+      <ol>
+        <li>Quem calibra o aparelho, onde e de quanto em quanto tempo?</li>
+        <li>Quantos anos esse aparelho tem?</li>
+        <li>Se ele der problema, o que acontece com a minha agenda?</li>
+      </ol>
+      <div class="resp">
+        <p>Se a resposta vier vaga, você já sabe quem vai pagar a conta.</p>
+        <p><strong>Na InovaEquip, as três respostas estão no contrato.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Enfermagem -->
+<section class="enf">
+  <div class="wrap enf-grid">
+    <div>
+      <h2>Sua enfermagem sabe a diferença.</h2>
+      <p>Quem faz o exame todo dia sente o aparelho velho: traçado tremido, exame repetido, paciente esperando.</p>
+      <p>Com equipamento atualizado e calibrado, o traçado sai fiel na primeira vez. O laudo é feito em cima de um exame confiável, e o paciente é bem atendido.</p>
+    </div>
+    <div class="tracos" aria-hidden="true">
+      <div class="traco" style="background:#F1F3F5"><svg viewBox="0 0 440 56" preserveAspectRatio="none" fill="none"><path d="M0 30 L8 27 L14 33 L20 26 L28 32 L34 28 L40 31 L46 24 L52 36 L58 8 L66 50 L72 27 L80 33 L88 26 L96 32 L104 28 L112 34 L120 25 L128 31 L136 27 L144 33 L150 24 L156 36 L162 10 L170 48 L176 29 L184 33 L192 25 L200 32 L208 27 L216 34 L224 26 L232 31 L240 28 L248 33 L254 25 L260 36 L266 9 L274 49 L280 28 L288 33 L296 26 L304 31 L312 27 L320 34 L328 25 L336 31 L344 28 L352 33 L358 24 L364 36 L370 11 L378 47 L384 29 L392 33 L400 26 L408 31 L416 27 L424 34 L432 27 L440 30" stroke="#A9B2BC" stroke-width="2" stroke-linejoin="round"/></svg></div>
+      <div class="traco"><svg viewBox="0 0 440 56" preserveAspectRatio="none" fill="none"><path d="M0 30 H40 L46 26 L52 30 H58 L62 36 L68 6 L74 50 L78 30 H100 L110 22 L120 30 H144 L150 26 L156 30 H162 L166 36 L172 6 L178 50 L182 30 H204 L214 22 L224 30 H248 L254 26 L260 30 H266 L270 36 L276 6 L282 50 L286 30 H308 L318 22 L328 30 H352 L358 26 L364 30 H370 L374 36 L380 6 L386 50 L390 30 H412 L422 22 L432 30 H440" stroke="#40B078" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="planos-sec">
+  <div class="wrap">
+    <h2>Estruturamos a parceria para cada necessidade e momento.</h2>
+    <div class="planos">
+      <div class="pl"><h3>Essencial</h3><p>Para profissionais que estão iniciando sua trajetória, consultórios recém-abertos ou salas de atendimento que precisam de equipamentos modernos sem alto investimento inicial.</p></div>
+      <div class="pl"><h3>Avançado</h3><p>Desenvolvido para clínicas médicas, laboratórios, odontologia, medicina ocupacional e centros multiprofissionais que buscam eficiência, suporte ágil e equipamentos de alta performance.</p></div>
+      <div class="pl"><h3>Corporativo</h3><p>Solução completa para hospitais, operadoras de saúde, redes de clínicas, grandes laboratórios e empresas que necessitam de escala, padronização e suporte técnico prioritário.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Como funciona -->
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Da proposta ao primeiro exame, em 4 passos.</h2>
+    <ol class="passos">
+      <li><p><strong>Proposta.</strong> Você conta quais aparelhos precisa e quantos exames faz. A proposta é montada para a sua clínica.</p></li>
+      <li><p><strong>Contrato.</strong> Tudo escrito: o que está incluso, a calibração e a assistência.</p></li>
+      <li><p><strong>Entrega e instalação.</strong> Em até 15 dias úteis, para todo o Brasil. O software é instalado e sua equipe recebe treinamento.</p></li>
+      <li><p><strong>Cuidado contínuo.</strong> Calibração na clínica todo ano, assistência técnica e periféricos novos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 · Quem já roda -->
+<section class="verde-esc">
+  <div class="wrap social">
+    <div class="big">
+      <div><b>600+</b><span>equipamentos em operação</span></div>
+      <div><b>100+</b><span>clínicas e hospitais</span></div>
+    </div>
+    <div>
+      <h2>Mais de 600 equipamentos em operação, todo dia.</h2>
+      <p>Mais de 100 clínicas e hospitais já atendem com aparelhos da InovaEquip.</p>
+      <div class="caso"><p>Uma das clínicas ocupacionais que atendemos tem mais de 30 equipamentos conosco e realiza até 50 exames por dia. Antes, um aparelho quebrado significava agenda parada. Hoje, qualquer problema é resolvido por quem conhece o aparelho.</p></div>
+      <div class="inserir">[INSERIR depoimentos reais quando houver]</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Regra em dia -->
+<section>
+  <div class="wrap">
+    <h2>A responsabilidade pelo equipamento é da clínica. O cuidado pode ser nosso.</h2>
+    <div class="regra-lista">
+      <div><h3>ANVISA, RDC 509/2021</h3><p>A clínica responde pelos equipamentos que usa, mesmo terceirizados, e precisa ter rastreabilidade deles.</p></div>
+      <div><h3>NR-7 (espirometria)</h3><p>Segue o Consenso Brasileiro, que pede a verificação do espirômetro com seringa de calibração.</p></div>
+      <div class="nos"><h3>Na InovaEquip</h3><p>Equipamento certificado pela ANVISA, calibração documentada com certificado rastreável e histórico de cada aparelho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Perguntas frequentes -->
+<section id="perguntas" class="enf">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Vocês atendem a minha cidade?</summary><p>Sim. Entregamos e calibramos em todo o Brasil.</p></details>
+      <details><summary>Em quanto tempo o equipamento chega?</summary><p>Em até 15 dias úteis depois da confirmação do contrato.</p></details>
+      <details><summary>Os laudos estão inclusos?</summary><p>Sim. O pacote de laudos é feito por uma empresa parceira especializada e já vem no contrato.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende de quais aparelhos e de quantos exames a sua clínica faz. Por isso a proposta é feita sob medida. <a href="#proposta">Peça a sua</a></p></details>
+      <details><summary>Quem calibra o equipamento?</summary><p>Nosso técnico, dentro da sua clínica, todo ano e sem custo, com certificado rastreável.</p></details>
+      <details><summary>E se o aparelho der problema?</summary><p>A assistência técnica está inclusa no aluguel. Você abre um chamado e a gente cuida.</p></details>
+      <details><summary>Quais são as formas de pagamento?</summary><p>Cartão de crédito, PIX ou boleto bancário. As condições do aluguel vêm na sua proposta.</p></details><details><summary>Como devolvo um equipamento?</summary><p>Fale com a nossa central técnica. Ela passa todas as orientações, com o endereço autorizado e os cuidados com a embalagem.</p></details><details><summary>Vocês vendem os equipamentos?</summary><p>Trabalhamos com comodato: você usa o aparelho sem comprar e sem se preocupar com manutenção.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Fechamento + formulario -->
+<section class="fecha" id="proposta">
+  <div class="wrap fecha-grid">
+    <div>
+      <h2>Sua agenda não para.</h2>
+      <p class="lead">Conte quais aparelhos a sua clínica precisa. A proposta chega montada para o seu volume de exames.</p>
+      <div class="btns">
+        <a class="btn btn-pri" href="#form-nome">Peça sua proposta</a>
+        <a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato%20para%20a%20minha%20cl%C3%ADnica." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+          Falar no WhatsApp</a>
+      </div>
+    </div>
+    <form id="form-proposta" novalidate>
+      <h3>Peça sua proposta</h3>
+      <p class="nota">Ao enviar, abrimos o WhatsApp do nosso comercial com os seus dados já escritos. É só tocar em enviar.</p>
+      <div class="campo"><label for="form-nome">Nome</label><input id="form-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="form-clinica">Clínica</label><input id="form-clinica" name="clinica" autocomplete="organization" required></div>
+      <div class="campo"><label for="form-cidade">Cidade</label><input id="form-cidade" name="cidade" autocomplete="address-level2" required></div>
+      <div class="campo"><label for="form-whats">WhatsApp</label><input id="form-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+      <fieldset>
+        <legend>Aparelhos de interesse</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="aparelhos" value="ECG">ECG</label>
+          <label><input type="checkbox" name="aparelhos" value="Espirometria">Espirometria</label>
+          <label><input type="checkbox" name="aparelhos" value="Holter">Holter</label>
+          <label><input type="checkbox" name="aparelhos" value="MAPA">MAPA</label>
+          <label><input type="checkbox" name="aparelhos" value="EEG">EEG</label>
+        </div>
+      </fieldset>
+      <button class="btn btn-pri" type="submit">Peça sua proposta</button>
+      <p class="ok" id="form-ok" role="status" aria-live="polite">Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.</p>
+    </form>
+  </div>
+</section>
+
+</main><script>/* Monitor da primeira dobra: 5 exames em simulacao ilustrativa (canvas, sem biblioteca).
+   Troca sozinha a cada 6 s; clique numa aba mostra o exame e segura 10 s.
+   Para quando a aba do navegador esta escondida ou o monitor fora da tela.
+   prefers-reduced-motion: quadro parado de cada exame, troca so no clique. */
+(function(){
+  var cv=document.getElementById('tela-canvas'); if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');
+  var abas=[].slice.call(document.querySelectorAll('.abas [role="tab"]'));
+  var painel=document.getElementById('tela-exame');
+  var elNome=document.getElementById('ex-nome'), elValor=document.getElementById('ex-valor');
+  var monitor=cv.closest('.monitor');
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var VERDE='#40B078', VERDE_CLARO='#9ED9BB', EIXO='rgba(230,235,239,.22)', EIXO_FORTE='rgba(230,235,239,.45)', TXT='#A3ABB3';
+  var FONTE=getComputedStyle(document.body).fontFamily;
+  var W=0,H=0,DPR=1,principal=true; // principal: desenhando no monitor (e não numa cena do topo)
+
+  /* ---------- utilidades ---------- */
+  function g(x,mu,s,a){var d=x-mu;return a*Math.exp(-(d*d)/(2*s*s));}
+  function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+  function fmt(n,c){return n.toFixed(c).replace('.',',');}
+  function txt(t,x,y,al,cor,tam,peso){ctx.fillStyle=cor||TXT;ctx.font=(peso||600)+' '+(tam||10)+'px '+FONTE;ctx.textAlign=al||'left';ctx.fillText(t,x,y);}
+  function linhaH(y,x0,x1,cor,trac){ctx.strokeStyle=cor;ctx.lineWidth=1;ctx.setLineDash(trac||[]);ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(x1,Math.round(y)+.5);ctx.stroke();ctx.setLineDash([]);}
+  function pequeno(){return W<330;}
+
+  /* ---------- ECG (modelo por gaussianas, tempo em s relativo ao pico R) ---------- */
+  var DER={
+    I:  [[-.17,.024,.10],[-.03,.009,-.05],[0,.011,.75],[.03,.010,-.12],[.28,.055,.22],[.33,.03,.05]],
+    II: [[-.17,.025,.15],[-.03,.009,-.12],[0,.011,1.25],[.03,.010,-.30],[.28,.055,.33],[.33,.03,.08]],
+    V1: [[-.185,.02,.07],[-.145,.02,-.05],[-.005,.010,.32],[.035,.014,-1.05],[.29,.055,-.12]]
+  };
+  function ecg(t,lead,rr){
+    var fase=((t%rr)+rr)%rr - rr*.42, v=0, k, j, p=DER[lead];
+    for(k=-1;k<=1;k++){var d=fase+k*rr; if(d<-.4||d>.6)continue; for(j=0;j<p.length;j++)v+=g(d,p[j][0],p[j][1],p[j][2]);}
+    return v+.012*Math.sin(t*2*Math.PI*.25);
+  }
+
+  function desenhaECG(t){
+    var leads=['I','II','V1'], rr=60/72, esq=pequeno()?20:24, larg=W-esq, vel=larg/2.6;
+    var T=t+8, cx=(T*vel)%larg, lacuna=12, linhaH_=H/3;
+    for(var L=0;L<3;L++){
+      var base=linhaH_*L+linhaH_*(L===2?.42:.66), esc=linhaH_*(L===2?.34:.46);
+      txt(leads[L],2,linhaH_*L+14,'left',TXT,10,700);
+      ctx.strokeStyle=VERDE;ctx.lineWidth=pequeno()?1.6:1.9;ctx.lineJoin='round';ctx.beginPath();
+      var desce=true;
+      for(var x=0;x<=larg;x+=1){
+        if(x>cx&&x<cx+lacuna){desce=true;continue;}
+        var ts=x<=cx?T-(cx-x)/vel:T-(cx-x+larg)/vel;
+        var y=base-ecg(ts,leads[L],rr)*esc;
+        if(desce){ctx.moveTo(esq+x,y);desce=false;}else ctx.lineTo(esq+x,y);
+      }
+      ctx.stroke();
+      // ponto de varredura
+      var yc=base-ecg(T,leads[L],rr)*esc; ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(esq+cx,yc,2.2,0,7);ctx.fill();
+    }
+  }
+
+  /* ---------- Espirometria: curva fluxo-volume ---------- */
+  var CVF=4.2, TAU=.6, PFE_REF=9.2;
+  function fluxoExp(v){return PFE_REF*(1-Math.exp(-v/.13))*Math.pow(Math.max(0,(CVF-v)/(CVF-.32)),1.05);}
+  function fluxoIns(v){return -5.6*Math.sin(Math.PI*v/CVF);}  // v = volume no eixo, de CVF ate 0
+  var PFE=(function(){var m=0;for(var v=0;v<CVF;v+=.005)m=Math.max(m,fluxoExp(v));return m;})();
+  var VEF1=CVF*(1-Math.exp(-1/TAU));
+
+  function desenhaEspiro(t){
+    var m={l:pequeno()?28:32,r:8,t:16,b:pequeno()?26:28}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+    var vMax=5, fMin=-7, fMax=10;
+    function X(v){return m.l+v/vMax*pw;} function Y(f){return m.t+(fMax-f)/(fMax-fMin)*ph;}
+    // eixos e grade
+    for(var f=-5;f<=10;f+=5){linhaH(Y(f),m.l,W-m.r,f===0?EIXO_FORTE:EIXO); txt(String(f),m.l-5,Y(f)+3.5,'right');}
+    for(var v=1;v<=5;v++){ctx.strokeStyle=EIXO;ctx.beginPath();ctx.moveTo(Math.round(X(v))+.5,m.t);ctx.lineTo(Math.round(X(v))+.5,m.t+ph);ctx.stroke(); txt(String(v),X(v),Y(0)+12,'center');}
+    ctx.strokeStyle=EIXO_FORTE;ctx.beginPath();ctx.moveTo(m.l+.5,m.t);ctx.lineTo(m.l+.5,m.t+ph);ctx.stroke();
+    txt('Fluxo (L/s)',m.l+4,m.t-5,'left',TXT,10,700);
+    txt('Volume (L)',W-m.r,H-4,'right',TXT,10,700);
+    // progresso: expiracao forcada em tempo comprimido, depois inspiracao
+    var a=Math.max(0,(t-.3)*1.6), vAt=CVF*(1-Math.exp(-a/TAU)), fimExp=a>=4.2;
+    ctx.strokeStyle=VERDE;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(0),Y(0));
+    var vFim=fimExp?CVF:vAt;
+    for(v=0;v<=vFim;v+=.01)ctx.lineTo(X(v),Y(fluxoExp(v)));
+    if(fimExp)ctx.lineTo(X(CVF),Y(0));
+    ctx.stroke();
+    var pi=fimExp?Math.min(1,(t-.3-4.2/1.6)/1.3):0;
+    if(pi>0){
+      ctx.beginPath();ctx.moveTo(X(CVF),Y(0));
+      var vi;for(vi=CVF;vi>=CVF*(1-pi);vi-=.01)ctx.lineTo(X(vi),Y(fluxoIns(vi)));
+      ctx.stroke();
+    }
+    // ponta de desenho
+    var px,py; if(!fimExp){px=X(vAt);py=Y(fluxoExp(vAt));} else if(pi<1){px=X(CVF*(1-pi));py=Y(fluxoIns(CVF*(1-pi)));}
+    if(px!==undefined){ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fill();}
+    // marca do VEF1 no traco e quadro de valores
+    if(a>=1){var fv=fluxoExp(VEF1);ctx.fillStyle=VERDE_CLARO;ctx.beginPath();ctx.arc(X(VEF1),Y(fv),3,0,7);ctx.fill(); txt('VEF1',X(VEF1)+5,Y(fv)-5,'left',VERDE_CLARO,9.5,700);}
+    var lin=[['CVF',fmt(CVF,1)+' L'],['VEF1',fmt(VEF1,1)+' L'],['VEF1/CVF',Math.round(VEF1/CVF*100)+'%'],['PFE',fmt(PFE,1)+' L/s']];
+    var bx=W-m.r-6, by=m.t+12, mostra=fimExp?4:(a>=1?2:0), ls=pequeno()?12:13.5;
+    var tf=pequeno()?9.5:10.5; ctx.font='700 '+tf+'px '+FONTE; var lv=0; lin.forEach(function(l){lv=Math.max(lv,ctx.measureText(l[1]).width);});
+    for(var i=0;i<mostra;i++){txt(lin[i][0],bx-lv-6,by+i*ls,'right',TXT,tf,600); txt(lin[i][1],bx,by+i*ls,'right','#E6EBEF',tf,700);}
+  }
+
+  /* ---------- Holter: tendencia da FC em 24 h + tira de ECG ---------- */
+  var HOLTER=(function(){
+    var k=[[0,60],[1,57],[3,55],[5,56],[6,60],[6.7,78],[7.5,86],[8.2,94],[9,80],[11,76],[12.5,86],[13.5,78],[15,76],[17,82],[18,97],[18.7,88],[20,76],[21.5,70],[22.5,64],[23.3,60],[24,59]];
+    var r=rnd(7), pts=[], soma=0, n=288, i, h, j, val;
+    for(i=0;i<=n;i++){h=i*24/n; for(j=0;j<k.length-1&&k[j+1][0]<h;j++); var a=k[j],b=k[Math.min(j+1,k.length-1)]; var u=b[0]===a[0]?0:(h-a[0])/(b[0]-a[0]); val=a[1]+(b[1]-a[1])*u; var dia=(h>6.5&&h<22)?1:.45; val+=(r()-.5)*7*dia; pts.push([h,val]); if(i<n)soma+=val;}
+    var desl=74-soma/n; for(i=0;i<pts.length;i++)pts[i][1]+=desl;
+    return pts;
+  })();
+  function desenhaHolter(t){
+    var m={l:pequeno()?26:30,r:8,t:8,b:16}, tira=H*.28, ph=H-tira-m.t-m.b-8, pw=W-m.l-m.r, yMin=40, yMax=120;
+    function X(h){return m.l+h/24*pw;} function Y(v){return m.t+(yMax-v)/(yMax-yMin)*ph;}
+    [60,80,100].forEach(function(v){linhaH(Y(v),m.l,W-m.r,EIXO);txt(String(v),m.l-5,Y(v)+3.5,'right');});
+    linhaH(m.t+ph,m.l,W-m.r,EIXO_FORTE);
+    for(var h=0;h<=24;h+=6)txt((h<10?'0':'')+h+'h',X(h),m.t+ph+12,h===0?'left':(h===24?'right':'center'));
+    txt('bpm',m.l+4,m.t+9,'left',TXT,9.5,700);
+    var p=Math.min(1,t/4.5), lim=24*p, ult=null;
+    ctx.strokeStyle=VERDE;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.beginPath();
+    for(var i=0;i<HOLTER.length&&HOLTER[i][0]<=lim;i++){var q=HOLTER[i];if(i===0)ctx.moveTo(X(q[0]),Y(q[1]));else ctx.lineTo(X(q[0]),Y(q[1]));ult=q;}
+    ctx.stroke();
+    if(ult&&p<1){ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(X(ult[0]),Y(ult[1]),2.6,0,7);ctx.fill();}
+    // tira de ECG rolando (canal 1, 74 bpm)
+    var ty=H-tira, esc=tira*.5, base=ty+tira*.66, vel=(W-m.l)/2.2;
+    linhaH(ty-2,0,W,EIXO);
+    txt('ECG',2,ty+12,'left',TXT,9.5,700);
+    ctx.strokeStyle=VERDE;ctx.lineWidth=1.5;ctx.beginPath();
+    for(var x=0;x<=W-m.l;x++){var ts=t+5-(W-m.l-x)/vel, y=base-ecg(ts,'II',60/74)*esc; if(x===0)ctx.moveTo(m.l+x,y);else ctx.lineTo(m.l+x,y);}
+    ctx.stroke();
+  }
+
+  /* ---------- MAPA: pressao em 24 h, medida a cada 30 min ---------- */
+  var MAPA=(function(){
+    var r=rnd(11), out=[];
+    for(var i=0;i<48;i++){
+      var h=i/2, dorme=(h>=23||h<6), trans=(h>=6&&h<7.5)?(h-6)/1.5:((h>=22&&h<23)?1-(h-22):1);
+      var s=dorme?110:110+(125-110)*trans, d=dorme?66:66+(79-66)*trans;
+      s+=(r()-.5)*(dorme?8:12); d+=(r()-.5)*(dorme?6:8);
+      out.push([h,Math.round(s),Math.round(d)]);
+    }
+    out[0][1]=112;out[0][2]=67;
+    return out;
+  })();
+  var MAPA_RES=(function(){var sd=0,dd=0,nd=0,sn=0,dn=0,nn=0;MAPA.forEach(function(p){var dorme=(p[0]>=23||p[0]<6);if(dorme){sn+=p[1];dn+=p[2];nn++;}else{sd+=p[1];dd+=p[2];nd++;}});
+    var r={sd:Math.round(sd/nd),dd:Math.round(dd/nd),sn:Math.round(sn/nn),dn:Math.round(dn/nn)};r.desc=Math.round((1-r.sn/r.sd)*100);return r;})();
+  function desenhaMAPA(t){
+    var m={l:pequeno()?28:32,r:8,t:22,b:16}, pw=W-m.l-m.r, ph=H-m.t-m.b, yMin=50, yMax=150;
+    function X(h){return m.l+h/24*pw;} function Y(v){return m.t+(yMax-v)/(yMax-yMin)*ph;}
+    // faixa do sono
+    ctx.fillStyle='rgba(230,235,239,.06)';ctx.fillRect(X(0),m.t,X(6)-X(0),ph);ctx.fillRect(X(23),m.t,X(24)-X(23),ph);
+    txt('sono',X(3),m.t+ph-5,'center',TXT,9.5,700);
+    [60,80,100,120,140].forEach(function(v){linhaH(Y(v),m.l,W-m.r,EIXO);txt(String(v),m.l-5,Y(v)+3.5,'right');});
+    linhaH(m.t+ph,m.l,W-m.r,EIXO_FORTE);
+    for(var h=0;h<=24;h+=6)txt((h<10?'0':'')+h+'h',X(h),m.t+ph+12,h===0?'left':(h===24?'right':'center'));
+    txt('mmHg',m.l+4,m.t-8,'left',TXT,9.5,700);
+    var n=Math.min(48,Math.floor(t/.1)+1);
+    [[1,VERDE,true],[2,VERDE_CLARO,false]].forEach(function(c){
+      ctx.strokeStyle=c[1];ctx.lineWidth=1.4;ctx.beginPath();
+      for(var i=0;i<n;i++){var p=MAPA[i];if(i===0)ctx.moveTo(X(p[0]),Y(p[c[0]]));else ctx.lineTo(X(p[0]),Y(p[c[0]]));}
+      ctx.stroke();
+      for(var j=0;j<n;j++){var q=MAPA[j];ctx.beginPath();ctx.arc(X(q[0]),Y(q[c[0]]),pequeno()?1.7:2.1,0,7);if(c[2]){ctx.fillStyle=c[1];ctx.fill();}else{ctx.fillStyle='#1F2326';ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=1.2;ctx.stroke();}}
+    });
+    var at=MAPA[n-1], hh=Math.floor(at[0]), mm=at[0]%1?'30':'00';
+    if(principal)elValor.textContent=(reduz||t<.1?'122/78':at[1]+'/'+at[2])+' mmHg';
+    if(!reduz&&n<48){txt((hh<10?'0':'')+hh+':'+mm,X(at[0]),Y(at[1])-8,'center','#E6EBEF',9.5,700);}
+    if(n>=48||reduz){txt('vigília '+MAPA_RES.sd+'/'+MAPA_RES.dd+' · sono '+MAPA_RES.sn+'/'+MAPA_RES.dn+' · queda '+MAPA_RES.desc+'%',W-m.r,m.t-8,'right','#E6EBEF',pequeno()?8.5:9.5,700);}
+  }
+
+  /* ---------- EEG: 8 canais, montagem bipolar 10-20 ---------- */
+  var CANAIS=['Fp1-F3','F3-C3','C3-P3','P3-O1','Fp2-F4','F4-C4','C4-P4','P4-O2'];
+  var EEG=(function(){
+    var r=rnd(23), perfil=[[.12,.14,.08,.18],[.10,.10,.18,.10],[.08,.08,.35,.08],[.09,.08,.56,.08],[.12,.14,.08,.18],[.10,.10,.18,.10],[.08,.08,.35,.08],[.09,.08,.52,.08]];
+    // perfil: [beta, teta, alfa, lento]
+    return perfil.map(function(pf){
+      var c=[],i;
+      for(i=0;i<4;i++)c.push([14+r()*14,pf[0]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<2;i++)c.push([4.5+r()*2.5,pf[1]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<4;i++)c.push([8.8+r()*2.2,pf[2]*(.35+r()*.4),r()*6.28]);
+      for(i=0;i<2;i++)c.push([.8+r()*1.6,pf[3]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<5;i++)c.push([22+r()*22,.05,r()*6.28]);
+      return {c:c,env:[.25+r()*.35,r()*6.28]};
+    });
+  })();
+  function eeg(t,ch){var o=EEG[ch],v=0,c=o.c,amb=.62+.38*Math.sin(2*Math.PI*o.env[0]*t+o.env[1]);
+    for(var i=0;i<c.length;i++){var a=c[i][1]; if(c[i][0]>8.5&&c[i][0]<11.5)a*=amb; v+=a*Math.sin(2*Math.PI*c[i][0]*t+c[i][2]);}
+    return v;}
+  function desenhaEEG(t){
+    var esq=pequeno()?42:48, larg=W-esq, vel=larg/2.6, linha=H/8, T=t+4;
+    for(var ch=0;ch<8;ch++){
+      var base=linha*ch+linha*.5, esc=linha*.42;
+      if(ch===4)linhaH(linha*4,0,W,EIXO);
+      txt(CANAIS[ch],0,base+3.5,'left',TXT,pequeno()?8.5:9.5,700);
+      ctx.strokeStyle=VERDE;ctx.lineWidth=1.2;ctx.lineJoin='round';ctx.beginPath();
+      for(var x=0;x<=larg;x++){var ts=T-(larg-x)/vel, y=base-Math.max(-1.15,Math.min(1.15,eeg(ts,ch)))*esc; if(x===0)ctx.moveTo(esq+x,y);else ctx.lineTo(esq+x,y);}
+      ctx.stroke();
+    }
+    // escala de tempo: 1 s
+    var sx=W-vel-2, sy=H-2; ctx.strokeStyle=EIXO_FORTE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,sy-3);ctx.lineTo(sx,sy);ctx.lineTo(sx+vel,sy);ctx.lineTo(sx+vel,sy-3);ctx.stroke(); txt('1 s',sx+vel/2,sy-4,'center',TXT,9,700);
+  }
+
+  /* ---------- exames ---------- */
+  var EX=[
+    {nome:'ECG · ritmo sinusal',valor:'FC 72 bpm',rot:'ECG com 3 derivações (I, II e V1) em ritmo sinusal, 72 bpm',f:desenhaECG},
+    {nome:'Espirometria · fluxo-volume',valor:'VEF1/CVF 81%',rot:'Espirometria, curva fluxo-volume com CVF 4,2 L e VEF1 3,4 L',f:desenhaEspiro},
+    {nome:'Holter · 24 h',valor:'FC média 74 bpm',rot:'Holter de 24 horas, tendência da frequência cardíaca com média de 74 bpm',f:desenhaHolter},
+    {nome:'MAPA · 24 h',valor:'122/78 mmHg',rot:'MAPA de 24 horas, pressão arterial medida a cada 30 minutos, com queda noturna normal',f:desenhaMAPA},
+    {nome:'EEG · 8 canais · 10-20',valor:'alfa 10 Hz',rot:'EEG de 8 canais na montagem bipolar 10-20, ritmo alfa posterior',f:desenhaEEG}
+  ];
+  var atual=0, relogio=0, inicio=0, dur=6, ultimo=null, raf=0, visivel=true, naTela=true;
+
+  function mede(){
+    var r=cv.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1);
+    W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  }
+  function desenha(){
+    if(!W)return;
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    var t=reduz?30:relogio-inicio;
+    EX[atual].f(t);
+    var p=reduz?100:Math.min(100,(relogio-inicio)/dur*100);
+    abas[atual].style.setProperty('--p',p.toFixed(1)+'%');
+  }
+  function mostra(i,manual){
+    abas[atual].style.removeProperty('--p');
+    atual=i; inicio=relogio; dur=manual?10:6;
+    abas.forEach(function(b,k){var on=k===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
+    painel.setAttribute('aria-labelledby',abas[i].id);
+    elNome.textContent=EX[i].nome; elValor.textContent=EX[i].valor; cv.setAttribute('aria-label',EX[i].rot+', simulação ilustrativa');
+    desenha();
+  }
+  function quadro(ts){
+    raf=0; if(!visivel||!naTela){ultimo=null;return;}
+    if(ultimo!==null)relogio+=Math.min(.1,(ts-ultimo)/1000);
+    ultimo=ts;
+    if(relogio-inicio>=dur)mostra((atual+1)%EX.length,false);
+    desenha();
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!reduz&&!raf&&visivel&&naTela)raf=requestAnimationFrame(quadro);}
+
+  abas.forEach(function(b,i){
+    b.addEventListener('click',function(){mostra(i,true);liga();});
+    b.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d)return;
+      e.preventDefault(); var n=(atual+d+EX.length)%EX.length; mostra(n,true); abas[n].focus(); liga();
+    });
+  });
+  document.addEventListener('visibilitychange',function(){visivel=!document.hidden; if(visivel)liga();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){naTela=es[0].isIntersecting; if(naTela)liga();}).observe(monitor);}
+  if('ResizeObserver' in window){new ResizeObserver(function(){mede();desenha();}).observe(cv);} else window.addEventListener('resize',function(){mede();desenha();});
+  mede(); mostra(0,false); liga();
+  // reaproveitado pelas cenas do topo (cenas-topo.js): desenha o exame i num outro canvas 2D
+  window.InovaExames={total:EX.length,reduz:reduz,pinta:function(c2,w,h,i,t){
+    var sc=ctx,sw=W,sh=H; ctx=c2;W=w;H=h;principal=false;
+    try{EX[i].f(t);}finally{ctx=sc;W=sw;H=sh;principal=true;}
+  }};
+  window._monitorExames={mostra:function(i){mostra(i,true);},estado:function(){return {atual:atual,relogio:relogio,raf:!!raf};}};
+})();
+</script><script>/* Cenas do topo: 5 fotos (pessoa fazendo cada exame + computador), em crossfade lento (3 s cada).
+   Na tela do computador de cada foto, um <canvas> desenha o gráfico do exame correspondente,
+   com os mesmos desenhos do monitor (monitor-exames.js: window.InovaExames).
+   Posição da tela na foto: variáveis CSS do slide, em % da foto (--tx, --ty, --tw, --th; --tt opcional para inclinar).
+   Enquanto não houver foto (data-src vazio), fica o bloco provisório e nada anima.
+   prefers-reduced-motion: primeira cena parada, sem troca. Pausa com a aba escondida ou o bloco fora da tela. */
+(function(){
+  var box=document.querySelector('.cenas'); if(!box)return;
+  var slides=[].slice.call(box.querySelectorAll('.cena'));
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR=3, prontos=[], atual=-1, anterior=-1, inicio=0, relogio=0, ultimo=null, raf=0, visivel=true, naTela=true, DPR=1;
+  var FUNDO='#1F2326', GRADE='rgba(64,176,120,.08)';
+
+  function pinta(sl,t){
+    var cv=sl.querySelector('canvas'), ex=window.InovaExames; if(!cv||!ex)return;
+    var w=cv.offsetWidth, h=cv.offsetHeight; if(!w||!h)return;
+    var pw=Math.round(w*DPR), ph=Math.round(h*DPR); if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
+    var c=cv.getContext('2d');
+    /* tela pequena na foto: desenha num tamanho virtual mínimo e reduz, para os textos não encavalarem */
+    var k=Math.max(1,300/w); c.setTransform(DPR/k,0,0,DPR/k,0,0); w*=k; h*=k;
+    c.fillStyle=FUNDO; c.fillRect(0,0,w,h);
+    c.strokeStyle=GRADE; c.lineWidth=1; c.beginPath();
+    for(var x=10;x<w;x+=20){c.moveTo(Math.round(x)+.5,0);c.lineTo(Math.round(x)+.5,h);}
+    for(var y=10;y<h;y+=20){c.moveTo(0,Math.round(y)+.5);c.lineTo(w,Math.round(y)+.5);}
+    c.stroke();
+    var m=Math.max(4,w*.03); c.save(); c.translate(m,m);
+    ex.pinta(c,w-2*m,h-2*m,+sl.getAttribute('data-ex'),t);
+    c.restore();
+  }
+  /* data-quad no slide: os 4 cantos da tela na foto, em % (sup. esq., sup. dir., inf. dir., inf. esq.).
+     O canvas é deformado em perspectiva (matrix3d) para casar com a tela, mesmo inclinada. */
+  function homografia(w,h,q){
+    var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
+    var g=(sx*dy2-dx2*sy)/den, hh=(dx1*sy-sx*dy1)/den;
+    var a=x1-x0+g*x1, b=x3-x0+hh*x3, d=y1-y0+g*y1, e=y3-y0+hh*y3;
+    a/=w; d/=w; g/=w; b/=h; e/=h; hh/=h;
+    return 'matrix3d('+[a,d,0,g, b,e,0,hh, 0,0,1,0, x0,y0,0,1].join(',')+')';
+  }
+  function encaixa(){
+    slides.forEach(function(sl){
+      var qs=sl.getAttribute('data-quad'), cv=sl.querySelector('canvas'); if(!qs||!cv)return;
+      var W=sl.offsetWidth, H=sl.offsetHeight; if(!W||!H)return;
+      var q=qs.trim().split(/\s+/).map(function(p){var v=p.split(',');return [parseFloat(v[0])/100*W,parseFloat(v[1])/100*H];});
+      var w=Math.round((Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])+Math.hypot(q[2][0]-q[3][0],q[2][1]-q[3][1]))/2);
+      var h=Math.round((Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1])+Math.hypot(q[2][0]-q[1][0],q[2][1]-q[1][1]))/2);
+      var s=cv.style; s.left='0'; s.top='0'; s.width=w+'px'; s.height=h+'px'; s.transformOrigin='0 0'; s.borderRadius='2px';
+      s.transform=homografia(w,h,q);
+    });
+  }
+  function mostra(k){
+    anterior=atual; atual=k; inicio=relogio;
+    slides.forEach(function(sl,i){sl.classList.toggle('ativa',i===prontos[k]);sl.setAttribute('aria-hidden',i===prontos[k]?'false':'true');});
+  }
+  function quadro(ts){
+    raf=0; if(!visivel||!naTela){ultimo=null;return;}
+    if(ultimo!==null)relogio+=Math.min(.1,(ts-ultimo)/1000); ultimo=ts;
+    if(prontos.length>1&&relogio-inicio>=DUR)mostra((atual+1)%prontos.length);
+    pinta(slides[prontos[atual]],relogio-inicio);
+    if(anterior>=0&&relogio-inicio<1.6)pinta(slides[prontos[anterior]],relogio-inicio+DUR); // a que está saindo continua viva no crossfade
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!reduz&&!raf&&visivel&&naTela&&prontos.length)raf=requestAnimationFrame(quadro);}
+  function pronta(i){
+    if(prontos.indexOf(i)>=0)return;
+    prontos.push(i); prontos.sort(function(a,b){return a-b;});
+    slides[i].classList.add('tem-foto'); box.classList.add('tem-foto');
+    if(atual<0){mostra(0);} else {atual=prontos.indexOf(slides.indexOf(box.querySelector('.cena.ativa')));}
+    encaixa(); if(reduz)pinta(slides[prontos[atual]],30); else liga();
+  }
+  function carrega(){
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    slides.forEach(function(sl,i){
+      var img=sl.querySelector('img'), src=img&&img.getAttribute('data-src');
+      if(!src)return;
+      img.addEventListener('load',function(){pronta(i);},{once:true});
+      img.src=src; if(img.complete&&img.naturalWidth)pronta(i);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){visivel=!document.hidden;liga();});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){naTela=es[0].isIntersecting;liga();}).observe(box);
+  window.addEventListener('resize',function(){encaixa();if(reduz&&atual>=0)pinta(slides[prontos[atual]],30);});
+  carrega();
+  window._cenasTopo={carrega:carrega,estado:function(){return {prontos:prontos.slice(),atual:atual,raf:!!raf};}};
+})();
+</script><script>/* Secao 3: cinco telas de exame (simulacao ilustrativa), com cara de software de equipamento.
+   Cada tela alterna defeitos de aparelho desatualizado; o alarme aparece numa faixa de aviso.
+   Embaixo, a fila de pacientes conta ate 150. Pausa fora da tela e com a aba escondida.
+   Movimento reduzido: quadro parado no pior defeito. */
+(function(){
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mesmas cores e fonte do monitor da primeira dobra (monitor-exames.js) */
+  var COR={traco:'#40B078',ponta:'#CFF0DE',ref:'rgba(230,235,239,.45)',eixo:'rgba(230,235,239,.22)',texto:'#A3ABB3',claro:'#E6EBEF',buraco:'rgba(214,150,60,.18)',falha:'rgba(222,160,80,.75)'};
+  var FONTE=getComputedStyle(document.body).fontFamily;
+  var DUR=4.6;
+  function h(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  function g(x,mu,s,a){var d=x-mu;return a*Math.exp(-(d*d)/(2*s*s));}
+  function ecg(t){var rr=.84,p=((t%rr)+rr)%rr;return g(p,.12,.022,.12)+g(p,.205,.007,-.12)+g(p,.22,.009,1)+g(p,.238,.008,-.26)+g(p,.42,.04,.28);}
+
+  /* grade de papel: linha fina a cada 1 mm, grossa a cada 5 mm */
+  function papel(){} // grade verde vem do CSS da tela, igual ao monitor de cima
+  function eixos(c,m,W,H,k){c.strokeStyle=COR.ref;c.lineWidth=1;c.lineWidth=k;c.beginPath();c.moveTo(m.l,m.t);c.lineTo(m.l,H-m.b);c.lineTo(W-m.r,H-m.b);c.stroke();}
+  function linha(c,W,f,cor,lw,tr){c.strokeStyle=cor;c.lineWidth=lw;c.lineJoin='round';c.setLineDash(tr||[]);c.beginPath();var ini=true;for(var x=0;x<=W;x++){var y=f(x);if(y===null){ini=true;continue;}if(ini){c.moveTo(x,y);ini=false;}else c.lineTo(x,y);}c.stroke();c.setLineDash([]);}
+  function txt(c,s,x,y,px,cor,al,peso,mono){c.fillStyle=cor||COR.texto;c.font=(peso||'600')+' '+px+'px '+(mono?'ui-monospace,Menlo,Consolas,monospace':FONTE);c.textAlign=al||'left';c.textBaseline='middle';c.fillText(s,x,y);}
+  function horas(c,X,y,k){['0h','6h','12h','18h','24h'].forEach(function(s,i){txt(c,s,X(i*6),y,9*k,COR.texto,i===0?'left':i===4?'right':'center');});}
+
+  var EXAMES={
+    ecg:{pior:2,defeitos:[
+      {rot:'INTERFERÊNCIA DA REDE 60 Hz',par:'25 mm/s · sem filtro',lei:[['FC','72','bpm'],['PR','---',''],['QRS','---','']],f:function(ts,x,L){return ecg(ts+L*.03)*(L?1.1:.8)+.16*Math.sin(x*2.2);}},
+      {rot:'ELETRODO OXIDADO · LINHA DE BASE INSTÁVEL',par:'25 mm/s · 10 mm/mV',lei:[['FC','7?','bpm'],['Ruído','alto',''],['Contato','ruim','']],f:function(ts,x,L){return ecg(ts)*(L?1.1:.8)+(h(Math.floor(ts*90)+L*999)-.5)*.42+.55*Math.sin(2*Math.PI*.35*ts+L)+.25*Math.sin(2*Math.PI*.9*ts);}},
+      {rot:'DERIVAÇÃO SOLTA · II',par:'25 mm/s · 10 mm/mV',lei:[['FC','72','bpm'],['II','sem sinal',''],['Laudo','bloqueado','']],f:function(ts,x,L){return L?(h(Math.floor(ts*200))-.5)*.03:ecg(ts)*.8;}},
+      {rot:'CALIBRAÇÃO VENCIDA · PULSO DE 1 mV FORA DA ALTURA',par:'25 mm/s · 10 mm/mV',cal:true,lei:[['FC','72','bpm'],['Cal.','0,6 mV',''],['Validade','vencida','']],f:function(ts,x,L){return ecg(ts)*(L?1.1:.8)*.6;}}],
+      desenha:function(c,W,H,t,d,k){
+        var mm=Math.max(4,W/60);papel(c,W,H,mm);
+        var esc=mm*10*.9,bases=[H*.38,H*.82],janela=2.6,x0=d.cal?Math.round(mm*9):Math.round(mm*3);
+        for(var L=0;L<2;L++){
+          var b=bases[L];
+          linha(c,W,function(x){if(x<x0)return null;var ts=t-(W-x)/W*janela;return Math.max(2,Math.min(H-2,b-d.f(ts,x,L)*esc*.9));},COR.traco,k*1.8);
+          txt(c,L?'II':'I',4*k,b-esc*.95,10*k,COR.claro,'left','600');
+          if(d.cal){var px=mm*2.5,pw=mm*4;
+            c.strokeStyle=COR.ref;c.lineWidth=k;c.setLineDash([3*k,3*k]);c.strokeRect(px,b-esc,pw,esc);c.setLineDash([]);
+            c.strokeStyle=COR.traco;c.lineWidth=k*1.6;c.beginPath();c.moveTo(px,b);c.lineTo(px,b-esc*.6);c.lineTo(px+pw,b-esc*.6);c.lineTo(px+pw,b);c.stroke();}
+        }
+        if(d.cal)txt(c,'1 mV',mm*2.5,bases[0]-mm*10*.9-7*k,9*k,COR.texto);
+      }},
+    espiro:{pior:2,defeitos:[
+      {rot:'TURBINA SUJA · CURVA FORA DO PADRÃO',par:'fluxo × volume',lei:[['CVF','3,12','L'],['VEF1','2,41','L'],['PFE','5,8','L/s']]},
+      {rot:'ESFORÇO INVÁLIDO · SOPRO DUPLO',par:'fluxo × volume',lei:[['PFE 1º','7,8','L/s'],['PFE 2º','6,1','L/s'],['Manobra','repetir','']]},
+      {rot:'VERIFICAÇÃO 3 L REPROVADA',par:'seringa 3 L',lei:[['Seringa','3,00','L'],['Medido','3,24','L'],['Erro','+8,0','%']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},p=Math.min(1,tl/2),iw=W-m.l-m.r,ih=H-m.t-m.b;
+        var mm=Math.max(4,iw/40);papel(c,W-m.r,H-m.b,mm,m.l,m.t);eixos(c,m,W,H,k);
+        if(d.rot.indexOf('ESFORÇO')===0){
+          // quem sopra duas vezes: o fluxo cai e sobe de novo antes do fim (duplo pico)
+          var fp=function(v){return v<.35?9*Math.pow(v/.35,.7):9*Math.pow(Math.max(0,1-(v-.35)/3.85),1.25);};
+          var f2=function(v){var a=v<.35?7.8*Math.pow(v/.35,.7):7.8*Math.exp(-(v-.35)*1.4);return a+g(v,2.05,.34,5.45);};
+          var Yd=function(f){return H-m.b-f/10*ih;},Vd=function(x){return (x-m.l)/iw*5;};
+          linha(c,W,function(x){var v=Vd(x);if(v<0||v>4.2)return null;return Yd(fp(v));},COR.ref,k*1.2,[4*k,3*k]);
+          linha(c,W,function(x){var v=Vd(x);if(v<0||v>4*p)return null;return Yd(Math.max(0,f2(v)));},COR.traco,k*1.6);
+          [0,5,10].forEach(function(f){txt(c,String(f),m.l-5*k,Yd(f),9*k,COR.texto,'right');});
+          [0,1,2,3,4,5].forEach(function(v){txt(c,String(v),m.l+v/5*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'L/s',m.l+4*k,m.t+6*k,9*k,COR.texto);txt(c,'L',W-m.r,H-m.b-8*k,9*k,COR.texto,'right');
+          txt(c,'- - previsto',W-m.r-2*k,m.t+8*k,9*k,COR.ref,'right');
+          if(p>.15)txt(c,'1º',m.l+.35/5*iw,Yd(7.8)-9*k,10*k,COR.claro,'center','700');
+          if(p>.55)txt(c,'2º',m.l+2.05/5*iw,Yd(f2(2.05))-9*k,10*k,COR.claro,'center','700');
+        }else if(d.rot.indexOf('TURBINA')===0){
+          var fv=function(v){return v<.35?9*Math.pow(v/.35,.7):9*Math.pow(Math.max(0,1-(v-.35)/3.85),1.25);};
+          var Y=function(f){return H-m.b-f/10*ih;},V=function(x){return (x-m.l)/iw*5;};
+          linha(c,W,function(x){var v=V(x);if(v<0||v>4.2)return null;return Y(fv(v));},COR.ref,k*1.2,[4*k,3*k]);
+          linha(c,W,function(x){var v=V(x);if(v<0||v>4*p)return null;var f=Math.min(fv(v)*.94,5.8)+(h(Math.floor(v*28))-.5)*1.3*(v>.05?1:0);return Y(Math.max(0,f));},COR.traco,k*1.6);
+          [0,5,10].forEach(function(f){txt(c,String(f),m.l-5*k,Y(f),9*k,COR.texto,'right');});
+          [0,1,2,3,4,5].forEach(function(v){txt(c,String(v),m.l+v/5*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'L/s',m.l+4*k,m.t+6*k,9*k,COR.texto);txt(c,'L',W-m.r,H-m.b-8*k,9*k,COR.texto,'right');
+          txt(c,'- - previsto',W-m.r-2*k,m.t+8*k,9*k,COR.ref,'right');
+        }else{
+          var Y2=function(v){return H-m.b-v/4*ih;},S=function(x){return (x-m.l)/iw*3;};
+          var y3=Y2(3);c.strokeStyle=COR.ref;c.lineWidth=k*1.2;c.setLineDash([4*k,3*k]);c.beginPath();c.moveTo(m.l,y3);c.lineTo(W-m.r,y3);c.stroke();c.setLineDash([]);
+          linha(c,W,function(x){var s=S(x);if(s<0||s>3*p)return null;return Y2(3.24*(1-Math.exp(-s*2.4)));},COR.traco,k*1.6);
+          [0,1,2,3,4].forEach(function(v){txt(c,String(v),m.l-5*k,Y2(v),9*k,COR.texto,'right');});
+          [0,1,2,3].forEach(function(s){txt(c,s+'s',m.l+s/3*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'3,00 L',W-m.r-2*k,y3+9*k,9*k,COR.ref,'right');
+          if(p>.8)txt(c,'3,24 L',W-m.r-2*k,Y2(3.24)-9*k,11*k,COR.claro,'right','700',true);
+        }
+      }},
+    holter:{pior:0,defeitos:[
+      {rot:'SEM SINAL · 6 h 20 min SEM REGISTRO',par:'FC · 24 h',lei:[['Gravado','17h40','/ 24h'],['FC méd.','74','bpm'],['Perda','26','%']]},
+      {rot:'BATERIA FRACA · GRAVAÇÃO INTERROMPIDA',par:'FC · 24 h',lei:[['Gravado','9h30','/ 24h'],['Bateria','3','%'],['Exame','repetir','']]},
+      {rot:'ARTEFATO DE MOVIMENTO',par:'tira · 25 mm/s',lei:[['FC','---','bpm'],['Ruído','alto',''],['Análise','inválida','']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        if(d.rot.indexOf('ARTEFATO')===0){
+          var mm=Math.max(4,W/60);papel(c,W,H,mm);var esc=mm*9,b=H*.6;
+          linha(c,W,function(x){var ts=t-(W-x)/W*2.6,fase=((ts%2.2)+2.2)%2.2,burst=fase>.5&&fase<1.4?1:0;return Math.max(2,Math.min(H-2,b-(ecg(ts)+burst*((h(Math.floor(ts*45))-.5)*2.2+.9*Math.sin(ts*7)))*esc));},COR.traco,k*1.5);
+          txt(c,'CM5',4*k,b-esc*1.1,10*k,COR.claro,'left','600');return;
+        }
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},iw=W-m.l-m.r,ih=H-m.t-m.b;
+        papel(c,W-m.r,H-m.b,Math.max(4,iw/48),m.l,m.t);eixos(c,m,W,H,k);
+        var X=function(hr){return m.l+hr/24*iw;},Y=function(b){return H-m.b-(b-40)/100*ih;},hrv=function(hh){return 74+16*Math.sin((hh-15)/24*2*Math.PI)+(h(Math.floor(hh*20))-.5)*10;};
+        var bur=d.rot.indexOf('SEM SINAL')===0?[[2.5,6.5],[13,15.3]]:[],fim=d.rot.indexOf('BATERIA')===0?9.5:24,ate=Math.min(fim,24*Math.min(1,tl/2.4));
+        c.fillStyle=COR.buraco;bur.forEach(function(r){c.fillRect(X(r[0]),m.t,X(r[1])-X(r[0]),ih);});
+        linha(c,W,function(x){var hh=(x-m.l)/iw*24;if(hh<0||hh>ate)return null;for(var i=0;i<bur.length;i++)if(hh>=bur[i][0]&&hh<bur[i][1])return null;return Y(hrv(hh));},COR.traco,k*1.4);
+        [60,100,140].forEach(function(v){txt(c,String(v),m.l-5*k,Y(v),9*k,COR.texto,'right');});
+        txt(c,'bpm',m.l+4*k,m.t+6*k,9*k,COR.texto);horas(c,X,H-m.b+9*k,k);
+        if(fim<24&&tl>1.2){c.strokeStyle=COR.ref;c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(X(9.5),m.t);c.lineTo(X(9.5),H-m.b);c.stroke();c.setLineDash([]);txt(c,'fim 9h30',X(9.5)+4*k,m.t+8*k,9*k,COR.claro,'left','600');}
+      }},
+    mapa:{pior:1,defeitos:[
+      {rot:'BRAÇADEIRA VAZANDO · LEITURAS PERDIDAS',par:'PA · 24 h',lei:[['Válidas','14','/ 24'],['PA méd.','124/79','mmHg'],['Falhas','10','']]},
+      {rot:'ERRO DE LEITURA',par:'última medida',lei:[['PA','---/---','mmHg'],['Código','E04',''],['Hora','14:32','']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        if(d.rot.indexOf('ERRO')===0){
+          papel(c,W,H,Math.max(4,W/48));
+          c.fillStyle='#171A1D';c.fillRect(W*.1,H*.12,W*.8,H*.76);c.strokeStyle=COR.eixo;c.lineWidth=k;c.strokeRect(W*.1,H*.12,W*.8,H*.76);
+          txt(c,'SIS',W*.16,H*.26,9*k,COR.texto);txt(c,'DIA',W*.16,H*.56,9*k,COR.texto);
+          txt(c,'---',W*.84,H*.32,Math.round(H*.2),COR.claro,'right','700',true);
+          txt(c,'---',W*.84,H*.6,Math.round(H*.14),COR.texto,'right','700',true);
+          txt(c,'E04 · reinflando',W*.16,H*.8,9*k,COR.texto);return;
+        }
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},iw=W-m.l-m.r,ih=H-m.t-m.b;
+        papel(c,W-m.r,H-m.b,Math.max(4,iw/48),m.l,m.t);eixos(c,m,W,H,k);
+        var X=function(hr){return m.l+hr/24*iw;},Y=function(p){return H-m.b-(p-40)/140*ih;};
+        c.fillStyle='rgba(64,176,120,.10)';c.fillRect(m.l,Y(135),iw,Y(110)-Y(135));c.fillRect(m.l,Y(88),iw,Y(68)-Y(88));
+        var ate=24*Math.min(1,tl/2.4);
+        for(var i=0;i<24;i++){if(i>ate)break;var xx=X(i+.5);
+          if(h(i*7+3)<.38){c.strokeStyle=COR.falha;c.lineWidth=k;c.beginPath();c.moveTo(xx-2.5*k,H-m.b-6*k);c.lineTo(xx+2.5*k,H-m.b-1*k);c.moveTo(xx+2.5*k,H-m.b-6*k);c.lineTo(xx-2.5*k,H-m.b-1*k);c.stroke();continue;}
+          var sp=h(i*13+1)<.35?1:0,s=122+(h(i+5)-.5)*14+sp*(h(i*3)-.5)*90,di=78+(h(i+9)-.5)*10+sp*(h(i*5)-.5)*60;
+          c.fillStyle=COR.traco;c.beginPath();c.arc(xx,Y(s),2.5*k,0,7);c.fill();
+          c.strokeStyle=COR.traco;c.lineWidth=1.3*k;c.beginPath();c.arc(xx,Y(di),2.5*k,0,7);c.stroke();}
+        [60,100,140,180].forEach(function(v){txt(c,String(v),m.l-5*k,Y(v),9*k,COR.texto,'right');});
+        txt(c,'mmHg',m.l+4*k,m.t+6*k,9*k,COR.texto);horas(c,X,H-m.b+9*k,k);
+      }},
+    eeg:{pior:1,defeitos:[
+      {rot:'IMPEDÂNCIA ALTA · Fp2 E T4',par:'30 mm/s · 7 µV/mm',lei:[['Fp2','48','kΩ'],['T4','35','kΩ'],['Limite','10','kΩ']]},
+      {rot:'CANAL MORTO · O1',par:'30 mm/s · 7 µV/mm',lei:[['O1','0','µV'],['Canais','7','/ 8'],['Laudo','parcial','']]},
+      {rot:'INTERFERÊNCIA DA REDE 60 Hz',par:'30 mm/s · sem filtro',lei:[['Canais','5','/ 8'],['60 Hz','alto',''],['Leitura','ruim','']]}],
+      desenha:function(c,W,H,t,d,k){
+        var nomes=['Fp1','Fp2','C3','C4','T3','T4','O1','O2'],N=8,lab=26*k,dy=H/(N+.3),esc=dy*.3;
+        papel(c,W,H,Math.max(4,W/60),lab,0);
+        c.strokeStyle=COR.eixo;c.beginPath();c.moveTo(lab+.5,0);c.lineTo(lab+.5,H);c.stroke();
+        for(var ch=0;ch<N;ch++){
+          var b=dy*(ch+.65);txt(c,nomes[ch],4*k,b,9*k,COR.claro,'left','600');
+          linha(c,W,function(x){if(x<lab+2)return null;var ts=t-(W-x)/W*3,v=.55*Math.sin(2*Math.PI*(9+ch*.3)*ts+ch)+.35*Math.sin(2*Math.PI*3.7*ts+ch*2)+(h(Math.floor(ts*120)+ch*77)-.5)*.35;
+            if(d.rot.indexOf('IMPED')===0){if(ch===1)v=(h(Math.floor(ts*70)+5)-.5)*4.2;if(ch===5)v*=.15;}
+            if(d.rot.indexOf('CANAL')===0&&ch===6)v=(h(Math.floor(ts*300))-.5)*.04;
+            if(d.rot.indexOf('INTERF')===0&&(ch===0||ch===2||ch===3||ch===5||ch===7))v+=.9*Math.sin(x*2.3);
+            return Math.max(b-dy*.55,Math.min(b+dy*.55,b-v*esc));},COR.traco,k*1.05);
+        }
+      }}
+  };
+
+  /* ---------- telas ---------- */
+  var ICONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var paineis=[];
+  document.querySelectorAll('.painel-defeito[data-exame]').forEach(function(el){
+    var id=el.getAttribute('data-exame'),ex=EXAMES[id];if(!ex)return;
+    var cv=el.querySelector('canvas');if(!cv||!cv.getContext)return;
+    var al=el.querySelector('.alarme');if(al)al.innerHTML=ICONE+'<span></span>';
+    paineis.push({el:el,ex:ex,cv:cv,ctx:cv.getContext('2d'),al:al,alTxt:al&&al.querySelector('span'),par:el.querySelector('.mon-param'),lei:el.querySelector('.mon-leituras'),atual:-1,vis:false,W:0,H:0,k:1,off:paineis.length*1.3});
+  });
+  function mede(p){var dpr=Math.min(window.devicePixelRatio||1,2),r=p.cv.getBoundingClientRect();p.k=dpr;p.W=Math.max(1,Math.round(r.width*dpr));p.H=Math.max(1,Math.round(r.height*dpr));if(p.cv.width!==p.W||p.cv.height!==p.H){p.cv.width=p.W;p.cv.height=p.H;}}
+  function desenha(p,t,fixo){
+    var n=p.ex.defeitos.length,tt=t+p.off,i=fixo!=null?fixo:Math.floor(tt/DUR)%n,tl=fixo!=null?99:tt%DUR,d=p.ex.defeitos[i];
+    var c=p.ctx;c.clearRect(0,0,p.W,p.H);
+    p.ex.desenha(c,p.W,p.H,tt,d,p.k,tl);
+    if(p.atual!==i){
+      p.atual=i;
+      if(p.alTxt){p.alTxt.textContent=d.rot;p.al.hidden=false;}
+      if(p.par)p.par.textContent=d.par;
+      if(p.lei)p.lei.innerHTML=d.lei.map(function(l){return '<span><i>'+l[0]+'</i><b>'+l[1]+'</b>'+(l[2]?'<em>'+l[2]+'</em>':'')+'</span>';}).join('');
+    }
+  }
+
+  /* fila de pacientes */
+  var num=document.getElementById('fila-num'),fila=document.getElementById('fila'),filaVis=false,tFila=0;
+  function poeFila(n){if(!num)return;num.textContent=n;var bolas=document.querySelectorAll('#fila i'),on=Math.round(n/150*bolas.length);for(var i=0;i<bolas.length;i++)bolas[i].classList.toggle('on',i<on);}
+
+  var relogio=0;
+  paineis.forEach(function(p){mede(p);desenha(p,0,reduz?p.ex.pior:null);});
+  if('ResizeObserver' in window)new ResizeObserver(function(){paineis.forEach(function(p){mede(p);desenha(p,relogio,reduz?p.ex.pior:null);});}).observe(document.querySelector('.defeitos')||document.body);
+  if(reduz){poeFila(150);return;}
+  poeFila(0);
+
+  var ultimo=null,raf=0;
+  function algumVisivel(){if(filaVis)return true;for(var i=0;i<paineis.length;i++)if(paineis[i].vis)return true;return false;}
+  function quadro(ts){
+    raf=0;if(document.hidden||!algumVisivel()){ultimo=null;return;}
+    var dt=ultimo===null?0:Math.min(.1,(ts-ultimo)/1000);ultimo=ts;relogio+=dt;
+    paineis.forEach(function(p){if(p.vis)desenha(p,relogio);});
+    if(filaVis){tFila=(tFila+dt)%16;poeFila(Math.min(150,Math.floor(tFila/13*150)));}
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!raf&&!document.hidden&&algumVisivel())raf=requestAnimationFrame(quadro);}
+  document.addEventListener('visibilitychange',liga);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===fila)filaVis=e.isIntersecting;else paineis.forEach(function(p){if(p.el===e.target)p.vis=e.isIntersecting;});});liga();},{threshold:.1});
+    paineis.forEach(function(p){io.observe(p.el);});if(fila)io.observe(fila);
+  }else{paineis.forEach(function(p){p.vis=true;});filaVis=true;liga();}
+  window._monitorDefeito={ir:function(t,tf){relogio=t;paineis.forEach(function(p){desenha(p,t);});if(tf!=null){tFila=tf;poeFila(Math.min(150,Math.floor(tFila/13*150)));}}};
+})();
+</script><script>
+// fila de pacientes (secao 3): 45 bolinhas = 3 dias x 15, so ilustrativo
+(function(){var f=document.getElementById('fila');if(!f)return;for(var i=0;i<45;i++){f.appendChild(document.createElement('i'));}})();
+// links das paginas de cada aparelho: ainda nao existem
+// abrindo do arquivo (prévia), os links limpos apontam para as páginas locais
+if(location.protocol==='file:'){document.querySelectorAll('a[data-local]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-local'));});}
+// menu de celular: fecha ao escolher um item
+document.querySelectorAll('.menu-cel a.mc').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open');});});
+// seletor de modelo nos cartoes com 2 aparelhos: troca a foto e o nome
+var MEDIDAS={'contec-90a':'20,7 × 9,6 × 6,2 cm','ecafix-12s-pc':'16 × 7,6 × 3,9 cm','contec-sp80b':'16 × 6,5 × 4,5 cm','mir-minispir':'14,2 × 5 × 2,6 cm','contec-kt88':'18,6 × 13,5 cm (frente)','vertex-sc823':'19,4 × 11 × 6,8 cm'};
+var NOMES={'contec-90a':'Eletrocardiógrafo Contec 90A','ecafix-12s-pc':'Eletrocardiógrafo ECAFIX 12S PC','contec-sp80b':'Espirômetro Contec SP80B','mir-minispir':'Espirômetro MIR Minispir','contec-kt88':'Eletroencefalógrafo Contec KT88','vertex-sc823':'Eletroencefalógrafo Vertex SC823'};
+document.querySelectorAll('.modelos[role="group"]').forEach(function(g){
+  var img=g.parentNode.querySelector('[data-foto] img');
+  g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!img)return;var m=b.getAttribute('data-modelo');
+    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    img.src='fotos/'+m+'/foto.webp';img.alt=NOMES[m]||'';
+    var md=g.parentNode.querySelector('.medidas span');if(md&&MEDIDAS[m]){md.textContent=MEDIDAS[m];md.parentNode.setAttribute('aria-label','Medidas: '+MEDIDAS[m]);}});
+});
+// inclinacao em perspectiva (no maximo 9 graus) ao passar o mouse ou arrastar
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('[data-foto]').forEach(function(f){
+    var inc=f.querySelector('.incl'),MAX=9;
+    function mexe(e){if(f.classList.contains('tem3d'))return;var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      x=Math.max(-.5,Math.min(.5,x));y=Math.max(-.5,Math.min(.5,y));
+      f.classList.add('ativa');inc.style.setProperty('--ry',(x*2*MAX).toFixed(2)+'deg');inc.style.setProperty('--rx',(-y*2*MAX).toFixed(2)+'deg');}
+    function solta(){f.classList.remove('ativa');inc.style.removeProperty('--rx');inc.style.removeProperty('--ry');}
+    f.addEventListener('pointermove',mexe);f.addEventListener('pointerdown',mexe);
+    f.addEventListener('pointerleave',solta);f.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')solta();});f.addEventListener('pointercancel',solta);
+  });
+})();
+// modelos 3D dos aparelhos: o visualizador (three.js, local) so carrega quando a secao chega perto da tela;
+// com movimento reduzido ou sem WebGL ficam as fotos
+(function(){var sec=document.getElementById('equipamentos');if(!sec||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+    var s=document.createElement('script');s.src='visualizador3d.js';s.async=true;document.body.appendChild(s);},{rootMargin:'400px 0px'});
+  io.observe(sec);})();
+// botao flutuante do WhatsApp: escondido enquanto a primeira dobra esta na tela (la ja tem o botao)
+(function(){var b=document.querySelector('.wa-float'),h=document.querySelector('.hero-grid');if(!b||!h||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){b.classList.toggle('escondido',es[0].isIntersecting);}).observe(h);})();
+// formulario de previa: nao envia
+// formulário: confere os obrigatórios, monta a mensagem e abre o WhatsApp do comercial (sem servidor)
+(function(){var f=document.getElementById('form-proposta');if(!f)return;var ok=document.getElementById('form-ok'),ORIGEM='página inicial',NUM='554731704341';
+  function rot(el){var l=el.id&&f.querySelector('label[for="'+el.id+'"]');return l?l.textContent.trim():(el.name||'');}
+  function aviso(t,erro,url){ok.className='ok'+(erro?' erro':'');ok.textContent=t;if(url){ok.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Se não abriu, toque aqui.';ok.appendChild(a);}ok.style.display='block';}
+  f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim())e.target.setAttribute('aria-invalid','false');});
+  f.addEventListener('submit',function(e){e.preventDefault();var primeiro=null;
+    [].slice.call(f.querySelectorAll('[required]')).forEach(function(c){var v=c.value.trim(),ruim=!v||(c.type==='tel'&&v.replace(/\D/g,'').length<10);c.setAttribute('aria-invalid',ruim?'true':'false');if(ruim&&!primeiro)primeiro=c;});
+    if(primeiro){aviso('Preencha '+rot(primeiro).toLowerCase()+(primeiro.type==='tel'?' com DDD':'')+' para enviar.',true);primeiro.focus();return;}
+    var linhas=['Olá! Quero uma proposta de comodato. Enviei pelo formulário da '+ORIGEM+' do site da InovaEquip.',''];
+    [].slice.call(f.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea')).forEach(function(c){var v=c.value.trim();if(v)linhas.push(rot(c)+': '+v);});
+    [].slice.call(f.querySelectorAll('fieldset')).forEach(function(fs){var m=[].slice.call(fs.querySelectorAll('input:checked')).map(function(i){return i.value;});var lg=fs.querySelector('legend');linhas.push((lg?lg.textContent.trim():'Opções')+': '+(m.length?m.join(', '):'a definir'));});
+    var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(linhas.join('\n'));
+    var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=url;}
+    aviso('Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.',false,url);});
+})();
+</script><script>
+// links internos (#proposta, #perguntas...): rola a página do Wix até o ponto, dentro deste bloco
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href').slice(1);var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return;
+  e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},700);}});
+// cabeçalho do Wix (outro bloco, mesma origem) pede para ir a um ponto da página
+function vaiPara(id){var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return false;el.scrollIntoView({behavior:'smooth',block:'start'});return true;}
+try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
+try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1200);}}catch(_){}
+// perguntas: uma aberta por vez (a altura do bloco no Wix é fixa)
+document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#perguntas details[open]').forEach(function(o){if(o!==d)o.removeAttribute('open');});});});
+</script></body></html>
