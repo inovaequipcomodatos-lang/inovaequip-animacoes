@@ -1,6 +1,7 @@
 # Gera os blocos da página do Blog no Wix, iguais à prévia aprovada (site-online/blog/index.html):
 #   blog-topo.html   trilha, título, números, "Os mais lidos" e os temas (um bloco de altura fixa)
 #   blog-cartao.html um cartão de artigo (vai dentro de uma repetição do Wix, um por post)
+#   blog-linha.html  uma linha com até 3 cartões (a página usa 7 linhas; o código esconde as que sobram)
 #   blog-fecha.html  a faixa verde "Sua agenda não para."
 #   blog/img/        as capas da prévia
 # Os posts vêm do próprio Wix (o código da página manda a lista para o blog-topo). O blog-topo junta
@@ -141,6 +142,37 @@ window.addEventListener('message',function(e){var d=e.data||{};if(d.inovaequip==
 avisaWix({inovaequip:'pronto'});
 </script></body></html>'''
 (AQUI / 'blog-cartao.html').write_text(CARTAO)
+
+# ---------------------------------------------------------------- linha (3 cartões lado a lado)
+LINHA = '''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="''' + BASE + '''" target="_top">
+<style>''' + CSSV['CSS'] + CSSV['CSS_LISTA'] + '''
+html,body{height:100%;overflow:hidden;background:transparent}
+body{padding:1px}
+#g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;height:100%;align-items:stretch}
+@media (max-width:700px){#g{grid-template-columns:1fr;gap:24px;height:auto}}
+.post{height:100%}
+.post .corpo{min-height:0}
+.post h2{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.post .resumo{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;flex:0 1 auto}
+.post .ver{margin-top:auto}
+</style></head><body>
+<div id="g"></div>
+<script>''' + COMUM + '''
+var g=document.getElementById('g');
+function cartao(p){var a=document.createElement('article');a.className='post';
+  a.innerHTML='<a><span class="img"><img alt="" width="880" height="1100" decoding="async"></span><span class="corpo"><span><span class="tag"></span></span><h2></h2><span class="resumo"></span><span class="meta"><time></time> · <span class="autor"></span></span><span class="ver">Ler artigo →</span></span></a>';
+  var l=a.querySelector('a');l.href=p.u;var im=a.querySelector('img');im.src=p.i;im.alt=p.h;
+  a.querySelector('.tag').textContent=p.n;a.querySelector('h2').textContent=p.h;a.querySelector('.resumo').textContent=p.r;
+  var t=a.querySelector('time');t.textContent=p.dt;t.setAttribute('datetime',(p.iso||'').slice(0,10));
+  a.querySelector('.autor').textContent=p.a;
+  l.addEventListener('click',function(e){e.preventDefault();avisaWix({inovaequip:'abrir',url:p.u});});return a;}
+function mostra(itens){g.innerHTML='';itens.forEach(function(p){g.appendChild(cartao(p));});}
+window.addEventListener('message',function(e){var d=e.data||{};if(d.inovaequip==='linha'&&d.itens)mostra(d.itens);});
+avisaWix({inovaequip:'pronto'});
+</script></body></html>'''
+(AQUI / 'blog-linha.html').write_text(LINHA)
 
 # ---------------------------------------------------------------- faixa verde
 WA = 'https://wa.me/554731704341?text=' + 'Ol%C3%A1!%20Vim%20pelo%20blog%20da%20InovaEquip%20e%20quero%20falar%20sobre%20comodato%20de%20equipamentos.'
