@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Defeitos dos aparelhos · InovaEquip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{min-height:0}
+.defeitos{margin:0;padding:2px 0 24px}.mon{box-shadow:none}</style>
+<script>(function(){var f=new URLSearchParams(location.search).get('fundo');if(f&&/^[0-9a-fA-F]{3,8}$/.test(f))document.documentElement.style.background='#'+f;})();</script>
+</head>
+<body>
+<div class="defeitos" aria-hidden="true">
+      <div class="painel-defeito" data-exame="ecg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>ECG · repouso</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="espiro">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Espirometria</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="holter">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Holter 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="mapa">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>MAPA 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+      <div class="painel-defeito" data-exame="eeg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>EEG · 8 canais</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+    </div>
+<script>(function(){var e=new URLSearchParams(location.search).get('exame');if(!e||!document.querySelector('.painel-defeito[data-exame="'+e+'"]'))return;document.querySelectorAll('.painel-defeito').forEach(function(p){if(p.getAttribute('data-exame')!==e)p.remove();else p.style.gridColumn='auto';});var d=document.querySelector('.defeitos');d.style.gridTemplateColumns='1fr';d.style.maxWidth='520px';d.style.margin='0 auto';})();</script>
+<script src="monitor-defeito.js"></script>
+</body>
+</html>

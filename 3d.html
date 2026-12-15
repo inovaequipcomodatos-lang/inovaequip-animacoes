@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aparelho em 3D · InovaEquip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{min-height:0}
+html,body{background:#fff}.bloco3d .foto{width:100%;aspect-ratio:4/3}.bloco3d .modelos{justify-content:center;padding:6px 8px 8px}</style>
+<script>(function(){var f=new URLSearchParams(location.search).get('fundo');if(f&&/^[0-9a-fA-F]{3,8}$/.test(f))document.documentElement.style.background='#'+f;})();</script>
+</head>
+<body>
+<div class="bloco3d">
+  <div class="foto" data-foto><div class="incl"><img alt="" width="960" height="720" decoding="async"></div></div>
+</div>
+<script>
+// escolhe o aparelho pelo endereço; com dois, aparecem os botões para trocar
+(function(){
+  var M={'contec-ecg90a':['contec-90a','Contec 90A','Eletrocardiógrafo Contec 90A'],'ecafix-12s-pc':['ecafix-12s-pc','ECAFIX 12S PC','Eletrocardiógrafo ECAFIX 12S PC'],
+    'contec-sp80b':['contec-sp80b','Contec SP80B','Espirômetro Contec SP80B'],'mir-minispir':['mir-minispir','MIR Minispir','Espirômetro MIR Minispir'],
+    'contec-tlc9824':['contec-tlc9824','Contec TLC9824','Gravador Holter Contec'],'contec-abpm50':['contec-abpm50','Contec ABPM50','Monitor de MAPA Contec ABPM50 com braçadeira'],
+    'contec-kt88':['contec-kt88','Contec KT88','Eletroencefalógrafo Contec KT88'],'vertex-sc823':['vertex-sc823','Vertex SC823','Eletroencefalógrafo Vertex SC823']};
+  var ids=(new URLSearchParams(location.search).get('modelo')||'').split(',').filter(function(x){return M[x];}).slice(0,3);
+  if(!ids.length)ids=['contec-ecg90a'];
+  var bloco=document.querySelector('.bloco3d'),foto=bloco.querySelector('.foto'),img=foto.querySelector('img');
+  function poe(id){img.src='fotos/'+M[id][0]+'/foto.webp';img.alt=M[id][2];}
+  foto.setAttribute('data-modelo3d',ids[0]);poe(ids[0]);
+  if(ids.length>1){var g=document.createElement('div');g.className='modelos';g.setAttribute('role','group');g.setAttribute('aria-label','Modelo');
+    ids.forEach(function(id,i){var b=document.createElement('button');b.type='button';b.setAttribute('data-modelo3d',id);b.setAttribute('aria-pressed',i?'false':'true');b.textContent=M[id][1];g.appendChild(b);});
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});poe(b.getAttribute('data-modelo3d'));});
+    bloco.appendChild(g);}
+  // movimento reduzido: fica a foto (como no site)
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var s=document.createElement('script');s.src='visualizador3d.js';s.async=true;document.body.appendChild(s);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cenas dos exames · InovaEquip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{min-height:0}
+.cenas{width:100%;aspect-ratio:1.6!important;border-radius:0;box-shadow:none!important}</style>
+<script>(function(){var f=new URLSearchParams(location.search).get('fundo');if(f&&/^[0-9a-fA-F]{3,8}$/.test(f))document.documentElement.style.background='#'+f;})();</script>
+</head>
+<body>
+<div class="cenas" style="--ar:1.6;--ar-cel:1.6" role="group" aria-label="Cenas dos exames, imagem ilustrativa">
+      <div class="cenas-palco">
+        <figure class="cena" data-ex="0" aria-hidden="true" data-quad="69.61,23.19 89.14,25.25 88.40,44.94 69.10,41.62">
+          <img data-src="fotos/cenas/ecg.webp" alt="Pessoa fazendo eletrocardiograma, com o traçado na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/ecg.webp);--cx:28.9%;--cy:50%;--rx:13%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/ecg.webp);--cx:54%;--cy:34%;--rx:7.5%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="1" aria-hidden="true" data-quad="65.00,31.62 80.94,31.50 80.78,46.38 64.84,46.12">
+          <img data-src="fotos/cenas/espirometria.webp" alt="Pessoa soprando no espirômetro, com a curva fluxo-volume na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/espirometria.webp);--cx:25.8%;--cy:47%;--rx:8%;--ry:7%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/espirometria.webp);--cx:54.3%;--cy:34%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="2" aria-hidden="true" data-quad="71.17,37.00 93.20,36.88 93.20,57.12 71.09,57.00">
+          <img data-src="fotos/cenas/holter.webp" alt="Pessoa com Holter, com a tendência da frequência cardíaca na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/holter.webp);--cx:31%;--cy:52%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/holter.webp);--cx:55%;--cy:40%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="3" aria-hidden="true" data-quad="70.39,38.75 92.89,38.75 92.89,59.75 70.39,59.75">
+          <img data-src="fotos/cenas/mapa.webp" alt="Pessoa com o aparelho de MAPA, com a pressão de 24 horas na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/mapa.webp);--cx:26.6%;--cy:50%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/mapa.webp);--cx:54.5%;--cy:36%;--rx:7%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="4" aria-hidden="true" data-quad="64.45,27.25 81.17,27.25 81.09,43.88 64.38,43.50">
+          <img data-src="fotos/cenas/eeg.webp" alt="Pessoa fazendo eletroencefalograma, com os canais na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/eeg.webp);--cx:28%;--cy:50%;--rx:9%;--ry:8%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/eeg.webp);--cx:42.2%;--cy:29%;--rx:6%;--ry:9%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p class="cenas-provisorio">[cena do exame em breve]</p>
+      </div>
+      <span class="cenas-etiqueta">imagem ilustrativa</span>
+    </div>
+<script src="monitor-exames.js"></script>
+<script src="cenas-topo.js"></script>
+</body>
+</html>

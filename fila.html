@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pacientes remarcados · InovaEquip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{min-height:0}
+.parado{max-width:none;margin:0}</style>
+<script>(function(){var f=new URLSearchParams(location.search).get('fundo');if(f&&/^[0-9a-fA-F]{3,8}$/.test(f))document.documentElement.style.background='#'+f;})();</script>
+</head>
+<body>
+<div class="parado" aria-hidden="true">
+      <div class="fila" id="fila"></div>
+      <div class="num"><b id="fila-num">150</b><span>pacientes remarcados</span></div>
+    </div>
+<script>(function(){var f=document.getElementById('fila');if(!f)return;for(var i=0;i<45;i++){f.appendChild(document.createElement('i'));}})();</script>
+<script src="monitor-defeito.js"></script>
+</body>
+</html>

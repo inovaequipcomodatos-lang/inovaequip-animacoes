@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Veja cada exame funcionando · InovaEquip</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+<style>
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+body{min-height:0}
+.monitor{max-width:none;margin:0;box-shadow:none}</style>
+<script>(function(){var f=new URLSearchParams(location.search).get('fundo');if(f&&/^[0-9a-fA-F]{3,8}$/.test(f))document.documentElement.style.background='#'+f;})();</script>
+</head>
+<body>
+<div class="monitor" role="group" aria-label="Simulação ilustrativa dos 5 exames">
+        <div class="tela" id="tela-exame" role="tabpanel" aria-labelledby="aba-ecg">
+          <div class="tela-topo">
+            <div class="ex-nome"><span id="ex-nome">ECG · ritmo sinusal</span><small>simulação ilustrativa</small></div>
+            <div class="ex-valor" id="ex-valor">FC 72 bpm</div>
+          </div>
+          <canvas id="tela-canvas" role="img" aria-label="ECG com 3 derivações em ritmo sinusal, simulação ilustrativa"></canvas>
+        </div>
+        <div class="abas" role="tablist" aria-label="Exames">
+          <button type="button" role="tab" id="aba-ecg" aria-controls="tela-exame" aria-selected="true" data-ex="0"><span>ECG</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-espiro" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="1"><span><span class="longo">Espirometria</span><span class="curto">Espiro</span></span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-holter" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="2"><span>Holter</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-mapa" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="3"><span>MAPA</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-eeg" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="4"><span>EEG</span><i><b></b></i></button>
+        </div>
+      </div>
+<script src="monitor-exames.js"></script>
+</body>
+</html>
