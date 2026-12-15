@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top"><style>
 :root{
-  --verde:#40B078; --verde-esc:#2E8A5C; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --verde:#40B078; --verde-esc:#40B078; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
   --grafite:#2E3236; --texto:#454B52; --suave:#6B727A; --linha:#E3E6E9;
   --frio:#EEF1F4; --frio-esc:#5E6873; --frio-traco:#A9B2BC;
   --fundo:#FFFFFF; --raio:14px;
@@ -27,7 +27,7 @@ section{padding:72px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit}
 .btn:active{transform:translateY(1px)}
 .btn-pri{background:var(--verde-esc);color:#fff}
-.btn-pri:hover{background:#25724C}
+.btn-pri:hover{background:#389E6B}
 .btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
 .btn-sec:hover{border-color:var(--verde)}
 .btn svg{width:20px;height:20px;flex:none}
@@ -130,7 +130,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .equip-grid>.card:nth-child(4){grid-column:2/4}.equip-grid>.card:nth-child(5){grid-column:4/6}
 #equipamentos .foto{aspect-ratio:1/1}
 .card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s}
-.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(46,138,92,.45)}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(64,176,120,.45)}
 /* foto do fabricante: flutua de leve e inclina ao passar o mouse ou arrastar */
 .foto{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;perspective:700px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .foto .incl{position:absolute;inset:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.3,1);will-change:transform}
@@ -280,7 +280,7 @@ header .btn{min-height:42px;padding:0 18px;font-size:15px}
 .faq a{color:var(--verde-esc);font-weight:700}
 
 /* fechamento + form */
-.fecha{background:linear-gradient(160deg,#2E8A5C 0%,#40B078 100%);color:#EAF7F0}
+.fecha{background:linear-gradient(160deg,#40B078 0%,#40B078 100%);color:#EAF7F0}
 .fecha h2{color:#fff;font-size:clamp(32px,5vw,48px)}
 .fecha-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .fecha .lead{font-size:19px;max-width:40ch}
@@ -302,7 +302,7 @@ fieldset{border:none;margin-bottom:18px}
 .chips label:has(input:checked){border-color:var(--verde);background:var(--verde-claro);color:var(--verde-esc)}
 form .btn{width:100%}
 .fecha form .btn-pri{background:var(--verde-esc);color:#fff}
-.fecha form .btn-pri:hover{background:#25724C}
+.fecha form .btn-pri:hover{background:#389E6B}
 form [aria-invalid="true"]{border-color:#C0392B !important;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
 .ok.erro{background:#FDECEA;color:#A93226}
 .ok a{color:inherit;font-weight:700}
@@ -402,30 +402,6 @@ section[id]{scroll-margin-top:72px}
   </div>
 </section>
 
-<!-- 1b · Os 5 exames funcionando (monitor animado) -->
-<section class="exames" id="exames">
-  <div class="wrap">
-    <h2>Veja cada exame funcionando</h2>
-    <p class="exames-apoio">Simulação ilustrativa de como cada exame aparece na tela.</p>
-      <div class="monitor" role="group" aria-label="Simulação ilustrativa dos 5 exames">
-        <div class="tela" id="tela-exame" role="tabpanel" aria-labelledby="aba-ecg">
-          <div class="tela-topo">
-            <div class="ex-nome"><span id="ex-nome">ECG · ritmo sinusal</span><small>simulação ilustrativa</small></div>
-            <div class="ex-valor" id="ex-valor">FC 72 bpm</div>
-          </div>
-          <canvas id="tela-canvas" role="img" aria-label="ECG com 3 derivações em ritmo sinusal, simulação ilustrativa"></canvas>
-        </div>
-        <div class="abas" role="tablist" aria-label="Exames">
-          <button type="button" role="tab" id="aba-ecg" aria-controls="tela-exame" aria-selected="true" data-ex="0"><span>ECG</span><i><b></b></i></button>
-          <button type="button" role="tab" id="aba-espiro" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="1"><span><span class="longo">Espirometria</span><span class="curto">Espiro</span></span><i><b></b></i></button>
-          <button type="button" role="tab" id="aba-holter" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="2"><span>Holter</span><i><b></b></i></button>
-          <button type="button" role="tab" id="aba-mapa" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="3"><span>MAPA</span><i><b></b></i></button>
-          <button type="button" role="tab" id="aba-eeg" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="4"><span>EEG</span><i><b></b></i></button>
-        </div>
-      </div>
-  </div>
-</section>
-
 <!-- 2 · Os 5 equipamentos -->
 <section id="equipamentos">
   <div class="wrap">
@@ -462,6 +438,30 @@ section[id]{scroll-margin-top:72px}
         <div class="corpo"><h3>Eletroencefalógrafo</h3><p>EEG para clínica e hospital, com treinamento da equipe.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletroencefalograma">Ver EEG →</a></div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- 1b · Os 5 exames funcionando (monitor animado) -->
+<section class="exames" id="exames">
+  <div class="wrap">
+    <h2>Veja cada exame funcionando</h2>
+    <p class="exames-apoio">Simulação ilustrativa de como cada exame aparece na tela.</p>
+      <div class="monitor" role="group" aria-label="Simulação ilustrativa dos 5 exames">
+        <div class="tela" id="tela-exame" role="tabpanel" aria-labelledby="aba-ecg">
+          <div class="tela-topo">
+            <div class="ex-nome"><span id="ex-nome">ECG · ritmo sinusal</span><small>simulação ilustrativa</small></div>
+            <div class="ex-valor" id="ex-valor">FC 72 bpm</div>
+          </div>
+          <canvas id="tela-canvas" role="img" aria-label="ECG com 3 derivações em ritmo sinusal, simulação ilustrativa"></canvas>
+        </div>
+        <div class="abas" role="tablist" aria-label="Exames">
+          <button type="button" role="tab" id="aba-ecg" aria-controls="tela-exame" aria-selected="true" data-ex="0"><span>ECG</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-espiro" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="1"><span><span class="longo">Espirometria</span><span class="curto">Espiro</span></span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-holter" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="2"><span>Holter</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-mapa" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="3"><span>MAPA</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-eeg" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="4"><span>EEG</span><i><b></b></i></button>
+        </div>
+      </div>
   </div>
 </section>
 

@@ -180,7 +180,7 @@ FECHA = '''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="''' + BASE + '''" target="_top">
 <style>''' + CSSV['CSS'] + '''
-html,body{overflow:hidden;background:#2E8A5C}
+html,body{overflow:hidden;background:#40B078}
 .fecha{min-height:100vh}
 </style></head><body>
 <section class="fecha"><div class="wrap">
