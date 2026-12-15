@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">
+<style>
+:root{
+  --verde:#40B078; --verde-esc:#2E8A5C; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#5F666E; --linha:#E3E6E9;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+p+p{margin-top:14px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit;text-align:center;line-height:1.25}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#25724C}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover,header nav a.l[aria-current]{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media (max-width:900px){header nav a.l{display:none}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+.trilha ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--suave);margin-bottom:20px}
+.trilha li+li::before{content:"›";margin-right:6px;color:#9AA1A8}
+.trilha a{color:var(--verde-esc);text-decoration:none;font-weight:600}
+.trilha a:hover{text-decoration:underline}
+
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--verde-claro);color:var(--verde-esc);border:1px solid var(--verde-borda);text-decoration:none}
+
+.fecha{background:linear-gradient(160deg,#256F4A 0%,#2E8A5C 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(30px,4.6vw,44px);margin-bottom:14px;max-width:22ch}
+.fecha .lead{font-size:19px;max-width:46ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.fecha .btn-sec:hover{border-color:#fff}
+
+.cards{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(46,138,92,.45)}
+.card>a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.card .img{display:block;border-bottom:1px solid var(--linha)}
+.card .img img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .corpo{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.c-nome{font-weight:700;color:var(--grafite);font-size:18px;line-height:1.3}
+.c-txt{font-size:14.5px;color:var(--suave);flex:1;line-height:1.5}
+.card .ver{margin-top:8px;font-weight:700;font-size:15px;color:var(--verde-esc)}
+.card>a:hover .ver{text-decoration:underline}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr);gap:12px}.card>a{flex-direction:row;align-items:stretch}.card .img{flex:none;width:118px;border-bottom:0;border-right:1px solid var(--linha);display:flex;align-items:center}.card .corpo{padding:12px 14px}.c-nome{font-size:16px}.c-txt{font-size:13.5px}.card .ver{margin-top:2px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0 96px;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}html{scroll-behavior:auto}}
+@media (max-width:560px){section{padding:48px 0}}
+
+.topo-blog{padding:28px 0 40px;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.topo-blog h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;margin-bottom:14px}
+.topo-blog .sub{font-size:clamp(17px,2vw,19px);max-width:60ch}
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filtro button{font:inherit;font-size:14px;font-weight:700;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--texto);cursor:pointer}
+.filtro button:hover{border-color:var(--verde)}
+.filtro button[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.lista{padding-top:8px}
+.posts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.post{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.post:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(46,138,92,.45)}
+.post>a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.post .img{border-bottom:1px solid var(--linha);background:#fff}
+.post .img img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;display:block}
+.post .corpo{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.post h2{font-size:21px;line-height:1.25;margin:0}
+.post .resumo{font-size:15.5px;line-height:1.55;flex:1}
+.post .meta{font-size:13.5px;color:var(--suave)}
+.post .ver{font-weight:700;font-size:15px;color:var(--verde-esc)}
+.post>a:hover .ver{text-decoration:underline}
+.vazio{display:none;padding:28px;border:1px dashed var(--linha);border-radius:var(--raio);color:var(--suave);text-align:center;margin-top:4px}
+@media (max-width:1000px){.posts{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.posts{grid-template-columns:minmax(0,1fr)}}
+
+.faixa-num{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden}
+.faixa-num li{padding:18px 20px;font-size:15px;color:var(--texto);line-height:1.3}
+.faixa-num li+li{border-left:1px solid var(--linha)}
+.faixa-num strong{display:block;font-size:clamp(26px,3.4vw,34px);color:var(--verde-esc);letter-spacing:-.02em;line-height:1.1}
+.mais-lidos{padding:8px 0 36px}
+.mais-lidos h2,.filtro-t{font-size:clamp(22px,3vw,28px);margin-bottom:14px}
+.mais-lidos ol{list-style:none;display:grid;gap:10px}
+.mais-lidos a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--linha);border-radius:14px;background:#fff;text-decoration:none;color:var(--grafite)}
+.mais-lidos a:hover{border-color:var(--verde)}
+.mais-lidos .n{width:44px;height:44px;border-radius:50%;background:var(--verde-claro);color:var(--verde-esc);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.mais-lidos .t{font-weight:700;font-size:16.5px;line-height:1.3}
+.mais-lidos .c{font-size:13px;font-weight:700;color:var(--verde-esc);white-space:nowrap}
+.filtro-sec{padding:0 0 8px}
+.filtro-sec .filtro{margin-top:0;margin-bottom:24px}
+.filtro .qt{display:inline-block;min-width:22px;margin-left:4px;padding:1px 7px;border-radius:999px;background:#EEF2F0;font-size:12.5px}
+@media (max-width:760px){.faixa-num{grid-template-columns:1fr 1fr}.faixa-num li:nth-child(3){border-left:0}.faixa-num li:nth-child(n+3){border-top:1px solid var(--linha)}.mais-lidos a{grid-template-columns:36px 1fr}.mais-lidos .n{width:36px;height:36px;font-size:16px}.mais-lidos .c{display:none}}
+
+html,body{overflow:hidden}
+.topo-blog{padding-top:28px}
+.filtro-sec{padding-bottom:0}.filtro-sec .filtro{margin-bottom:0}
+</style></head><body>
+<section class="topo-blog">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="https://www.inovaequip.com.br/">Início</a></li><li aria-current="page">Blog</li></ol></nav>
+    <h1>Blog da InovaEquip</h1>
+    <p class="sub">Guias práticos para clínicas ocupacionais e hospitais sobre espirometria, ECG, Holter, MAPA, EEG, normas e gestão de equipamentos médicos.</p>
+    <ul class="faixa-num"><li><strong>+100</strong> clínicas atendidas</li><li><strong>+600</strong> equipamentos em operação</li><li><strong id="n-art">18</strong> artigos publicados</li><li><strong id="n-tem">7</strong> temas técnicos</li></ul>
+  </div>
+</section>
+<section class="mais-lidos" aria-labelledby="ml-t"><div class="wrap"><h2 id="ml-t">Os mais lidos</h2><ol id="ml"></ol></div></section>
+<section class="filtro-sec" aria-label="Temas"><div class="wrap"><h2 class="filtro-t">Todos os artigos por tema</h2>
+<div class="filtro" role="group" aria-label="Filtrar por tema" id="filtro"></div></div></section>
+<script>
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+function semAcento(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+
+var DADOS={"holter-24-horas-a-importancia-do-monitoramento-cardiaco-com-o-contec-tlc9803": {"h": "Holter 24 Horas: A Importância do Monitoramento Cardíaco com o Contec TLC9803", "r": "Como funciona o Holter 24 horas Contec TLC9803 na rotina da clínica, do preparo ao laudo. Comodato com assistência e laudos inclusos.", "c": "holter-e-mapa", "a": "Carlos Felde", "i": "blog/img/holter-24-horas-a-importancia-do-monitoramento-cardiaco-com-.jpg", "d": "23 de setembro de 2026"}, "mapa-24-horas-a-importancia-do-acompanhamento-pressorico-com-o-mapa-contec-abpm50": {"h": "MAPA 24 Horas: a importância do acompanhamento pressórico com o MAPA Contec ABPM50", "r": "O que é o MAPA 24 horas, como o Contec ABPM50 mede a pressão ao longo do dia e como oferecer o exame na clínica com comodato e laudos inclusos.", "c": "holter-e-mapa", "a": "Carlos Felde", "i": "blog/img/mapa-24-horas-a-importancia-do-acompanhamento-pressorico-com.jpg", "d": "29 de setembro de 2026"}, "newsletter-inovaequip-brasil-informacao-e-tecnologia-para-sua-rotina": {"h": "Newsletter InovaEquip Brasil: Informação e Tecnologia Para Sua Rotina", "r": "Receba novidades sobre equipamentos médicos, diagnóstico e gestão de clínicas na newsletter da InovaEquip Brasil.", "c": "novidades", "a": "Carlos Felde", "i": "blog/img/newsletter-inovaequip-brasil-informacao-e-tecnologia-para-su.jpg", "d": "7 de outubro de 2026"}, "novembro-azul-e-a-saude-masculina-a-importancia-do-cuidado-continuo-em-todas-as-fases-da-vida": {"h": "Novembro Azul e a saúde masculina: a importância do cuidado contínuo em todas as fases da vida", "r": "Por que os homens procuram menos o médico, o papel da prevenção do câncer de próstata e como a clínica pode apoiar o cuidado contínuo.", "c": "saude-e-prevencao", "a": "Carlos Felde", "i": "blog/img/novembro-azul-e-a-saude-masculina-a-importancia-do-cuidado-c.jpg", "d": "5 de novembro de 2026"}, "outubro-rosa-a-importancia-da-informacao-e-do-cuidado-com-a-saude-da-mulher": {"h": "Outubro Rosa: a importância da informação e do cuidado com a saúde da mulher", "r": "O que é o Outubro Rosa, por que falar de câncer de mama e a importância da detecção precoce e do acompanhamento durante o ano todo.", "c": "saude-e-prevencao", "a": "Carlos Felde", "i": "blog/img/outubro-rosa-a-importancia-da-informacao-e-do-cuidado-com-a-.jpg", "d": "1 de outubro de 2026"}, "prevencao-das-arritmias-cardiacas-como-sua-clinica-pode-ampliar-o-acesso-aos-exames-cardiologicos": {"h": "Prevenção das arritmias cardíacas: como sua clínica pode ampliar o acesso aos exames cardiológicos?", "r": "Como a clínica pode ampliar o acesso aos exames cardiológicos e qual a diferença entre ECG, Holter e MAPA na prevenção das arritmias.", "c": "ecg", "a": "Carlos Felde", "i": "blog/img/prevencao-das-arritmias-cardiacas-como-sua-clinica-pode-ampl.jpg", "d": "12 de novembro de 2026"}, "setembro-amarelo-cuidar-da-saude-mental-tambem-e-cuidar-da-saude-como-um-todo": {"h": "Setembro Amarelo: cuidar da saúde mental também é cuidar da saúde como um todo.", "r": "Setembro Amarelo e o cuidado com a saúde mental no dia a dia, com um olhar integral para a saúde e o papel das instituições.", "c": "saude-e-prevencao", "a": "Carlos Felde", "i": "blog/img/setembro-amarelo-cuidar-da-saude-mental-tambem-e-cuidar-da-s.jpg", "d": "1 de setembro de 2026"}, "expandir-a-clinica-sem-imobilizar-capital-como-estruturar-novas-frentes-de-atendimento-com-intelige": {"h": "Expandir a clínica sem imobilizar capital: Como estruturar novas frentes de atendimento com inteligência", "r": "Como estruturar novas frentes de atendimento e ampliar a carteira de exames da clínica com comodato de equipamentos médicos.", "c": "normas-e-gestao", "a": "Carlos Felde", "i": "blog/img/expandir-a-clinica-sem-imobilizar-capital-como-estruturar-no.jpg", "d": "28 de agosto de 2026"}, "agosto-branco-entenda-a-importancia-da-prevencao-do-cancer-de-pulmao": {"h": "Agosto Branco: Entenda a importância da prevenção do câncer de pulmão.", "r": "Sinais, hábitos e a importância da avaliação da função pulmonar na prevenção do câncer de pulmão: o que a clínica precisa saber.", "c": "saude-e-prevencao", "a": "Carlos Felde", "i": "blog/img/agosto-branco-entenda-a-importancia-da-prevencao-do-cancer-d.jpg", "d": "13 de agosto de 2026"}, "crescer-exige-liberdade": {"h": "Crescer Exige Liberdade.", "r": "O custo oculto dos equipamentos parados no balanço da clínica e como o comodato libera capital e flexibilidade para crescer.", "c": "normas-e-gestao", "a": "Carlos Felde", "i": "blog/img/crescer-exige-liberdade.jpg", "d": "31 de julho de 2026"}, "a-importancia-da-calibracao-de-equipamentos-medicos-para-clinicas": {"h": "A Importância da Manutenção de Equipamentos na Medicina Ocupacional", "r": "Por que a manutenção e a documentação técnica dos equipamentos sustentam a credibilidade da clínica de medicina ocupacional.", "c": "normas-e-gestao", "a": "Carlos Felde", "i": "blog/img/a-importancia-da-calibracao-de-equipamentos-medicos-para-cli.jpg", "d": "8 de maio de 2026"}, "aluguel-de-ecg-online-a-solucao-pratica-para-clinicas-e-hospitais": {"h": "Aluguel de ECG Online: A Solução Prática para Clínicas e Hospitais", "r": "Como funciona o aluguel de ECG com laudo online, os benefícios para a rotina da clínica e como escolher a empresa certa.", "c": "ecg", "a": "Dr. Paulo Henrique", "i": "blog/img/aluguel-de-ecg-online-a-solucao-pratica-para-clinicas-e-hosp.jpg", "d": "13 de abril de 2026"}, "quando-o-barato-sai-caro-no-comodato-de-equipamentos-medicos": {"h": "O Impacto do Comodato de Equipamentos Médicos: Como Escolher o Fornecedor Certo", "r": "Os problemas que as clínicas relatam no comodato e o que avaliar no fornecedor e no contrato antes de assinar.", "c": "normas-e-gestao", "a": "Carlos Felde", "i": "blog/img/quando-o-barato-sai-caro-no-comodato-de-equipamentos-medicos.jpg", "d": "9 de abril de 2026"}, "a-importancia-da-calibracao-de-equipamentos-medicos-seguranca-que-vai-alem-da-tecnica": {"h": "A importância da calibração de equipamentos médicos: segurança que vai além da técnica", "r": "Por que a calibração dos equipamentos médicos protege o paciente, o laudo e a clínica, e o que as normas pedem.", "c": "normas-e-gestao", "a": "Carlos Felde", "i": "blog/img/a-importancia-da-calibracao-de-equipamentos-medicos-seguranc.jpg", "d": "19 de março de 2026"}, "comodato-de-espirometria-mais-acesso-menos-custo-e-mais-eficiencia-para-sua-clinica": {"h": "Comodato de Espirometria: mais acesso, menos custo e mais eficiência para sua clínica", "r": "Como o comodato de espirômetro amplia o acesso à espirometria na clínica, com assistência técnica, calibração e laudos inclusos.", "c": "espirometria", "a": "Dr. Paulo Henrique", "i": "blog/img/comodato-de-espirometria-mais-acesso-menos-custo-e-mais-efic.jpg", "d": "13 de dezembro de 2025"}, "comodato-de-eletrocardiograma-ecg": {"h": "Comodato de Eletrocardiograma (ECG)", "r": "Comodato de aparelho de ECG para clínicas, consultórios e hospitais: como funciona e o que vem incluso, com laudos e assistência.", "c": "ecg", "a": "Dr. Paulo Henrique", "i": "blog/img/comodato-de-eletrocardiograma-ecg.jpg", "d": "12 de dezembro de 2025"}, "comodato-de-equipamentos-de-eletroencefalograma-eeg": {"h": "Comodato de equipamentos de Eletroencefalograma (EEG)", "r": "Comodato de aparelho de EEG para clínicas e hospitais: como funciona, o que vem incluso e como oferecer o exame com laudos.", "c": "eeg", "a": "Dr. Paulo Henrique", "i": "blog/img/comodato-de-equipamentos-de-eletroencefalograma-eeg.jpg", "d": "12 de dezembro de 2025"}, "como-implementar-o-comodato-de-equipamentos-medicos-com-seguranca-em-sua-clinica-vale-a-pena-confi": {"h": "Como implementar o comodato de equipamentos médicos com segurança em sua clínica? Vale a pena? Confira comigo...", "r": "Cinco passos para implantar o comodato de equipamentos médicos na clínica com segurança: necessidades, fornecedor, contrato e equipe.", "c": "normas-e-gestao", "a": "Dr. Paulo Henrique", "i": "blog/img/como-implementar-o-comodato-de-equipamentos-medicos-com-segu.jpg", "d": "11 de dezembro de 2025"}, "calibracao-de-espirometro": {"h": "Calibração de espirômetro: como funciona a verificação com a seringa de 3 litros", "r": "Entenda a verificação diária do espirômetro com a seringa de 3 litros, a tolerância de 3% e o que fazer quando o aparelho reprova antes da agenda.", "c": "espirometria", "a": "Equipe técnica InovaEquip", "i": "blog/img/calibracao-de-espirometro.jpg", "d": "14 de dezembro de 2026"}};
+var CATS=[["espirometria", "Espirometria"], ["ecg", "ECG"], ["holter-e-mapa", "Holter e MAPA"], ["eeg", "EEG"], ["normas-e-gestao", "Normas e gestão"], ["saude-e-prevencao", "Saúde e prevenção"], ["novidades", "Novidades"]];
+var BASE='https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/';var NOME={};CATS.forEach(function(c){NOME[c[0]]=c[1];});
+var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function tema(t){t=semAcento(t);
+  if(/espiro/.test(t))return 'espirometria';if(/holter|mapa|pressao|pressorico/.test(t))return 'holter-e-mapa';
+  if(/eletroencef|\beeg\b/.test(t))return 'eeg';if(/eletrocard|\becg\b|arritmia|cardiac/.test(t))return 'ecg';
+  if(/novembro|outubro|setembro|agosto|maio|abril|junho|julho|marco|janeiro|fevereiro|dezembro|saude/.test(t))return 'saude-e-prevencao';
+  return 'normas-e-gestao';}
+function capaWix(c){var m=/^wix:image:\/\/v1\/([^\/]+)/.exec(c||'');return m?'https://static.wixstatic.com/media/'+m[1]+'/v1/fill/w_880,h_1100,al_c,q_85/capa.jpg':'';}
+function resumo(e){e=(e||'').replace(/\s+/g,' ').trim();return e.length>170?e.slice(0,168).replace(/\s+\S*$/,'')+'…':e;}
+var LISTA=[],tema_atual='todos';
+function monta(posts){
+  LISTA=posts.map(function(p,i){var k=semAcento(p.s),d=DADOS[k];
+    if(!d){for(var q in DADOS){if(k.indexOf(q)===0){d=DADOS[q];break;}}}
+    var dt=new Date(p.d);
+    return {_id:'p'+i,u:p.u,v:p.v||0,
+      h:d?d.h:p.t,r:d?d.r:resumo(p.e),c:d?d.c:tema(p.t),a:d?d.a:'Equipe técnica InovaEquip',
+      i:d?BASE+d.i:capaWix(p.c),
+      dt:d?d.d:(dt.getDate()+' de '+MESES[dt.getMonth()]+' de '+dt.getFullYear()),iso:p.d};});
+  LISTA.forEach(function(p){p.n=NOME[p.c]||'Novidades';});
+  document.getElementById('n-art').textContent=LISTA.length;
+  var conta={};LISTA.forEach(function(p){conta[p.c]=(conta[p.c]||0)+1;});
+  document.getElementById('n-tem').textContent=CATS.filter(function(c){return conta[c[0]];}).length;
+  var top=LISTA.slice().sort(function(a,b){return b.v-a.v;}).slice(0,5);
+  document.getElementById('ml').innerHTML=top.map(function(p,i){return '<li><a href="'+p.u+'"><span class="n">'+(i+1)+'</span><span class="t"></span><span class="c">'+p.n+'</span></a></li>';}).join('');
+  [].forEach.call(document.querySelectorAll('#ml .t'),function(el,i){el.textContent=top[i].h;});
+  var f=document.getElementById('filtro');
+  f.innerHTML='<button type="button" data-cat="todos" aria-pressed="true">Todos <span class="qt">'+LISTA.length+'</span></button>'+
+    CATS.filter(function(c){return conta[c[0]];}).map(function(c){return '<button type="button" data-cat="'+c[0]+'" aria-pressed="false">'+c[1]+' <span class="qt">'+conta[c[0]]+'</span></button>';}).join('');
+  envia();}
+function envia(){var l=LISTA.filter(function(p){return tema_atual==='todos'||p.c===tema_atual;});
+  [].forEach.call(document.querySelectorAll('#filtro button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cat')===tema_atual?'true':'false');});
+  avisaWix({inovaequip:'lista',itens:l});}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('#filtro button');if(b){tema_atual=b.getAttribute('data-cat');envia();return;}
+  var a=e.target.closest('a[href]');if(a){e.preventDefault();avisaWix({inovaequip:'abrir',url:a.href});}});
+window.addEventListener('message',function(e){var d=e.data||{};if(d.inovaequip==='posts'&&d.posts)monta(d.posts);});
+avisaWix({inovaequip:'pronto'});
+</script></body></html>

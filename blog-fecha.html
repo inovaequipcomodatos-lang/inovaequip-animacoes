@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">
+<style>
+:root{
+  --verde:#40B078; --verde-esc:#2E8A5C; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#5F666E; --linha:#E3E6E9;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+p+p{margin-top:14px}
+section{padding:64px 0}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit;text-align:center;line-height:1.25}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#25724C}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover,header nav a.l[aria-current]{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media (max-width:900px){header nav a.l{display:none}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+.trilha ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--suave);margin-bottom:20px}
+.trilha li+li::before{content:"›";margin-right:6px;color:#9AA1A8}
+.trilha a{color:var(--verde-esc);text-decoration:none;font-weight:600}
+.trilha a:hover{text-decoration:underline}
+
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--verde-claro);color:var(--verde-esc);border:1px solid var(--verde-borda);text-decoration:none}
+
+.fecha{background:linear-gradient(160deg,#256F4A 0%,#2E8A5C 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(30px,4.6vw,44px);margin-bottom:14px;max-width:22ch}
+.fecha .lead{font-size:19px;max-width:46ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.fecha .btn-sec:hover{border-color:#fff}
+
+.cards{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(46,138,92,.45)}
+.card>a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.card .img{display:block;border-bottom:1px solid var(--linha)}
+.card .img img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .corpo{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.c-nome{font-weight:700;color:var(--grafite);font-size:18px;line-height:1.3}
+.c-txt{font-size:14.5px;color:var(--suave);flex:1;line-height:1.5}
+.card .ver{margin-top:8px;font-weight:700;font-size:15px;color:var(--verde-esc)}
+.card>a:hover .ver{text-decoration:underline}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr);gap:12px}.card>a{flex-direction:row;align-items:stretch}.card .img{flex:none;width:118px;border-bottom:0;border-right:1px solid var(--linha);display:flex;align-items:center}.card .corpo{padding:12px 14px}.c-nome{font-size:16px}.c-txt{font-size:13.5px}.card .ver{margin-top:2px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0 96px;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}html{scroll-behavior:auto}}
+@media (max-width:560px){section{padding:48px 0}}
+
+html,body{overflow:hidden;background:#2E8A5C}
+.fecha{min-height:100vh}
+</style></head><body>
+<section class="fecha"><div class="wrap">
+<h2>Sua agenda não para.</h2>
+<p class="lead">Conte quantos exames sua clínica faz e receba a proposta com os aparelhos indicados.</p>
+<div class="btns"><a class="btn btn-pri" href="https://www.inovaequip.com.br/" data-ir="proposta">Peça sua proposta</a>
+<a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1!%20Vim%20pelo%20blog%20da%20InovaEquip%20e%20quero%20falar%20sobre%20comodato%20de%20equipamentos." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Falar no WhatsApp</a></div>
+</div></section>
+<script>
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+function semAcento(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+
+document.addEventListener('click',function(e){var a=e.target.closest('a[data-ir]');if(!a)return;e.preventDefault();
+  try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:a.getAttribute('data-ir'),t:Date.now()}));}catch(_){}
+  avisaWix({inovaequip:'abrir',url:a.href});});
+</script></body></html>
