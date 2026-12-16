@@ -64,6 +64,7 @@ def gera(nome):
     assert not sobra, sobra
     html = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<meta name="robots" content="noindex, indexifembedded">'
             '<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">'
             '<style>' + css + EXTRA_CSS + '</style></head><body><main id="topo">' + corpo +
             '</main>' + SCRIPT + '</body></html>')
