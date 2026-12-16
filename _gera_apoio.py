@@ -72,5 +72,6 @@ def gera(nome):
     print(nome, len(html))
 
 
-for n in (sys.argv[1:] or ['quem-somos']):
-    gera(n)
+if __name__ == '__main__':
+    for n in (sys.argv[1:] or ['quem-somos']):
+        gera(n)
