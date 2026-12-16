@@ -1,7 +1,7 @@
 # Gera os blocos das páginas de apoio (Quem somos e as outras do mesmo molde) a partir da prévia
 # aprovada (site-online/equipamentos/<pagina>.html): só o miolo da página; cabeçalho e rodapé ficam no Wix.
 # Uso: python3 _gera_apoio.py quem-somos [outra-pagina ...]
-import re, sys, pathlib
+import re, sys, json, pathlib
 AQUI = pathlib.Path(__file__).parent
 SITE = AQUI.parent / 'site-online' / 'equipamentos'
 
@@ -18,6 +18,9 @@ LINKS = {
     '../blog/index.html': W + 'blog',
     '../index.html': W,
 }
+
+# posts da prévia (../blog/<slug>.html) -> endereço do post no Wix
+POSTS_WIX = {p['slug']: p['url_antigo'] for p in json.load(open(AQUI.parent / 'site-online' / '_dados' / 'posts-do-wix.json', encoding='utf-8'))}
 
 EXTRA_CSS = '''
 html,body{overflow:hidden}
@@ -44,6 +47,14 @@ def gera(nome):
     ini = s.index('<main id="topo">') + len('<main id="topo">')
     fim = s.index('</main>')
     corpo = s[ini:fim]
+    # a seção "Leia no blog" (fora do <main>, posta pelo _aplica_blog_seo.py) entra no fim do bloco
+    lb = re.search(r'<!-- leia-no-blog -->(.*?)<!-- /leia-no-blog -->', s, re.S)
+    if lb:
+        corpo += lb.group(1)
+        lcss = re.search(r'<style id="leia-blog-css">(.*?)</style>', s, re.S)
+        if lcss:
+            css += lcss.group(1)
+    corpo = re.sub(r'href="\.\./blog/([\w-]+)\.html"', lambda m: 'href="%s"' % POSTS_WIX.get(m.group(1), W + 'blog'), corpo)
     # link para um ponto da página inicial: guarda o destino
     corpo = re.sub(r'href="\.\./index\.html#([\w-]+)"', lambda m: 'href="%s" data-ir="%s"' % (W, m.group(1)), corpo)
     for a, b in LINKS.items():

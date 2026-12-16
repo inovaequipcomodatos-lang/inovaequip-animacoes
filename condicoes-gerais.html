@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top"><style>
+:root{
+  --verde:#40B078; --verde-esc:#40B078; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#5F666E; --linha:#E3E6E9;
+  --frio:#EEF1F4; --frio-esc:#5E6873;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:20px;max-width:24ch}
+h3{font-size:22px;margin-bottom:6px}
+p+p{margin-top:14px}
+section{padding:72px 0}
+.claro{background:#F7F9FA}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#389E6B}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media (max-width:900px){header nav a.l{display:none}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+.trilha ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--suave);margin-bottom:22px}
+.trilha li+li::before{content:"›";margin-right:6px;color:#9AA1A8}
+.trilha a{color:var(--verde-esc);text-decoration:none;font-weight:600}
+.trilha a:hover{text-decoration:underline}
+
+.hero{padding:28px 0 64px;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;max-width:16ch}
+.hero .sub{font-size:clamp(17px,2vw,19px);max-width:52ch}
+.vitrine{border:1px solid var(--linha);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -36px rgba(46,50,54,.45)}
+.vitrine .foto{aspect-ratio:1/1}
+.vitrine .modelos{border-top:1px solid var(--linha);padding:12px;justify-content:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}.vitrine .foto{aspect-ratio:4/3}}
+
+.foto{position:relative;background:#fff;overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.foto .incl{position:absolute;inset:0}
+.foto img{width:100%;height:100%;object-fit:contain;animation:flutua 5.5s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.foto img{animation:none}}
+.foto canvas.v3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s;cursor:grab}
+.foto canvas.v3d:active{cursor:grabbing}
+.foto:not(.tem3d) canvas.v3d{pointer-events:none}
+.foto.tem3d canvas.v3d{opacity:1}
+.foto.tem3d .incl{opacity:0;transition:opacity .45s}
+.selo3d{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--verde-esc);opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .selo3d{opacity:1}
+.cmp3d{position:absolute;top:12px;left:12px;font:inherit;font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--texto);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .cmp3d{opacity:1;pointer-events:auto}
+.cmp3d[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modelos button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--texto);cursor:pointer;white-space:nowrap}
+.modelos button:hover{border-color:var(--verde)}
+.modelos button[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelo-nome{font-size:15px;font-weight:700;color:var(--grafite);min-height:40px;display:flex;align-items:center}
+
+.modelos-lista{display:grid;gap:28px;margin-top:12px}
+.modelo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;border:1px solid var(--linha);border-radius:var(--raio);padding:28px;background:#fff}
+.modelo-foto{border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:#fff}
+.modelo-foto img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.tag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--verde-claro);color:var(--verde-esc);border:1px solid var(--verde-borda)}
+.modelo-desc{font-size:17px;color:var(--grafite)}
+.destaques{list-style:none;display:grid;gap:10px;margin-top:16px}
+.destaques li{position:relative;padding-left:24px;font-size:16px;line-height:1.55}
+.destaques li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.destaques strong{color:var(--grafite)}
+.modelo h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-esc);margin:26px 0 10px}
+.spec{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--linha)}
+.spec tr:nth-child(odd){background:#F9FAFB}
+.spec th{width:40%;font-weight:700;color:var(--grafite)}
+.spec td.pend{color:#8A6D00;font-style:italic}
+.fonte{margin-top:8px;font-size:12.5px;color:var(--suave)}
+.uso{font-size:16px}
+.mod-fecho{margin-top:28px;font-size:18px;color:var(--grafite);font-weight:600;max-width:60ch}
+@media (max-width:800px){.modelo{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.modelo-foto{max-width:360px}}
+@media (max-width:420px){.spec th,.spec td{padding:9px 8px;font-size:14px}.spec th{width:44%}}
+
+.cuida-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:36px}
+.cuida-grid .item{grid-column:span 2}
+.cuida-grid .item:nth-child(4){grid-column:2/4}.cuida-grid .item:nth-child(5){grid-column:4/6}
+.item{background:var(--verde-claro);border:1px solid var(--verde-borda);border-radius:var(--raio);padding:24px}
+.item .ic{width:48px;height:48px;border-radius:12px;background:var(--verde-esc);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.item .ic svg{width:26px;height:26px}
+.item p{font-size:16px;line-height:1.55}
+.item strong{color:var(--grafite)}
+@media (max-width:900px){.cuida-grid{grid-template-columns:1fr 1fr}.cuida-grid .item,.cuida-grid .item:nth-child(4),.cuida-grid .item:nth-child(5){grid-column:auto}}
+@media (max-width:560px){.cuida-grid{grid-template-columns:1fr}}
+
+.frio{background:var(--frio)}
+.frio h2{color:#3B434B}
+.custo-texto{max-width:820px}
+.custo-texto p{color:#4F5861}
+.custo-texto .fecho{margin-top:22px;padding-left:16px;border-left:4px solid var(--verde-esc);font-weight:700;color:#3B434B}
+
+.quem{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.quem li{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;font-size:16px;line-height:1.55;background:#fff}
+.quem strong{display:block;color:var(--grafite);font-size:18px;margin-bottom:6px}
+@media (max-width:860px){.quem{grid-template-columns:1fr}}
+
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:26px 22px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.passos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:18px;margin-bottom:14px;border:2px solid var(--verde)}
+.passos p{font-size:15.5px;line-height:1.55}
+.passos strong{color:var(--grafite)}
+@media (max-width:1000px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;color:var(--grafite);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--verde-esc)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 22px}
+.faq details p.pend{color:#8A6D00;font-style:italic}
+.faq a{color:var(--verde-esc);font-weight:700}
+
+.fecha{background:linear-gradient(160deg,#389E6B 0%,#40B078 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(32px,5vw,48px)}
+.fecha-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fecha .lead{font-size:19px;max-width:40ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.fecha .btn-sec:hover{border-color:#fff}
+form{background:#fff;color:var(--texto);border-radius:18px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+form h3{font-size:22px;margin-bottom:4px}
+form .nota{font-size:14px;color:var(--suave);margin-bottom:18px}
+.campo{margin-bottom:14px}
+.campo label,fieldset legend{display:block;font-weight:700;font-size:14px;color:var(--grafite);margin-bottom:6px}
+.campo input{width:100%;min-height:48px;border:1px solid #CDD2D7;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:var(--grafite)}
+.campo input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(64,176,120,.2)}
+fieldset{border:none;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #CDD2D7;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:42px}
+.chips input{accent-color:var(--verde-esc);width:18px;height:18px}
+.chips label:has(input:checked){border-color:var(--verde);background:var(--verde-claro);color:var(--verde-esc)}
+form .btn{width:100%}
+.fecha form .btn-pri{background:var(--verde-esc);color:#fff}
+.fecha form .btn-pri:hover{background:#389E6B}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--verde-claro);color:var(--verde-esc);font-weight:600;font-size:15px}
+@media (max-width:860px){.fecha-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:420px){form{padding:20px}}
+
+.outros-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(64,176,120,.45)}
+.card>a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.foto-o{display:block;border-bottom:1px solid var(--linha)}
+.foto-o img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .corpo{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}
+.o-nome{font-weight:700;color:var(--grafite);font-size:18px}
+.o-mod{font-size:14px;color:var(--suave);flex:1}
+.card .ver{margin-top:8px;font-weight:700;font-size:15px;color:var(--verde-esc)}
+.card>a:hover .ver{text-decoration:underline}
+.volta{margin-top:24px}
+.volta a{color:var(--verde-esc);font-weight:700}
+@media (max-width:1000px){.outros-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.outros-grid{gap:12px}.card .corpo{padding:12px}.o-nome{font-size:16px}.o-mod{font-size:13px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0 96px;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media (max-width:560px){section{padding:56px 0}.hero{padding:20px 0 48px}}
+
+.menu-cel{display:none;position:relative}
+.menu-cel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--texto)}
+.menu-cel summary::-webkit-details-marker{display:none}
+.menu-cel[open] summary{background:rgba(0,0,0,.06)}
+.menu-cel-lista{position:fixed;right:12px;top:auto;margin-top:8px;min-width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:8px;display:flex;flex-direction:column;z-index:60}
+.menu-cel-lista a.mc{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:600}
+.menu-cel-lista a.mc:hover,.menu-cel-lista a.mc[aria-current]{background:rgba(64,176,120,.12);color:var(--verde-esc)}
+@media (max-width:900px){.menu-cel{display:block} header nav{gap:10px}}
+
+footer.rodape{background:#fff;border-top:1px solid var(--linha);padding:44px 0 96px;font-size:14px;color:var(--suave)}
+footer.rodape .wrap{display:block}
+footer.rodape .rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:start}
+footer.rodape img{height:30px;width:auto;display:block;margin-bottom:12px}
+footer.rodape p{margin:0;line-height:1.55}
+footer.rodape .rod-tit{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);margin-bottom:10px}
+footer.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.rodape a{color:var(--verde-esc);font-weight:600;text-decoration:none}
+footer.rodape a:hover{text-decoration:underline}
+footer.rodape .rod-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--linha);font-size:13px;line-height:1.6}
+@media (max-width:760px){footer.rodape .rod-grid{grid-template-columns:1fr 1fr}footer.rodape .rod-marca{grid-column:1/-1}}
+@media (max-width:420px){footer.rodape .rod-grid{grid-template-columns:1fr}}
+
+form [aria-invalid="true"]{border-color:#C0392B !important;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.ok.erro{background:#FDECEA;color:#A93226}
+.ok a{color:inherit;font-weight:700}
+
+
+.apoio-hero{padding:28px 0 40px;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.apoio-hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;max-width:22ch;text-wrap:balance}
+.apoio-hero .sub{font-size:clamp(17px,2vw,19px);max-width:62ch}
+.apoio-hero .sub+.sub{margin-top:12px}
+.leitura{max-width:68ch}
+.leitura h2{font-size:clamp(22px,3vw,28px);margin:44px 0 14px;scroll-margin-top:84px;text-wrap:balance}
+.leitura h3{font-size:18px;margin:26px 0 8px}
+.leitura p{margin:0 0 12px}
+.leitura ul,.leitura ol{margin:0 0 14px;padding-left:22px;display:grid;gap:6px}
+.leitura li::marker{color:var(--verde-esc)}
+.politica{padding-top:8px}
+.indice{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;padding:20px 22px;max-width:68ch}
+.indice p{font-weight:700;color:var(--grafite);margin:0 0 10px}
+.indice ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.indice a{color:var(--verde-esc);font-weight:600;text-decoration:none}
+.indice a:hover{text-decoration:underline}
+.numeros{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.numeros li{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:#fff}
+.numeros b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.1;color:var(--verde-esc);letter-spacing:-.02em;margin-bottom:6px}
+.numeros span{font-size:16px;color:var(--texto)}
+.mvv{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mvv li{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:#fff}
+.mvv h3{font-size:19px;margin-bottom:8px}
+.mvv p{margin:0;font-size:16px;line-height:1.55}
+.bloco{padding:48px 0}
+.bloco h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:18px;text-wrap:balance}
+.bloco .txt{max-width:68ch}
+.dados dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0;max-width:68ch}
+.dados dt{font-weight:700;color:var(--grafite)}
+.dados dd{margin:0}
+.fecho-apoio{background:var(--verde-esc);color:#fff;text-align:center;padding:56px 0}
+.fecho-apoio h2{color:#fff;font-size:clamp(26px,4vw,38px);margin:0 auto 8px;max-width:none}
+.fecho-apoio .btns{justify-content:center}
+.fecho-apoio .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecho-apoio .btn-pri:hover{background:#F0FAF5}
+.fecho-apoio .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+@media (max-width:760px){.numeros,.mvv{grid-template-columns:1fr}.dados dl{grid-template-columns:1fr;gap:2px}.dados dd{margin-bottom:10px}}
+
+
+html,body{overflow:hidden}
+.wa-float{display:none!important}
+</style></head><body><main id="topo">
+<section class="apoio-hero">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em">
+      <ol>
+        <li><a href="https://www.inovaequip.com.br/">Início</a></li>
+        <li aria-current="page">Condições gerais</li>
+      </ol>
+    </nav>
+    <h1>Política de Entrega, Troca, Devolução, Reembolso e Suporte</h1>
+    <p class="sub">A InovaEquip Brasil oferece equipamentos médicos exclusivamente em regime de comodato, disponibilizando ECG Digital, MAPA, Holter, Espirometria, EEG e outros recursos com suporte especializado e acompanhamento técnico contínuo.</p>
+    <p class="sub">Para garantir transparência e eficiência, apresentamos abaixo todas as políticas relacionadas ao envio, manutenção, troca e suporte dos equipamentos.</p>
+  </div>
+</section>
+
+<section class="politica">
+  <div class="wrap">
+    <nav class="indice" aria-label="Nesta página"><p>Nesta página</p><ol><li><a href="#politica-de-entrega">1. Política de Entrega</a></li><li><a href="#politica-de-troca-de-equipamentos">2. Política de Troca de Equipamentos</a></li><li><a href="#politica-de-devolucao">3. Política de Devolução</a></li><li><a href="#politica-de-reembolso">4. Política de Reembolso</a></li><li><a href="#montagem-instalacao-e-configuracao">5. Montagem, Instalação e Configuração</a></li><li><a href="#suporte-tecnico-dedicado">6. Suporte Técnico Dedicado</a></li><li><a href="#acompanhamento-e-rastreamento">7. Acompanhamento e Rastreamento</a></li></ol></nav>
+    <div class="leitura">
+<h2 id="politica-de-entrega">1. Política de Entrega</h2>
+<p>Após o preenchimento do formulário de solicitação no site, análise de dados cadastrais, aprovação e assinatura do contrato de comodato, será iniciada a programação de envio dos equipamentos.</p>
+<h3>Prazo de Entrega</h3>
+<p>O prazo máximo de entrega para qualquer região do Brasil é de até 15 dias úteis após a assinatura do contrato.</p>
+<p>Os prazos podem variar conforme a disponibilidade logística de Correios ou transportadoras parceiras.</p>
+<h3>Início da Cobrança</h3>
+<p>A cobrança do comodato inicia-se 1 dia útil após a confirmação do recebimento do equipamento, feita via rastreamento dos Correios ou transportadora.</p>
+<h2 id="politica-de-troca-de-equipamentos">2. Política de Troca de Equipamentos</h2>
+<p>Como os equipamentos são disponibilizados apenas em comodato, não há troca por preferência ou insatisfação. As trocas ocorrem exclusivamente nos seguintes casos:</p>
+<ul><li>Avarias ou danos identificados na entrega</li><li>Defeitos técnicos</li><li>Mau funcionamento operacional</li><li>Necessidade de manutenção corretiva</li><li>Equipamentos que não atendam aos padrões de funcionamento</li></ul>
+<h3>Como solicitar a troca</h3>
+<p>O cliente deve acionar a Central de Atendimento Técnica, operada por nossa empresa parceira especializada, que fará:</p>
+<ul><li>Abertura do chamado técnico</li><li>Avaliação da ocorrência</li><li>Envio de instruções e/ou substituição rápida do equipamento</li><li>Acompanhamento do processo até a finalização</li></ul>
+<p>A InovaEquip Brasil garante rapidez e rigoroso controle de qualidade em todas as substituições.</p>
+<h2 id="politica-de-devolucao">3. Política de Devolução</h2>
+<p>A devolução dos equipamentos pode ocorrer por:</p>
+<ul><li>Encerramento ou cancelamento do contrato</li><li>Solicitação voluntária do cliente</li><li>Troca ou atualização realizada pela própria InovaEquip Brasil</li></ul>
+<h3>Procedimento para devolução</h3>
+<p>O cliente deve contatar a Central Técnica, que informará:</p>
+<ul><li>Endereço autorizado para devolução</li><li>Forma de envio (Correios ou transportadora)</li><li>Orientações de embalagem e cuidados</li><li>Prazo para retorno</li></ul>
+<p>A devolução não gera custos adicionais, desde que respeitadas as condições contratuais.</p>
+<h2 id="politica-de-reembolso">4. Política de Reembolso</h2>
+<p>Como a InovaEquip Brasil trabalha em regime de comodato, não existe reembolso relacionado à compra de equipamentos.</p>
+<p>Somente haverá reembolso nos casos de:</p>
+<ul><li>Cobrança indevida</li><li>Pagamentos duplicados</li><li>Valores cobrados após a devolução formalizada do equipamento</li></ul>
+<p>O estorno será realizado em conformidade com os termos do contrato de comodato.</p>
+<h2 id="montagem-instalacao-e-configuracao">5. Montagem, Instalação e Configuração</h2>
+<p>Todos os equipamentos são enviados com:</p>
+<ul><li>Manual de instalação</li><li>Guia rápido de uso</li><li>Tutoriais e instruções digitais</li><li>Suporte remoto para configuração, quando necessário</li></ul>
+<p>Nos casos em que o cliente necessite de auxílio adicional, a empresa parceira responsável pelo suporte prestará atendimento especializado.</p>
+<h2 id="suporte-tecnico-dedicado">6. Suporte Técnico Dedicado</h2>
+<p>A InovaEquip Brasil possui contrato com uma empresa parceira altamente especializada, responsável por:</p>
+<ul><li>Suporte técnico completo</li><li>Manutenção preventiva e corretiva</li><li>Reparos</li><li>Troca e substituição de equipamentos</li><li>Canal exclusivo para atendimento</li><li>Atendimento rápido em todo o território nacional</li></ul>
+<p>Esse modelo garante qualidade, eficiência e rastreabilidade em todos os processos.</p>
+<h2 id="acompanhamento-e-rastreamento">7. Acompanhamento e Rastreamento</h2>
+<p>Durante todo o ciclo de vida do comodato, o cliente pode:</p>
+<ul><li>Acompanhar chamados técnicos</li><li>Ver status de manutenção ou troca</li><li>Acompanhar rastreamento de envio e devolução</li><li>Receber atualizações por e-mail ou WhatsApp</li></ul>
+<p>O atendimento é centralizado pelo canal técnico dedicado para oferecer a melhor experiência e agilidade.</p>
+    </div>
+  </div>
+</section>
+</main><script>
+// Dentro do Wix o bloco não troca a página sozinho: pede ao Wix ({inovaequip:'abrir', url}).
+// Link para um ponto da página inicial (#proposta): deixa o pedido guardado e a página inicial rola até lá.
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  if(!/(^|\.)inovaequip\.com\.br$/.test(a.hostname))return;
+  e.preventDefault();
+  var id=(a.getAttribute('data-ir')||'');
+  if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
+  avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+avisaWix({inovaequip:'pronto'});
+</script></body></html>
