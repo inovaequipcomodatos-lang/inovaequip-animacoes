@@ -1286,7 +1286,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
   if(h.charAt(0)==='#'){if(vaiPara(h.slice(1)))e.preventDefault();return;}
   if(/(^|\.)inovaequip\.com\.br$/.test(a.hostname)){e.preventDefault();avisaWix({inovaequip:'abrir',url:a.href});}});
 // o cabeçalho (outro bloco) pede para ir a um ponto da página
-try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
+try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(document.visibilityState==='visible'&&e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.inovaequip==='ir'&&d.id)vaiPara(d.id);});
 try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1500);}}catch(_){}
 try{var q=new URLSearchParams(location.search).get('ir');if(q)setTimeout(function(){vaiPara(q);},1500);}catch(_){}
