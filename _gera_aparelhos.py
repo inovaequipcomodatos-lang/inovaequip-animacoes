@@ -19,7 +19,7 @@ SCRIPT = '''<script>
 function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
 function vaiPara(id){var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return false;
   window.__ultimoIr={id:id,t:Date.now()};
-  var y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-8);
+  var y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-(el.matches('.leitura h2')?56:8));
   avisaWix({inovaequip:'rolar',y:y});try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
   if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},900);}
   return true;}

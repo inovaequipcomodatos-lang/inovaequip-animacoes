@@ -35,7 +35,14 @@ SCRIPT = '''<script>
 // Dentro do Wix o bloco não troca a página sozinho: pede ao Wix ({inovaequip:'abrir', url}).
 // Link para um ponto da página inicial (#proposta): deixa o pedido guardado e a página inicial rola até lá.
 function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+// Índice "Nesta página": pede ao Wix para rolar ({inovaequip:'rolar', y}); 90 px deixam o título abaixo do menu fixo.
+function vaiPara(id){var el=document.getElementById(id);if(!el)return false;
+  avisaWix({inovaequip:'rolar',y:Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-90)});
+  if(window===window.top)el.scrollIntoView({behavior:'smooth',block:'start'});
+  return true;}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href');
+  if(h.charAt(0)==='#'){e.preventDefault();vaiPara(h.slice(1));return;}
   if(!/(^|\\.)inovaequip\\.com\\.br$/.test(a.hostname))return;
   e.preventDefault();
   var id=(a.getAttribute('data-ir')||'');
