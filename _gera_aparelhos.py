@@ -66,6 +66,8 @@ def gera(nome):
     css = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
     ini = s.index('<main id="topo">') + len('<main id="topo">')
     corpo = s[ini:s.index('</main>')]
+    corpo = re.sub(r'\s*<p class="priv".*?</p>', '', corpo)  # aviso de privacidade: só depois do advogado
+    corpo = corpo.replace('../fotos/cenas/', 'fotos/cenas/')
     lcss = re.search(r'<style id="leia-blog-css">(.*?)</style>', s, re.S)
     if lcss:
         css += lcss.group(1)

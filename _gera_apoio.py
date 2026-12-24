@@ -15,6 +15,10 @@ LINKS = {
     'condicoes-gerais.html': W + 'condi%C3%A7%C3%B5es-gerais',
     'politica-de-calibracao.html': W + 'pol%C3%ADticas-de-calibra%C3%A7%C3%A3o',
     'quem-somos.html': W + 'quem-somos',
+    'medicina-do-trabalho.html': W + 'medicina-do-trabalho',
+    'hospitais.html': W + 'hospitais',
+    'ja-sou-cliente.html': W + 'ja-sou-cliente',
+    # a política de privacidade entra aqui quando o advogado liberar
     '../blog/index.html': W + 'blog',
     '../index.html': W,
 }
