@@ -113,6 +113,10 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
 })();
 </script>'''
 
+# aviso interno de depoimento fica só na prévia; nunca vai ao ar
+import re as _re
+corpo = _re.sub(r'[ \t]*<div class="inserir">\[INSERIR[^<]*</div>\n?', '', corpo)
+
 html = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="robots" content="noindex, indexifembedded">'
