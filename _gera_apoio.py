@@ -18,7 +18,7 @@ LINKS = {
     'medicina-do-trabalho.html': W + 'medicina-do-trabalho',
     'hospitais.html': W + 'hospitais',
     'ja-sou-cliente.html': W + 'ja-sou-cliente',
-    # a política de privacidade entra aqui quando o advogado liberar
+    'politica-de-privacidade.html': W + 'politica-de-privacidade',
     '../blog/index.html': W + 'blog',
     '../index.html': W,
 }
