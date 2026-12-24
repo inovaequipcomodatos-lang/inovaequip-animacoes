@@ -303,9 +303,8 @@ html,body{overflow:hidden}
 <ul><li>As medições estejam dentro dos limites de precisão</li><li>O equipamento esteja adequado às normas</li><li>Não haja divergências nos resultados clínicos</li></ul>
 <p>Um Certificado de Calibração é emitido quando aplicável.</p>
 <h2 id="solicitacao-de-calibracao-troca-ou-reparos">4. Solicitação de Calibração, Troca ou Reparos</h2>
-<p>A solicitação deve ser feita exclusivamente pelos canais oficiais:</p>
-<ul><li>Sistema dedicado de chamados técnicos</li><li>WhatsApp comercial (oficial)</li><li>Portal de suporte</li></ul>
-<p>Após a abertura do chamado, o fluxo é:</p>
+<p>A solicitação deve ser feita exclusivamente pelo WhatsApp oficial da InovaEquip: <a href="https://wa.me/554731704341?text=Ol%C3%A1%21%20J%C3%A1%20sou%20cliente%20da%20InovaEquip%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener">(47) 3170-4341</a>.</p>
+<p>Após o pedido, o fluxo é:</p>
 <ol><li>Diagnóstico remoto pela equipe técnica parceira</li><li>Envio do equipamento de substituição (se necessário)</li><li>Coleta do equipamento avariado</li><li>Reparos, testes e validação técnica</li><li>Reenvio com laudo e certificações</li></ol>
 <h2 id="custos-e-responsabilidades">5. Custos e Responsabilidades</h2>
 <ul><li>Calibração, manutenção preventiva e corretiva estão incluídas no contrato de comodato.</li><li>O cliente não tem custos adicionais, exceto em casos de mau uso comprovado.</li><li>Equipamentos substituídos temporariamente não geram cobranças extras.</li></ul>
@@ -338,5 +337,15 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
   var id=(a.getAttribute('data-ir')||'');
   if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
   avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+// No celular a altura do bloco no Wix é fixa: se o texto passar dela, o bloco diminui um pouco até caber.
+(function(){
+  if(window===window.top)return;
+  var raiz=document.documentElement,main=document.getElementById('topo'),larg=0;
+  function cabe(){larg=window.innerWidth;var z=1;raiz.style.zoom=1;if(larg>480||!window.innerHeight)return;
+    while(main.getBoundingClientRect().height>window.innerHeight&&z>0.9){z=Math.round((z-0.01)*100)/100;raiz.style.zoom=z;}}
+  cabe();window.addEventListener('load',cabe);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cabe);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cabe,150);});
+})();
 avisaWix({inovaequip:'pronto'});
 </script></body></html>

@@ -48,6 +48,16 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
   var id=(a.getAttribute('data-ir')||'');
   if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
   avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+// No celular a altura do bloco no Wix é fixa: se o texto passar dela, o bloco diminui um pouco até caber.
+(function(){
+  if(window===window.top)return;
+  var raiz=document.documentElement,main=document.getElementById('topo'),larg=0;
+  function cabe(){larg=window.innerWidth;var z=1;raiz.style.zoom=1;if(larg>480||!window.innerHeight)return;
+    while(main.getBoundingClientRect().height>window.innerHeight&&z>0.9){z=Math.round((z-0.01)*100)/100;raiz.style.zoom=z;}}
+  cabe();window.addEventListener('load',cabe);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cabe);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cabe,150);});
+})();
 avisaWix({inovaequip:'pronto'});
 </script>'''
 

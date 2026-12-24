@@ -291,8 +291,8 @@ html,body{overflow:hidden}
 <p>Como os equipamentos são disponibilizados apenas em comodato, não há troca por preferência ou insatisfação. As trocas ocorrem exclusivamente nos seguintes casos:</p>
 <ul><li>Avarias ou danos identificados na entrega</li><li>Defeitos técnicos</li><li>Mau funcionamento operacional</li><li>Necessidade de manutenção corretiva</li><li>Equipamentos que não atendam aos padrões de funcionamento</li></ul>
 <h3>Como solicitar a troca</h3>
-<p>O cliente deve acionar a Central de Atendimento Técnica, operada por nossa empresa parceira especializada, que fará:</p>
-<ul><li>Abertura do chamado técnico</li><li>Avaliação da ocorrência</li><li>Envio de instruções e/ou substituição rápida do equipamento</li><li>Acompanhamento do processo até a finalização</li></ul>
+<p>O cliente deve pedir a troca pelo WhatsApp <a href="https://wa.me/554731704341?text=Ol%C3%A1%21%20J%C3%A1%20sou%20cliente%20da%20InovaEquip%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener">(47) 3170-4341</a>. A Central de Atendimento Técnica, operada por nossa empresa parceira especializada, fará:</p>
+<ul><li>Registro do pedido de atendimento</li><li>Avaliação da ocorrência</li><li>Envio de instruções e/ou substituição rápida do equipamento</li><li>Acompanhamento do processo até a finalização</li></ul>
 <p>A InovaEquip Brasil garante rapidez e rigoroso controle de qualidade em todas as substituições.</p>
 <h2 id="politica-de-devolucao">3. Política de Devolução</h2>
 <p>A devolução dos equipamentos pode ocorrer por:</p>
@@ -315,9 +315,9 @@ html,body{overflow:hidden}
 <ul><li>Suporte técnico completo</li><li>Manutenção preventiva e corretiva</li><li>Reparos</li><li>Troca e substituição de equipamentos</li><li>Canal exclusivo para atendimento</li><li>Atendimento rápido em todo o território nacional</li></ul>
 <p>Esse modelo garante qualidade, eficiência e rastreabilidade em todos os processos.</p>
 <h2 id="acompanhamento-e-rastreamento">7. Acompanhamento e Rastreamento</h2>
-<p>Durante todo o ciclo de vida do comodato, o cliente pode:</p>
-<ul><li>Acompanhar chamados técnicos</li><li>Ver status de manutenção ou troca</li><li>Acompanhar rastreamento de envio e devolução</li><li>Receber atualizações por e-mail ou WhatsApp</li></ul>
-<p>O atendimento é centralizado pelo canal técnico dedicado para oferecer a melhor experiência e agilidade.</p>
+<p>Durante todo o ciclo de vida do comodato, o cliente pode, pelo WhatsApp <a href="https://wa.me/554731704341?text=Ol%C3%A1%21%20J%C3%A1%20sou%20cliente%20da%20InovaEquip%20e%20preciso%20de%20atendimento." target="_blank" rel="noopener">(47) 3170-4341</a>:</p>
+<ul><li>Acompanhar os pedidos de atendimento</li><li>Saber o andamento de manutenção ou troca</li><li>Acompanhar rastreamento de envio e devolução</li><li>Receber atualizações por e-mail ou WhatsApp</li></ul>
+<p>O atendimento é centralizado no WhatsApp para oferecer a melhor experiência e agilidade.</p>
     </div>
   </div>
 </section>
@@ -338,5 +338,15 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
   var id=(a.getAttribute('data-ir')||'');
   if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
   avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+// No celular a altura do bloco no Wix é fixa: se o texto passar dela, o bloco diminui um pouco até caber.
+(function(){
+  if(window===window.top)return;
+  var raiz=document.documentElement,main=document.getElementById('topo'),larg=0;
+  function cabe(){larg=window.innerWidth;var z=1;raiz.style.zoom=1;if(larg>480||!window.innerHeight)return;
+    while(main.getBoundingClientRect().height>window.innerHeight&&z>0.9){z=Math.round((z-0.01)*100)/100;raiz.style.zoom=z;}}
+  cabe();window.addEventListener('load',cabe);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cabe);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(cabe,150);});
+})();
 avisaWix({inovaequip:'pronto'});
 </script></body></html>
