@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Marcas dos equipamentos · InovaEquip</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;background:#fff;color:#2E3236;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden;-webkit-font-smoothing:antialiased}
+h2{margin:0;padding:0 20px;text-align:center;font-size:22px;line-height:1.25;font-weight:700}
+.faixa{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.trilho{display:flex;width:max-content;animation:roda 32s linear infinite}
+.grupo{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
+.grupo li{flex:none;margin:0 36px;display:flex;align-items:center;height:56px}
+.grupo img{display:block;width:auto}
+.meditron{height:56px}.ecafix{height:44px}.contec{height:32px}.smart{height:56px}
+.mir{font-size:36px;font-weight:800;letter-spacing:.06em;line-height:1;color:#2E3236}
+@keyframes roda{to{transform:translateX(-50%)}}
+@media (hover:hover){.faixa:hover .trilho{animation-play-state:paused}}
+@media (max-width:480px){body{gap:16px}h2{font-size:17px}.grupo li{margin:0 20px;height:42px}.meditron,.smart{height:42px}.ecafix{height:33px}.contec{height:24px}.mir{font-size:27px}.trilho{animation-duration:22s}}
+@media (prefers-reduced-motion:reduce){.trilho{animation:none}.faixa{overflow-x:auto}}
+</style></head><body>
+<h2>Equipamentos de marcas reconhecidas</h2>
+<div class="faixa"><div class="trilho" id="trilho"><ul class="grupo">
+<li><img class="meditron" src="fotos/marcas/meditron.png" alt="Meditron Medsupply" width="274" height="109"></li>
+<li><img class="ecafix" src="fotos/marcas/ecafix.jpg" alt="Ecafix Funbec" width="309" height="80"></li>
+<li><span class="mir">MIR</span></li>
+<li><img class="contec" src="fotos/marcas/contec.jpg" alt="Contec" width="500" height="100"></li>
+<li><img class="smart" src="fotos/marcas/smartmedical.png" alt="Smart Medical" width="722" height="434"></li>
+</ul></div></div>
+<script>
+// repete as marcas para a faixa rodar sem buraco; metade do trilho é sempre igual à outra metade
+(function(){var t=document.getElementById('trilho'),g=t.firstElementChild;for(var i=0;i<7;i++){var c=g.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c);}
+t.style.animationDuration=(innerWidth<=480?44:72)+'s';})();
+</script></body></html>
