@@ -42,14 +42,21 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   if(window===window.top&&!teste)return;
   var raiz=document.documentElement,main=document.getElementById('topo'),ench=document.createElement('div');
   var ult=main.lastElementChild;ench.setAttribute('aria-hidden','true');
-  ench.style.cssText='height:0;background:'+(ult?getComputedStyle(ult).backgroundColor:'#fff');main.after(ench);
+  var est=ult&&getComputedStyle(ult),cor=est?est.backgroundColor:'#fff',grad=est&&est.backgroundImage.match(/rgba?\\([^)]*\\)/g);
+  if(grad)cor=grad[grad.length-1]; // fim em degradê: a sobra segue a última cor, nunca branca
+  ench.style.cssText='height:0;background:'+cor;main.after(ench);
   var z=1,larg=0;
   function H(){return teste?+teste:window.innerHeight;}
   function alto(){return main.getBoundingClientRect().height;}
-  function poe(v){z=Math.round(v*100)/100;raiz.style.zoom=z;}
+  function poe(v){z=Math.round(v*1000)/1000;raiz.style.zoom=z;}
+  // guarda, dentro da seção de perguntas, o espaço da maior resposta: abrir uma pergunta não empurra o resto
+  function reserva(){var s=document.getElementById('perguntas');if(!s)return;var ds=[].slice.call(s.querySelectorAll('details')),ab=ds.filter(function(d){return d.open;}),m=0;
+    s.style.minHeight='';ds.forEach(function(d){d.open=false;});
+    ds.forEach(function(d){d.open=true;m=Math.max(m,s.offsetHeight);d.open=false;});
+    ab.forEach(function(d){d.open=true;});s.style.minHeight=m+'px';}
   function ajusta(tudo){var h=H();if(!h)return;var z0=z;
-    if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);while(alto()>h-200&&z>0.62)poe(z-0.02);}
-    else{while(alto()>h&&z>0.62)poe(z-0.02);}
+    if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}}
+    else{while(alto()>h&&z>0.62)poe(z-0.005);}
     ench.style.height=Math.max(0,(h-alto()-1)/z)+'px';
     var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
   ajusta(true);
@@ -61,6 +68,8 @@ avisaWix({inovaequip:'pronto'});
 </script>'''
 
 
+# ATENÇÃO (25/12/2026): a folga do fim caiu de 200 para 60. No ar, as 5 páginas de aparelho ainda usam a regra antiga (200),
+# porque o texto nativo do Wix encosta no fim do bloco. Se regerar uma delas, conferir e acertar a altura no Wix junto.
 def gera(nome):
     s = (SITE / (nome + '.html')).read_text()
     css = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
