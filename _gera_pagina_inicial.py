@@ -99,10 +99,16 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   var z=1,larg=0;
   function H(){return teste?+teste:window.innerHeight;}
   function alto(){return main.getBoundingClientRect().height;}
-  function poe(v){z=Math.round(v*100)/100;raiz.style.zoom=z;}
+  function poe(v){z=Math.round(v*1000)/1000;raiz.style.zoom=z;}
+  // guarda, dentro da seção de perguntas, o espaço da maior resposta: abrir uma pergunta não empurra o resto
+  // e a sobra não aparece como um vão verde no fim da página
+  function reserva(){var s=document.getElementById('perguntas');if(!s)return;var ds=[].slice.call(s.querySelectorAll('details')),ab=ds.filter(function(d){return d.open;}),m=0;
+    s.style.minHeight='';ds.forEach(function(d){d.open=false;});
+    ds.forEach(function(d){d.open=true;m=Math.max(m,s.offsetHeight);d.open=false;});
+    ab.forEach(function(d){d.open=true;});s.style.minHeight=m+'px';}
   function ajusta(tudo){var h=H();if(!h)return;var z0=z;
-    if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);while(alto()>h-200&&z>0.62)poe(z-0.02);}
-    else{while(alto()>h&&z>0.62)poe(z-0.02);}
+    if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}}
+    else{while(alto()>h&&z>0.62)poe(z-0.005);}
     ench.style.height=Math.max(0,(h-alto()-1)/z)+'px';
     // se o Wix pediu para ir a um ponto antes do ajuste terminar, pede de novo com a posição certa
     var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
