@@ -86,7 +86,9 @@ def gera(nome):
             '<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">'
             '<style>' + css + EXTRA_CSS + '</style></head><body><main id="topo">' + corpo +
             '</main>' + inline + SCRIPT + '</body></html>')
-    (AQUI / (nome + '.html')).write_text(html)
+    # páginas com aparelhos em 3D saem com nome novo: o bloco antigo continua no ar até o Wix ser publicado
+    saida = nome + ('-3d' if 'cards3d:inicio' in html else '')
+    (AQUI / (saida + '.html')).write_text(html)
     print(nome, len(html))
 
 
