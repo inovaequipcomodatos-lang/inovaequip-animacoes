@@ -1,0 +1,1548 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, indexifembedded"><base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top"><style>
+:root{
+  --verde:#40B078; --verde-esc:#40B078; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#6B727A; --linha:#E3E6E9;
+  --frio:#EEF1F4; --frio-esc:#5E6873; --frio-traco:#A9B2BC;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:20px;max-width:22ch}
+h1,h2,.hero .titulo{text-wrap:balance}
+h2 .linha{display:block;text-wrap:balance}
+h2 .linha{display:block}
+h3{font-size:19px;margin-bottom:6px}
+p+p{margin-top:14px}
+section{padding:72px 0}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-esc)}
+
+/* botoes */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#389E6B}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media (max-width:860px){header nav a.l{display:none}}
+.menu-cel{display:none;position:relative}
+.menu-cel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--texto)}
+.menu-cel summary::-webkit-details-marker{display:none}
+.menu-cel[open] summary{background:rgba(0,0,0,.06)}
+.menu-cel-lista{position:fixed;right:12px;top:auto;margin-top:8px;min-width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:8px;display:flex;flex-direction:column;z-index:60}
+.menu-cel-lista a.mc{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:600}
+.menu-cel-lista a.mc:hover,.menu-cel-lista a.mc[aria-current]{background:rgba(64,176,120,.12);color:var(--verde-esc)}
+@media (max-width:860px){.menu-cel{display:block} header nav{gap:10px}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+/* hero */
+.hero{padding:56px 0 0;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;max-width:1380px}
+.hero h1{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-esc);margin-bottom:18px}
+.hero .titulo{font-size:clamp(34px,5.6vw,56px);line-height:1.08;color:var(--grafite);font-weight:700;letter-spacing:-.02em;margin-bottom:20px;max-width:16ch}
+.hero .sub{font-size:clamp(17px,2vw,19px);max-width:56ch}
+.hero .sub strong{color:var(--grafite)}
+.monitor{background:var(--grafite);border-radius:20px;padding:22px;box-shadow:0 30px 60px -30px rgba(46,50,54,.5)}
+.monitor .tela{background:#1F2326;border-radius:12px;padding:12px 14px 10px;position:relative;overflow:hidden}
+.monitor .tela::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(64,176,120,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(64,176,120,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.tela-topo{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;min-height:34px}
+.ex-nome{font-size:13px;font-weight:700;color:#E6EBEF;line-height:1.25;letter-spacing:.01em}
+.ex-nome small{display:block;font-size:10.5px;font-weight:600;color:#A3ABB3;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.ex-valor{font-size:13px;font-weight:700;color:var(--verde);text-align:right;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
+.monitor canvas{position:relative;display:block;width:100%;aspect-ratio:16/10}
+.abas{display:flex;gap:6px;margin-top:14px}
+.abas button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 2px 4px;background:none;border:0;border-radius:8px;font:inherit;font-size:11.5px;font-weight:700;color:#A3ABB3;cursor:pointer;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
+.abas button:hover{color:#E6EBEF}
+.abas button[aria-selected="true"]{color:#fff}
+.abas .curto{display:none}
+.abas i{display:block;position:relative;height:8px;border-radius:4px;background:#3A4045;overflow:hidden}
+.abas button[aria-selected="true"] i{background:rgba(64,176,120,.35)}
+.abas i b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--verde);border-radius:4px}
+.abas button[aria-selected="true"] i b{width:var(--p,100%)}
+.abas button:focus-visible{outline-offset:1px}
+.monitor{container-type:inline-size}
+@container (max-width:400px){.abas .longo{display:none}.abas .curto{display:inline}}
+@media (max-width:420px){.monitor{padding:16px}.monitor .tela{padding:10px 10px 8px}.monitor canvas{aspect-ratio:4/3}.ex-nome{font-size:12.5px}.ex-valor{font-size:12px}}
+/* cenas do topo (fotos em crossfade; gráfico do exame desenhado na tela do computador) */
+.cenas{position:relative;aspect-ratio:var(--ar,1.16);border-radius:20px;overflow:hidden;background:#F1F4F6;border:1px dashed #CBD2D9}
+.cenas.tem-foto{border:0;background:#E9EDF0;box-shadow:0 30px 60px -30px rgba(46,50,54,.5)}
+.cenas-palco{position:absolute;inset:0}
+.cena{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.1s cubic-bezier(.45,0,.55,1)}
+.cena.ativa{opacity:1}
+.cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cena canvas{position:absolute;left:var(--tx,52%);top:var(--ty,16%);width:var(--tw,36%);height:var(--th,32%);transform:var(--tt,none);transform-origin:0 0;border-radius:3px}
+.cena:not(.tem-foto){display:none}
+.cenas-provisorio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:20px;text-align:center;color:#8A939C;font-size:15px;font-weight:600}
+.cenas.tem-foto .cenas-provisorio{display:none}
+.cenas-etiqueta{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#5B636B;font-size:11px;font-weight:700;letter-spacing:.04em;display:none}
+.cenas.tem-foto .cenas-etiqueta{display:block}
+@media (max-width:420px){.cenas{aspect-ratio:var(--ar-cel,.95)}}
+@media (prefers-reduced-motion:reduce){.cena{transition:none}}
+.cena.ativa{animation:cena-respira 14s ease-in-out infinite alternate;transform-origin:45% 55%}
+@keyframes cena-respira{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.045) translate(-.6%,-.4%)}}
+.mov{position:absolute;inset:0;background:center/cover no-repeat;pointer-events:none;will-change:transform;
+ -webkit-mask:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 45%,transparent 100%);
+ mask:radial-gradient(ellipse var(--rx) var(--ry) at var(--cx) var(--cy),#000 45%,transparent 100%);
+ transform-origin:var(--cx) calc(var(--cy) + var(--ry) * .8)}
+.resp-pac{animation:resp-pac 4s ease-in-out infinite}
+.resp-pro{animation:resp-pro 4.6s ease-in-out infinite}
+@keyframes resp-pac{0%,100%{transform:scale(1,1)}45%{transform:scale(1.006,1.022)}}
+@keyframes resp-pro{0%,100%{transform:scale(1,1)}45%{transform:scale(1.008,1.016)}}
+@media (prefers-reduced-motion:reduce){.cena.ativa,.mov{animation:none}}
+/* seção do monitor dos 5 exames */
+.exames{background:#F7F9FA}
+.exames h2{margin-left:auto;margin-right:auto;text-align:center;max-width:none}
+.exames-apoio{text-align:center;color:var(--suave);margin:-8px auto 32px;max-width:56ch}
+.exames .monitor{max-width:640px;margin:0 auto}
+.provas{margin-top:56px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:#fff}
+.provas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.provas li{display:flex;align-items:center;gap:12px;padding:22px 18px;font-weight:600;color:var(--grafite);font-size:15px;line-height:1.35}
+.provas li+li{border-left:1px solid var(--linha)}
+.provas svg{width:26px;height:26px;flex:none;color:var(--verde)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .provas ul{grid-template-columns:1fr 1fr}
+  .provas li:nth-child(3){border-left:none}
+  .provas li:nth-child(n+3){border-top:1px solid var(--linha)}
+}
+@media (max-width:420px){.provas li{padding:16px 10px;font-size:14px;gap:8px}.provas svg{width:22px;height:22px}}
+
+/* equipamentos */
+.equip-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:36px}
+.equip-grid>.card{grid-column:span 2}
+.equip-grid>.card:nth-child(4){grid-column:2/4}.equip-grid>.card:nth-child(5){grid-column:4/6}
+#equipamentos .foto{aspect-ratio:1/1}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(64,176,120,.45)}
+/* foto do fabricante: flutua de leve e inclina ao passar o mouse ou arrastar */
+.foto{position:relative;aspect-ratio:4/3;background:#fff;overflow:hidden;perspective:700px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.foto .incl{position:absolute;inset:0;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.2,.7,.3,1);will-change:transform}
+.foto.ativa .incl{transition:transform .08s linear}
+.foto img{width:100%;height:100%;object-fit:contain;animation:flutua 5.5s ease-in-out infinite;animation-delay:var(--atraso,0s)}
+@keyframes flutua{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.foto img{animation:none}.foto .incl{transform:none!important}}
+/* modelo 3D por cima da foto: a foto fica enquanto carrega e como reserva */
+.foto canvas.v3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s;cursor:grab}
+.foto canvas.v3d:active{cursor:grabbing}
+.foto:not(.tem3d) canvas.v3d{pointer-events:none}
+.foto.tem3d canvas.v3d{opacity:1}
+.foto.tem3d .incl{opacity:0;transition:opacity .45s}
+.selo3d{position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--verde-esc);opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .selo3d{opacity:1}
+.modelos{display:flex;flex-wrap:wrap;gap:4px;padding:10px 8px 0;min-height:40px;align-items:center}
+.modelos button{font:inherit;font-size:11.5px;font-weight:700;min-height:30px;padding:0 7px;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--texto);cursor:pointer;white-space:nowrap}
+.modelos button:hover{border-color:var(--verde)}
+.modelos button[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.card .medidas{flex:none;display:flex;align-items:center;gap:6px;margin:0;padding:4px 14px 0;font-size:12px;line-height:1.3;color:var(--suave);font-variant-numeric:tabular-nums}
+.medidas svg{width:18px;height:9px;flex:none;color:var(--suave)}
+.cmp3d{position:absolute;top:8px;left:8px;font:inherit;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--texto);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .cmp3d{opacity:1;pointer-events:auto}
+.cmp3d[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelo-nome{font-size:12.5px;font-weight:700;color:var(--suave);padding:0 6px;letter-spacing:.01em}
+.card .foto{border-bottom:1px solid var(--linha)}
+.card .corpo{padding-top:12px}
+.card .corpo{min-width:0;padding:18px;display:flex;flex-direction:column;flex:1}
+.card p{font-size:15px;line-height:1.5;flex:1}
+.card .ver{margin-top:14px;font-weight:700;font-size:15px;color:var(--verde-esc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.card .ver:hover{text-decoration:underline}
+@media (max-width:1000px){.equip-grid{grid-template-columns:repeat(4,1fr)}.equip-grid>.card,.equip-grid>.card:nth-child(4){grid-column:span 2}.equip-grid>.card:nth-child(5){grid-column:2/4}}
+@media (max-width:680px){.equip-grid{grid-template-columns:1fr}.equip-grid>.card,.equip-grid>.card:nth-child(4),.equip-grid>.card:nth-child(5){grid-column:auto}#equipamentos .foto{aspect-ratio:4/3}}
+@media (pointer:coarse){.modelos button{min-height:34px}}
+
+/* custo (lado frio) */
+.frio{background:var(--frio)}
+.frio h2{color:#3B434B}
+.custo-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.custo-texto p{color:#4F5861}
+.custo-texto .fecho{margin-top:22px;padding-left:16px;border-left:4px solid var(--frio-esc);font-weight:700;color:#3B434B}
+.parado{background:#fff;border:1px solid #D9DEE3;border-radius:var(--raio);padding:24px}
+.frio .custo-texto{max-width:760px}
+.defeitos{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}
+.painel-defeito{grid-column:span 2;min-width:0}
+.painel-defeito:nth-child(4){grid-column:2/4}.painel-defeito:nth-child(5){grid-column:4/6}
+.mon{background:var(--grafite);border-radius:16px;padding:14px;box-shadow:0 24px 48px -30px rgba(46,50,54,.5)}
+.mon .tela{background:#1F2326;border-radius:10px;padding:10px 12px 8px;position:relative;overflow:hidden}
+.mon .tela::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(64,176,120,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(64,176,120,.08) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.mon .tela-topo{margin-bottom:6px}
+.mon .ex-nome small{white-space:nowrap}
+.mon-param{position:relative;font-size:11px;font-weight:700;color:#A3ABB3;text-align:right;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mon canvas{position:relative;width:100%;aspect-ratio:4/3;display:block}
+.mon-leituras{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid rgba(230,235,239,.14)}
+.mon-leituras span{display:flex;flex-direction:column;min-width:0}
+.mon-leituras i{font-style:normal;font-size:10.5px;font-weight:600;color:#A3ABB3;letter-spacing:.04em}
+.mon-leituras b{font-size:15px;font-weight:700;color:var(--verde);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mon-leituras em{font-style:normal;font-size:10.5px;color:#A3ABB3}
+.alarme{position:relative;display:flex;align-items:center;gap:8px;margin:0 -12px 6px;padding:7px 12px;background:rgba(192,138,62,.22);border-top:1px solid rgba(214,150,60,.6);border-bottom:1px solid rgba(214,150,60,.6);color:#F0C27F;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1.3;min-height:44px}
+.alarme[hidden]{display:flex;visibility:hidden}
+.alarme svg{width:16px;height:16px;flex:none;animation:alerta 1.6s ease-in-out infinite}
+@keyframes alerta{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.alarme svg{animation:none}}
+.parado{max-width:620px;margin:28px auto 0}
+.defeito-texto{max-width:620px;margin:48px auto 0}
+.defeito-texto h3{font-size:clamp(21px,2.6vw,26px);color:#3B434B;margin-bottom:10px;text-wrap:balance}
+.defeito-texto p{color:#4F5861}
+@media (max-width:1000px){.defeitos{grid-template-columns:1fr 1fr}.painel-defeito,.painel-defeito:nth-child(4),.painel-defeito:nth-child(5){grid-column:auto}}
+@media (max-width:640px){.defeitos{grid-template-columns:1fr}}
+.aviso{position:absolute;top:12px;right:12px;padding:3px 9px;border-radius:6px;border:1.5px solid #5E6873;background:#F4F6F8;color:#3B434B;font-size:11px;font-weight:800;letter-spacing:.08em;line-height:1.4;animation:pisca 1s steps(2,jump-none) infinite}
+.aviso[hidden]{display:none}
+@keyframes pisca{0%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.aviso{animation:none}}
+.fila{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin-top:20px}
+.fila i{aspect-ratio:1;border-radius:50%;background:#C3CAD1;transition:background .25s}
+.fila i.on{background:#5E6873}
+.num b{font-variant-numeric:tabular-nums}
+.num{display:flex;align-items:baseline;gap:12px;margin-top:20px;color:#3B434B}
+.num b{font-size:44px;line-height:1;font-weight:700}
+.num span{font-size:15px;color:var(--frio-esc);font-weight:600}
+@media (max-width:860px){.custo-grid{grid-template-columns:1fr;gap:32px}}
+
+/* cuidado */
+.cuida-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.item{background:var(--verde-claro);border:1px solid var(--verde-borda);border-radius:var(--raio);padding:24px}
+.item .ic{width:48px;height:48px;border-radius:12px;background:var(--verde);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.item .ic svg{width:26px;height:26px}
+.item p{font-size:15.5px;line-height:1.55}
+@media (max-width:1000px){.cuida-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cuida-grid{grid-template-columns:1fr}}
+
+/* perguntas */
+.perg{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.perg ol{list-style:none;counter-reset:q;display:grid;gap:14px}
+.perg li{counter-increment:q;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:20px;font-size:18px;color:var(--grafite);font-weight:700;line-height:1.4}
+.perg li::before{content:counter(q);flex:none;width:38px;height:38px;border-radius:50%;background:var(--grafite);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.perg .resp{margin-top:20px}
+.perg .resp strong{color:var(--verde-esc)}
+@media (max-width:860px){.perg{grid-template-columns:1fr;gap:28px}}
+
+/* enfermagem */
+.enf{background:#F7F9FA}
+.tracos{display:grid;gap:14px}
+.traco{border-radius:12px;padding:16px 18px;border:1px solid var(--linha);background:#fff}
+.traco svg{width:100%;height:56px;display:block}
+.enf-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.enf-grid{grid-template-columns:1fr;gap:28px}}
+
+/* passos */
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:26px 22px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.passos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:18px;margin-bottom:14px;border:2px solid var(--verde)}
+.passos p{font-size:15.5px;line-height:1.55}
+.passos strong{color:var(--grafite)}
+@media (max-width:1000px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+/* prova social */
+.verde-esc{background:var(--grafite);color:#D5DADF}
+.verde-esc h2{color:#fff}
+.social{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big div{border:1px solid #474D53;border-radius:var(--raio);padding:24px}
+.big b{display:block;font-size:clamp(40px,6vw,56px);line-height:1;color:var(--verde);font-weight:700}
+.big span{display:block;margin-top:8px;font-size:15px}
+.caso{margin-top:20px;padding:20px;border-left:4px solid var(--verde);background:#363B40;border-radius:0 12px 12px 0}
+.inserir{margin-top:16px;padding:12px 16px;border:1px dashed #6B727A;border-radius:10px;font-size:14px;color:#AEB5BC}
+@media (max-width:860px){.social{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:400px){.big div{padding:18px 14px}.big b{font-size:38px}}
+
+/* regra */
+.regra-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.regra-lista div{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;background:#fff}
+.regra-lista div.nos{background:var(--verde-claro);border-color:var(--verde-borda)}
+.regra-lista h3{font-size:17px}
+.regra-lista p{font-size:15.5px;line-height:1.55}
+@media (max-width:860px){.regra-lista{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;color:var(--grafite);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--verde-esc)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px}
+.faq a{color:var(--verde-esc);font-weight:700}
+
+/* fechamento + form */
+.fecha{background:linear-gradient(160deg,#40B078 0%,#40B078 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(32px,5vw,48px)}
+.fecha-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fecha .lead{font-size:19px;max-width:40ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.fecha .btn-sec:hover{border-color:#fff}
+form{background:#fff;color:var(--texto);border-radius:18px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+form h3{font-size:22px;margin-bottom:4px}
+form .nota{font-size:14px;color:var(--suave);margin-bottom:18px}
+.campo{margin-bottom:14px}
+.campo label,fieldset legend{display:block;font-weight:700;font-size:14px;color:var(--grafite);margin-bottom:6px}
+.campo input{width:100%;min-height:48px;border:1px solid #CDD2D7;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:var(--grafite)}
+.campo input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(64,176,120,.2)}
+fieldset{border:none;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #CDD2D7;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:42px}
+.chips input{accent-color:var(--verde);width:18px;height:18px}
+.chips label:has(input:checked){border-color:var(--verde);background:var(--verde-claro);color:var(--verde-esc)}
+form .btn{width:100%}
+.fecha form .btn-pri{background:var(--verde-esc);color:#fff}
+.fecha form .btn-pri:hover{background:#389E6B}
+form [aria-invalid="true"]{border-color:#C0392B !important;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.ok.erro{background:#FDECEA;color:#A93226}
+.ok a{color:inherit;font-weight:700}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--verde-claro);color:var(--verde-esc);font-weight:600;font-size:15px}
+@media (max-width:860px){.fecha-grid{grid-template-columns:1fr;gap:32px}}
+@media (max-width:420px){form{padding:20px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float{transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media (max-width:560px){section{padding:56px 0}}
+footer.rodape{background:#fff;border-top:1px solid var(--linha);padding:44px 0 96px;font-size:14px;color:var(--suave)}
+footer.rodape .wrap{display:block}
+footer.rodape .rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:start}
+footer.rodape img{height:30px;width:auto;display:block;margin-bottom:12px}
+footer.rodape p{margin:0;line-height:1.55}
+footer.rodape .rod-tit{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);margin-bottom:10px}
+footer.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.rodape a{color:var(--verde-esc);font-weight:600;text-decoration:none}
+footer.rodape a:hover{text-decoration:underline}
+footer.rodape .rod-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--linha);font-size:13px;line-height:1.6}
+@media (max-width:760px){footer.rodape .rod-grid{grid-template-columns:1fr 1fr}footer.rodape .rod-marca{grid-column:1/-1}}
+@media (max-width:420px){footer.rodape .rod-grid{grid-template-columns:1fr}}
+
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin-top:32px}
+.calc-box{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;padding:28px;display:grid;gap:24px;align-content:start}
+.calc-l{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.calc-l label{font-weight:700;color:var(--grafite);font-size:17px;line-height:1.35}
+.calc-box input[type=number],.calc-box input[type=text]{width:112px;flex:none;min-height:48px;border:1px solid #CDD2D7;border-radius:10px;padding:0 12px;font:inherit;font-size:18px;font-weight:700;color:var(--grafite);text-align:right;background:#fff}
+.calc-box input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(64,176,120,.2)}
+.calc-box input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer;margin-top:6px}
+.calc-box input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--verde-borda)}
+.calc-box input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--verde-borda)}
+.calc-box input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--verde);border:3px solid #fff;box-shadow:0 1px 5px rgba(46,50,54,.4)}
+.calc-box input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--verde);border:3px solid #fff;box-shadow:0 1px 5px rgba(46,50,54,.4)}
+.calc-dica{font-size:14px;color:var(--suave);margin-top:6px}
+.calc-res{border-radius:var(--raio);background:var(--grafite);color:#D5DADF;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.calc-res .r{margin:0}
+.calc-res .r+.r{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.calc-res b{display:block;color:#fff;font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.calc-res b.vazio{font-size:20px;line-height:1.4;letter-spacing:0;font-weight:600}
+.calc-res span{font-size:16px}
+.calc-nota{font-size:14px;color:var(--suave);margin-top:16px;max-width:75ch}
+@media (max-width:800px){.calc-grid{grid-template-columns:minmax(0,1fr)}.calc-box,.calc-res{padding:22px}}
+.pq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.pq-grid a{display:block;border:1px solid var(--linha);border-radius:var(--raio);background:#fff;padding:26px;text-decoration:none;transition:border-color .15s}
+.pq-grid a:hover{border-color:var(--verde)}
+.pq-grid strong{display:block;font-size:22px;color:var(--grafite);line-height:1.25;margin-bottom:6px}
+.pq-grid .ver{display:block;margin-top:14px;font-weight:700;color:var(--verde-esc)}
+@media (max-width:700px){.pq-grid{grid-template-columns:1fr}}
+
+.previa button{font:inherit;margin-left:10px;padding:5px 12px;border-radius:999px;border:1px solid #B99A2E;background:#fff;color:#6B5300;cursor:pointer}
+.pq{display:none;background:#FFF7E0;color:#6B5300;font-size:15px;line-height:1.45;padding:10px 0;border-top:1px solid #EBDCA6;border-bottom:1px solid #EBDCA6}
+.com-pq .pq{display:block}
+main section{padding:64px 0}main .hero{padding-bottom:0}main h2{max-width:28ch}
+section.cola{padding-top:0}.cinza{background:#F7F9FA}
+.atalho{border-bottom:1px solid var(--linha);background:#fff;padding:14px 0}
+.atalho .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center}
+.atalho span{font-weight:700;color:var(--grafite);font-size:15px;margin-right:6px}
+.atalho a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--verde-borda);border-radius:999px;color:var(--grafite);font-weight:700;font-size:15px;text-decoration:none}
+.atalho a:hover{border-color:var(--verde);background:var(--verde-claro)}
+.comp{background:var(--frio)}.comp h2,.comp-apoio{text-align:center;margin-left:auto;margin-right:auto}
+.comp-apoio{margin:-6px auto 28px;max-width:60ch}
+.comp .abas{margin:0 0 18px}.comp .abas button{font-size:14px;min-height:44px;justify-content:flex-end}
+.comp-telas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.lado{display:flex;flex-direction:column;min-width:0}
+.rotulo{margin:0 0 10px;font-size:15px;font-weight:700;color:#F0C27F}.bom .rotulo{color:#7FD3A6}
+.comp .defeitos{display:grid;grid-template-columns:minmax(0,1fr);margin:0;gap:0;flex:1}
+.comp .defeitos .painel-defeito{grid-area:1/1;visibility:hidden}.comp .defeitos .painel-defeito.on{visibility:visible}
+.comp .painel-defeito:not(.on) .alarme{visibility:hidden}
+.comp .mon{background:none;padding:0;box-shadow:none;border-radius:0;height:100%}
+.comp .mon .tela,.comp .bom .tela{padding:12px 14px 10px;border-radius:12px;height:100%;box-sizing:border-box}
+.comp .mon canvas{aspect-ratio:16/10}
+.comp .bom .tela{flex:1;display:flex;flex-direction:column}
+.limpo{position:relative;display:flex;align-items:center;gap:8px;margin:0 -14px 6px;padding:7px 14px;background:rgba(64,176,120,.18);border-top:1px solid rgba(64,176,120,.55);border-bottom:1px solid rgba(64,176,120,.55);color:#9ED9BB;font-size:11px;font-weight:800;letter-spacing:.06em;line-height:1.3}
+.limpo svg{width:16px;height:16px;flex:none}
+.comp .cx{position:relative;flex:1;min-height:230px}.comp .cx canvas{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.comp-leg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.comp-leg p{margin:0;padding:4px 0 4px 16px;border-left:4px solid #C08A3E;color:#3B434B}.comp-leg p.b{border-color:var(--verde)}
+.comp-leg strong{display:block;color:var(--grafite);font-size:18px}
+.duas{display:grid;grid-template-columns:1.05fr 1fr;gap:20px 48px;align-items:center}.duas h2{margin:0}.duas p:last-child{margin-bottom:0}
+#equipamentos .equip-grid>.card:nth-child(n){grid-column:span 2}
+.card-junto{background:var(--verde-claro);border-color:var(--verde-borda);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.card-junto>div{padding:28px}.card-junto h3{font-size:24px;margin-bottom:10px}.card-junto .btn{margin-top:18px}
+#perguntas .faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;align-items:start}
+.planos-sec{background:#F7F9FA}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.planos .pl{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px 24px;border-top:4px solid var(--verde)}
+.planos .pl h3{font-size:22px;margin:0 0 10px}.planos .pl p{margin:0;font-size:16px;line-height:1.55}
+@media(max-width:760px){.planos{grid-template-columns:1fr}}
+@media(max-width:1000px){#equipamentos .equip-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){main section{padding:44px 0}section.cola{padding-top:0}.comp-telas,.comp-leg,.duas{grid-template-columns:minmax(0,1fr)}
+.comp .monitor{padding:14px}.comp .abas button{font-size:12px}#perguntas .faq{grid-template-columns:minmax(0,1fr)}
+.atalho .wrap{justify-content:flex-start}.atalho span{width:100%}.atalho a{padding:0 14px}
+.comp .cx{min-height:200px}}
+@media(max-width:680px){#equipamentos .equip-grid{grid-template-columns:1fr}#equipamentos .equip-grid>.card:nth-child(n){grid-column:auto}}
+
+html,body{overflow:hidden}
+.wa-float{display:none!important}
+section[id]{scroll-margin-top:72px}
+</style></head><body><main id="topo"><section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Comodato de equipamentos médicos para clínicas e hospitais</h1>
+      <h2 class="titulo">O aparelho mais caro da sua clínica é aquele que está parado.</h2>
+      <p class="sub">ECG, espirometria, Holter, MAPA e EEG por aluguel mensal, com calibração feita na sua clínica, certificado rastreável e assistência técnica inclusa. <strong>Você atende. A gente cuida do aparelho.</strong></p>
+      <div class="btns">
+        <a class="btn btn-pri" href="#proposta">Peça sua proposta</a>
+        <a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato%20de%20equipamentos." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+          Falar no WhatsApp</a>
+      </div>
+    </div>
+    <div class="cenas" style="--ar:1.6;--ar-cel:1.6" role="group" aria-label="Cenas dos exames, imagem ilustrativa">
+      <!-- 5 cenas: quando as fotos chegarem, ponha o caminho em data-src (ex.: fotos/cenas/ecg.webp)
+           e ajuste no style da figure a posição da tela do computador na foto (--tx, --ty, --tw, --th, em %) -->
+      <div class="cenas-palco">
+        <figure class="cena" data-ex="0" aria-hidden="true" data-quad="69.61,23.19 89.14,25.25 88.40,44.94 69.10,41.62">
+          <img data-src="fotos/cenas/ecg.webp" alt="Pessoa fazendo eletrocardiograma, com o traçado na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/ecg.webp);--cx:28.9%;--cy:50%;--rx:13%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/ecg.webp);--cx:54%;--cy:34%;--rx:7.5%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="1" aria-hidden="true" data-quad="65.00,31.62 80.94,31.50 80.78,46.38 64.84,46.12">
+          <img data-src="fotos/cenas/espirometria.webp" alt="Pessoa soprando no espirômetro, com a curva fluxo-volume na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/espirometria.webp);--cx:25.8%;--cy:47%;--rx:8%;--ry:7%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/espirometria.webp);--cx:54.3%;--cy:34%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="2" aria-hidden="true" data-quad="71.17,37.00 93.20,36.88 93.20,57.12 71.09,57.00">
+          <img data-src="fotos/cenas/holter.webp" alt="Pessoa com Holter, com a tendência da frequência cardíaca na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/holter.webp);--cx:31%;--cy:52%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/holter.webp);--cx:55%;--cy:40%;--rx:6.5%;--ry:10%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="3" aria-hidden="true" data-quad="70.39,38.75 92.89,38.75 92.89,59.75 70.39,59.75">
+          <img data-src="fotos/cenas/mapa.webp" alt="Pessoa com o aparelho de MAPA, com a pressão de 24 horas na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/mapa.webp);--cx:26.6%;--cy:50%;--rx:8%;--ry:9%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/mapa.webp);--cx:54.5%;--cy:36%;--rx:7%;--ry:11%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <figure class="cena" data-ex="4" aria-hidden="true" data-quad="64.45,27.25 81.17,27.25 81.09,43.88 64.38,43.50">
+          <img data-src="fotos/cenas/eeg.webp" alt="Pessoa fazendo eletroencefalograma, com os canais na tela do computador, imagem ilustrativa" width="1600" height="1200" decoding="async">
+          <div class="mov resp-pac" style="background-image:url(fotos/cenas/eeg.webp);--cx:28%;--cy:50%;--rx:9%;--ry:8%"></div><div class="mov resp-pro" style="background-image:url(fotos/cenas/eeg.webp);--cx:42.2%;--cy:29%;--rx:6%;--ry:9%"></div>
+          <canvas aria-hidden="true"></canvas>
+        </figure>
+        <p class="cenas-provisorio">[cena do exame em breve]</p>
+      </div>
+      <span class="cenas-etiqueta">imagem ilustrativa</span>
+    </div>
+  </div>
+  <div class="provas">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>Mais de 100 clínicas atendidas</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M6 11h3l1.5-3 2 6 1.5-3H18M8 21h8"/></svg>Mais de 600 equipamentos em operação</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Equipamentos certificados pela ANVISA</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Atendimento em todo o Brasil</li>
+    </ul>
+  </div>
+</section>
+
+<nav class="atalho" aria-label="Ir direto ao aparelho"><div class="wrap"><span>Já sabe o aparelho?</span>
+<a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletrocardiograma">ECG</a><a href="https://www.inovaequip.com.br/comodato-equipamentos-medicos-espirometria">Espirômetro</a><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-holter24horas">Holter</a><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dico-mapa24hrs">MAPA</a><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletroencefalograma">EEG</a></div></nav>
+
+<!-- 2 · O mesmo exame em dois aparelhos -->
+<section class="comp" id="diferenca">
+  <div class="wrap">
+    <h2>Sua enfermagem sabe a diferença.</h2>
+    <p class="comp-apoio">Quem faz o exame todo dia sente o aparelho velho. Escolha um exame e compare.</p>
+    <div class="monitor" role="group" aria-label="Comparação ilustrativa dos 5 exames">
+      <div class="abas" role="tablist" aria-label="Exames">
+          <button type="button" role="tab" id="aba-ecg" aria-controls="tela-exame" aria-selected="true" data-ex="0"><span>ECG</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-espiro" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="1"><span><span class="longo">Espirometria</span><span class="curto">Espiro</span></span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-holter" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="2"><span>Holter</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-mapa" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="3"><span>MAPA</span><i><b></b></i></button>
+          <button type="button" role="tab" id="aba-eeg" aria-controls="tela-exame" aria-selected="false" tabindex="-1" data-ex="4"><span>EEG</span><i><b></b></i></button>
+        </div>
+      <div class="comp-telas">
+        <div class="lado ruim">
+          <p class="rotulo">Aparelho sem cuidado</p>
+          <div class="defeitos" aria-hidden="true"><div class="painel-defeito" data-exame="ecg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>ECG · repouso</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+<div class="painel-defeito" data-exame="espiro" data-pula="ESFORÇO">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Espirometria</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+<div class="painel-defeito" data-exame="holter" data-pula="ARTEFATO">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>Holter 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+<div class="painel-defeito" data-exame="mapa">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>MAPA 24 h</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div>
+<div class="painel-defeito" data-exame="eeg">
+        <div class="mon"><div class="tela">
+          <div class="tela-topo"><div class="ex-nome"><span>EEG · 8 canais</span><small>simulação ilustrativa</small></div><div class="mon-param"></div></div>
+          <div class="alarme" hidden></div>
+          <canvas></canvas>
+          <div class="mon-leituras"></div>
+        </div></div>
+      </div></div>
+        </div>
+        <div class="lado bom">
+          <p class="rotulo">Aparelho atualizado e calibrado</p>
+          <div class="tela" id="tela-exame" role="tabpanel" aria-labelledby="aba-ecg">
+            <div class="tela-topo"><div class="ex-nome"><span id="ex-nome">ECG · ritmo sinusal</span><small>simulação ilustrativa</small></div><div class="ex-valor" id="ex-valor">FC 72 bpm</div></div>
+            <div class="limpo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>SINAL LIMPO</div>
+            <div class="cx"><canvas id="tela-canvas" role="img" aria-label="ECG com 3 derivações em ritmo sinusal, simulação ilustrativa"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="comp-leg">
+      <p><strong>Vira agenda perdida.</strong> Exame repetido, paciente remarcado, agenda cancelada. E exame feito em aparelho sem calibração comprovada é difícil de defender numa fiscalização.</p>
+      <p class="b"><strong>Sai fiel na primeira vez.</strong> O laudo é feito em cima de um exame confiável, e o paciente é bem atendido.</p>
+    </div>
+  </div>
+</section>
+<script>(function(){var ab=[].slice.call(document.querySelectorAll('.comp .abas button')),pd=[].slice.call(document.querySelectorAll('.comp .painel-defeito'));
+function s(){ab.forEach(function(b,i){pd[i].classList.toggle('on',b.getAttribute('aria-selected')==='true');});}
+new MutationObserver(s).observe(document.querySelector('.comp .abas'),{subtree:true,attributes:true,attributeFilter:['aria-selected']});s();})();</script>
+
+
+<!-- calculadora:inicio -->
+<section id="calculadora" class="cinza">
+  <div class="wrap">
+    <div class="duas"><h2>Todo mundo compara o aluguel. Ninguém compara o aparelho parado.</h2>
+    <div><p>Numa clínica que faz 50 exames por dia, três dias esperando calibração em outra cidade são 150 pacientes remarcados.</p><p><strong>E na sua? Coloque os seus números.</strong> A conta sai na hora e nada fica gravado.</p></div></div>
+    <div class="calc-grid">
+      <div class="calc-box">
+        <div><div class="calc-l"><label for="calc-ex">Exames por dia nesse aparelho</label><input type="number" id="calc-ex" min="1" max="500" step="1" value="20" inputmode="numeric"></div>
+          <input type="range" id="calc-ex-r" min="1" max="100" value="20" aria-label="Exames por dia nesse aparelho"></div>
+        <div><div class="calc-l"><label for="calc-dias">Dias com o aparelho parado</label><input type="number" id="calc-dias" min="1" max="60" step="1" value="3" inputmode="numeric"></div>
+          <input type="range" id="calc-dias-r" min="1" max="30" value="3" aria-label="Dias com o aparelho parado"></div>
+        <div><div class="calc-l"><label for="calc-valor">Quanto a sua clínica recebe por exame (R$)</label><input type="text" id="calc-valor" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+          <p class="calc-dica">Use a média do que você cobra.</p></div>
+      </div>
+      <div class="calc-res" aria-live="polite">
+        <p class="r"><b id="calc-pac">60</b><span id="calc-pac-t">exames para remarcar</span></p>
+        <p class="r"><b id="calc-rs" class="vazio">Preencha quanto recebe por exame</b><span id="calc-rs-t">e veja quanto deixa de entrar nesses dias</span></p>
+      </div>
+    </div>
+    <p class="calc-nota">A conta é exames por dia × dias parado × valor por exame. Parte dos exames pode ser remarcada e recuperada depois. O número mostra quanto fica em risco enquanto o aparelho não funciona.</p>
+  </div>
+</section>
+<script>
+(function(){var $=function(i){return document.getElementById(i);},ex=$('calc-ex'),exr=$('calc-ex-r'),d=$('calc-dias'),dr=$('calc-dias-r'),v=$('calc-valor');if(!ex)return;
+  function num(c){var n=parseInt(c.value,10);if(!(n>0))return 0;return Math.min(n,+c.max);}
+  function reais(t){t=t.replace(/[^\d.,]/g,'');if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');var n=parseFloat(t);return n>0?Math.min(n,100000):0;}
+  function conta(){var n=num(ex)*num(d),r=n*reais(v.value),b=$('calc-rs');
+    $('calc-pac').textContent=n.toLocaleString('pt-BR');$('calc-pac-t').textContent=n===1?'exame para remarcar':'exames para remarcar';
+    b.className=r?'':'vazio';b.textContent=r?r.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Preencha quanto recebe por exame';
+    $('calc-rs-t').textContent=r?'que deixam de entrar enquanto o aparelho está parado':'e veja quanto deixa de entrar nesses dias';}
+  [[ex,exr],[d,dr]].forEach(function(p){p[0].addEventListener('input',function(){p[1].value=num(p[0])||1;conta();});p[1].addEventListener('input',function(){p[0].value=p[1].value;conta();});
+    p[0].addEventListener('blur',function(){p[0].value=num(p[0])||1;p[1].value=p[0].value;conta();});});
+  v.addEventListener('input',conta);conta();})();
+</script>
+<!-- calculadora:fim -->
+
+
+<!-- 5 · Antes de aceitar aparelho de graça -->
+<section id="tres-perguntas">
+  <div class="wrap perg">
+    <div>
+      <h2>Aparelho de graça tem preço. Ele só não aparece no contrato.</h2>
+      <p>Antes de fechar com qualquer fornecedor, faça três perguntas:</p>
+    </div>
+    <div>
+      <ol>
+        <li>Quem calibra o aparelho, onde e de quanto em quanto tempo?</li>
+        <li>Quantos anos esse aparelho tem?</li>
+        <li>Se ele der problema, o que acontece com a minha agenda?</li>
+      </ol>
+      <div class="resp">
+        <p>Se a resposta vier vaga, você já sabe quem vai pagar a conta.</p>
+        <p><strong>Na InovaEquip, as três respostas estão no contrato.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4 · Como cuidamos -->
+<section id="cuidado" class="cola">
+  <div class="wrap">
+    <h2><span class="linha">Você aluga o aparelho.</span> <span class="linha">O cuidado com ele está incluso.</span></h2>
+    <div class="cuida-grid">
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="m10 12 1.5 1.5L14 11"/></svg></div><h3>Calibração dentro da sua clínica.</h3><p>O técnico vai até você, todo ano, sem custo. O aparelho fica parado algumas horas, não dias. Você recebe certificado rastreável.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></div><h3>Assistência técnica inclusa.</h3><p>Deu problema, você abre um chamado e a nossa assistência cuida. Sua equipe não perde a manhã procurando conserto.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><h3>Periféricos novos todo ano.</h3><p>Cabos, eletrodos e acessórios trocados uma vez por ano, sem custo.</p></div>
+      <div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Laudos inclusos.</h3><p>O pacote de laudos é feito por uma empresa parceira especializada e já vem no contrato.</p></div>
+    </div>
+    <div class="btns"><a class="btn btn-pri" href="#proposta">Peça sua proposta</a></div>
+  </div>
+</section>
+
+
+<!-- 2 · Os 5 equipamentos -->
+<section id="equipamentos">
+  <div class="wrap">
+    <h2><span class="linha">Escolha o aparelho...</span> <span class="linha">O cuidado vem junto!</span></h2>
+    <div class="equip-grid">
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-ecg90a" style="--atraso:-0.0s"><div class="incl"><img src="fotos/contec-90a/foto.webp" alt="Eletrocardiógrafo Contec 90A" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do eletrocardiógrafo"><button type="button" data-modelo="contec-90a" data-modelo3d="contec-ecg90a" aria-pressed="true">Contec 90A</button><button type="button" data-modelo="ecafix-12s-pc" data-modelo3d="ecafix-12s-pc" aria-pressed="false">ECAFIX 12S PC</button></div>
+        <p class="medidas" aria-label="Medidas: 20,7 × 9,6 × 6,2 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>20,7 × 9,6 × 6,2 cm</span></p>
+        <div class="corpo"><h3>Eletrocardiógrafo</h3><p>ECG com traçado limpo, software instalado e laudo incluso.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletrocardiograma">Ver ECG →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-sp80b" style="--atraso:-1.1s"><div class="incl"><img src="fotos/contec-sp80b/foto.webp" alt="Espirômetro Contec SP80B" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do espirômetro"><button type="button" data-modelo="contec-sp80b" data-modelo3d="contec-sp80b" aria-pressed="true">Contec SP80B</button><button type="button" data-modelo="mir-minispir" data-modelo3d="mir-minispir" aria-pressed="false">MIR Minispir</button></div>
+        <p class="medidas" aria-label="Medidas: 16 × 6,5 × 4,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>16 × 6,5 × 4,5 cm</span></p>
+        <div class="corpo"><h3>Espirômetro</h3><p>Espirometria ocupacional com equipamento chinês ou MIR importado.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-medicos-espirometria">Ver espirometria →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-tlc9824" style="--atraso:-2.2s"><div class="incl"><img src="fotos/contec-tlc9824/foto.webp" alt="Gravador Holter Contec" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos"><span class="modelo-nome">Contec TLC9824</span></div>
+        <p class="medidas" aria-label="Medidas: 11,1 × 6,1 × 2,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>11,1 × 6,1 × 2,5 cm</span></p>
+        <div class="corpo"><h3>Holter 24 horas</h3><p>Gravação contínua, pronta para o laudo.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-holter24horas">Ver Holter →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-abpm50" style="--atraso:-3.3s"><div class="incl"><img src="fotos/contec-abpm50/foto.webp" alt="Monitor de MAPA Contec ABPM50 com braçadeira" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos"><span class="modelo-nome">Contec ABPM50</span></div>
+        <p class="medidas" aria-label="Medidas: 12,8 × 6,9 × 3,6 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>12,8 × 6,9 × 3,6 cm</span></p>
+        <div class="corpo"><h3>MAPA 24 horas</h3><p>Monitorização da pressão com aparelho calibrado.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dico-mapa24hrs">Ver MAPA →</a></div>
+      </article>
+      <article class="card">
+        <div class="foto" data-foto data-modelo3d="contec-kt88" style="--atraso:-4.4s"><div class="incl"><img src="fotos/contec-kt88/foto.webp" alt="Eletroencefalógrafo Contec KT88" width="960" height="720" loading="lazy" decoding="async"></div></div>
+        <div class="modelos" role="group" aria-label="Modelo do eletroencefalógrafo"><button type="button" data-modelo="contec-kt88" data-modelo3d="contec-kt88" aria-pressed="true">Contec KT88</button><button type="button" data-modelo="vertex-sc823" data-modelo3d="vertex-sc823" aria-pressed="false">Vertex SC823</button></div>
+        <p class="medidas" aria-label="Medidas: 18,6 × 13,5 cm (frente)"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>18,6 × 13,5 cm (frente)</span></p>
+        <div class="corpo"><h3>Eletroencefalógrafo</h3><p>EEG para clínica e hospital, com treinamento da equipe.</p><a class="ver" href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletroencefalograma">Ver EEG →</a></div>
+      </article>
+      <article class="card card-junto"><div><h3>Precisa de mais de um?</h3><p>ECG, espirometria, Holter, MAPA e EEG cabem em um só contrato. Você conta quantos exames faz e a proposta sai montada para a sua clínica.</p><a class="btn btn-pri" href="#proposta">Peça sua proposta</a></div></article>
+    
+    </div>
+  </div>
+</section>
+
+
+<!-- para-quem:inicio -->
+<section id="para-quem" class="cola">
+  <div class="wrap">
+    <h2>Feito para a rotina de quem atende.</h2>
+    <div class="pq-grid"><a href="https://www.inovaequip.com.br/medicina-do-trabalho"><strong>Medicina do trabalho</strong>ECG, espirometria e EEG para os exames do PCMSO.<span class="ver">Ver como funciona →</span></a><a href="https://www.inovaequip.com.br/hospitais"><strong>Hospitais</strong>ECG, Holter, MAPA, EEG e espirometria em um só contrato.<span class="ver">Ver como funciona →</span></a></div>
+  </div>
+</section>
+<!-- para-quem:fim -->
+
+
+<section class="planos-sec">
+  <div class="wrap">
+    <h2>Estruturamos a parceria para cada necessidade e momento.</h2>
+    <div class="planos">
+      <div class="pl"><h3>Essencial</h3><p>Para profissionais que estão iniciando sua trajetória, consultórios recém-abertos ou salas de atendimento que precisam de equipamentos modernos sem alto investimento inicial.</p></div>
+      <div class="pl"><h3>Avançado</h3><p>Desenvolvido para clínicas médicas, laboratórios, odontologia, medicina ocupacional e centros multiprofissionais que buscam eficiência, suporte ágil e equipamentos de alta performance.</p></div>
+      <div class="pl"><h3>Corporativo</h3><p>Solução completa para hospitais, operadoras de saúde, redes de clínicas, grandes laboratórios e empresas que necessitam de escala, padronização e suporte técnico prioritário.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- mapa-uf:inicio -->
+
+<style id="mapa-uf-css">
+.muf-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;margin-top:28px}
+.muf-svg{width:100%;height:auto;display:block;overflow:visible}
+.muf-svg .uf path{fill:#D8EFE2;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;transition:fill .18s}
+.muf-svg .uf{cursor:pointer;outline:none}.muf-svg .uf:hover path,.muf-svg .uf:focus-visible path,.muf-svg .uf.on path{fill:#40B078}
+.muf-svg .uf:focus-visible path{stroke:#2E3236;stroke-width:2.4}
+.muf-svg .uf text{font-size:12px;font-weight:700;fill:#23704A;text-anchor:middle;pointer-events:none}
+.muf-svg .uf:hover text,.muf-svg .uf.on text,.muf-svg .uf:focus-visible text{fill:#fff}
+.muf-svg .uf.peq text{fill:#23704A!important}
+.muf-svg .rota{fill:none;stroke:#23704A;stroke-width:1.5;stroke-dasharray:3 5;opacity:0;transition:opacity .5s;pointer-events:none}.muf-svg .rota.on{opacity:.75}
+.muf-svg .caixa,.muf-svg .ok{pointer-events:none;opacity:0;transition:opacity .35s}.muf-svg .caixa.on,.muf-svg .ok.on{opacity:1}
+.muf-svg .base{pointer-events:none}
+.muf-ck{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.muf-ck li{display:flex;gap:10px;align-items:flex-start;line-height:1.45;color:var(--grafite)}.muf-ck svg{flex:none;width:22px;height:22px;margin-top:1px;fill:#23704A}
+.van,.van *{pointer-events:none}.van .selo{opacity:0;transition:opacity .3s}.van.para .selo{opacity:1}
+.van .gira{transform-box:fill-box;transform-origin:center}.van.para .gira{animation:van-g .7s ease-in-out infinite alternate}@keyframes van-g{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@media (prefers-reduced-motion:reduce){.van.para .gira{animation:none}}
+.muf-leg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:14.5px;color:var(--suave)}.muf-leg span{display:inline-flex;align-items:center;gap:8px}
+.muf-card{border:1px solid var(--linha);border-radius:20px;background:#fff;padding:26px;box-shadow:0 30px 60px -36px rgba(46,50,54,.45)}
+.muf-card h3{font-size:25px;line-height:1.2;color:var(--grafite);margin-bottom:8px}.muf-card p{margin-bottom:16px}
+.muf-card label{display:block;font-weight:600;font-size:15px;color:var(--grafite);margin:20px 0 6px}
+.muf-card select{width:100%;font:inherit;font-size:16px;color:var(--grafite);padding:12px 14px;border:1px solid #C9CFD4;border-radius:10px;background:#fff}
+.muf-lista{margin-top:30px;border-top:1px solid var(--linha);padding-top:18px}
+.muf-lista summary{cursor:pointer;font-weight:600;color:#23704A;padding:6px 0}
+.muf-regs{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:14px}.muf-regs b{display:block;color:var(--grafite);margin-bottom:6px}
+.muf-regs a{display:block;font-size:15.5px;padding:6px 0;color:#23704A;text-decoration:none}.muf-regs a:hover{text-decoration:underline}
+@media (max-width:860px){.muf-grid{grid-template-columns:1fr;gap:22px}.muf-regs{grid-template-columns:1fr 1fr}.muf-svg .uf text{font-size:14px}}
+</style>
+<section id="onde-atendemos" class="claro">
+  <div class="wrap">
+    <h2>Entrega, calibração e manutenção em todos os estados.</h2>
+    <p class="lead">O aparelho sai de Itajaí, em Santa Catarina, e as nossas equipes de manutenção rodam o Brasil inteiro. Toque no seu estado.</p>
+    <div class="muf-grid">
+      <div>
+        <svg class="muf-svg" id="muf" viewBox="0 0 600 606" role="group" aria-label="Mapa do Brasil: escolha o seu estado">
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/acre" data-uf="AC" aria-label="Acre"><path d="M105.7 232.2L102.9 230.9L100 230.4L93.3 227.3L89.7 225.6L83.4 222.7L79.3 219.1L75 215.3L71.6 212.3L66.3 207.6L62.6 204.4L55.8 203.6L47.4 202.6L43 202L34.7 201L31.4 200.6L25.3 199.9L20.6 198.2L8.3 193.6L7.4 193.2L8.9 196L6.2 197.3L4.9 197L5.6 198.6L4.7 200.1L7.1 202.4L8.9 203.2L8.8 204.8L7.9 204.6L8.4 206.3L9.8 207.6L11.3 212L14.3 213.9L14.1 215.9L17.3 218.4L18.3 220.5L19.2 220.7L20.1 223L17.7 226.5L16 228.2L23.3 228.2L26.3 229.4L28.9 229.7L30.2 231.4L29.9 233.2L31.7 234L31.3 237.1L43.1 237.1L45.6 236.6L47.5 234.5L48.7 234.4L50.6 232L51.6 231.7L55 228.5L56 228.3L54.6 231.1L55.7 232.8L54.3 234.6L54.3 238.3L54.3 243.6L54.3 247.8L54.3 252.3L55.6 251.3L57.2 252.9L59 253.4L61 253L64.4 251.1L67.3 251.9L71.9 251.2L74.7 251.4L79.5 252.6L81.9 252.6L82.4 254.5L84.9 254L87.2 252.9L89.4 251.7L92.9 247L94.9 246.9L97.3 247.8L99.3 244.9L103.1 242.9L103 242L105 242.3L107.6 240.6L109.2 238.8L113.2 235.6L110.5 234.4L105.7 232.2Z"/><text x="53" y="228">AC</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amapa" data-uf="AP" aria-label="Amapá"><path d="M348.3 52.5L346.7 47.1L345.3 43.4L344.3 42L343.2 36.3L342 32.7L342.4 31L342.4 26.1L341.4 25.6L340.4 22L339.5 20.5L336.5 17.7L334.2 16.6L333.7 19.3L334.5 20.9L334 23.5L332.1 24.9L331.9 26L329.3 28.8L329.1 30L325.4 35.9L323.7 37.6L321.8 42.8L320.7 46.8L319.1 49L316.5 50.3L315.6 51.9L312.9 51.5L310 51.9L310.8 50.7L309.4 49.4L307.2 50.8L303.1 50L302.8 49L300.2 51L296.6 52L293 51.5L290.5 49.6L289.2 49.2L288.4 47.6L286.5 48.1L288.1 51.6L287.4 54.1L288.2 55.1L288.4 58.1L290.5 58L292.1 58.6L293.8 58.3L297.6 60.7L298.1 62.4L300.9 63L306.3 65L306.4 66.7L307.7 66.4L307.4 67.9L308.1 71L312.6 74.8L312 76L311.6 79.3L312.8 82.2L314.4 84.6L315.1 87.3L318.8 89.9L318.6 92.7L319.5 94L321 93.8L321.6 95.9L321.4 98.1L322.2 97.7L322.7 101.1L324 102.1L327.1 102.5L327.3 103.6L329.4 102.2L330.6 102.8L332.2 102.5L333.3 101.3L333.6 97.2L334.9 95L337.3 92.3L338.5 89.7L340.6 86.9L341.9 86.6L344 84.5L347.4 83.1L348.9 81.9L349.5 81.3L352.3 75.6L355.1 74.5L358.6 71.8L358.6 70.8L360 69.7L359.8 66.3L360.1 62.3L359.6 59.5L356 57.6L352.1 57.7L348.3 52.5ZM351.8 53.1L350.7 54.6L351.7 56.4L353.7 55.5L353.1 53.8L351.8 53.1Z"/><text x="344" y="59">AP</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amazonas" data-uf="AM" aria-label="Amazonas"><path d="M238.2 196.7L237.7 194.3L235.5 191.3L234 190.1L233.3 188.2L234.1 185.7L236.5 183.5L242.5 170.3L250 153.5L255.8 140.7L256.4 139.3L257.9 135.8L258.6 134.4L264 122.5L263 122.1L264.2 119.8L266.9 118.3L268.4 115.9L266.5 116.4L263.8 118.2L262.1 117.6L261.3 118.2L259.9 118.8L258.7 118.2L258.9 115.7L257.2 115.8L254.7 114.3L253.9 112.2L251.3 110.9L249.9 111.5L246.5 109.1L245.2 109.4L244.6 108L241 106.4L240.4 105.4L240.9 102.9L239.9 101.8L238.1 103.9L236.6 102.3L235.7 102.6L234.1 100.8L234 98.7L230.6 96L229.6 94.4L229.7 91.8L227.6 90.4L227.7 86.3L227.2 85.3L227.2 81.1L221.8 81.1L219.3 81.1L210.3 81.1L207.5 87L205.1 93.5L206.3 96L203.6 97L203 98.3L201 98.6L199.7 98L198.9 95.6L197.1 93.4L192.9 92.7L192.7 93.7L189.4 95.1L188.3 96.6L187.6 100L188.1 101.3L186.9 104.9L187 106.3L188.2 106.9L189.2 109.1L187.2 107.1L184.4 106.1L182.9 106.3L181.1 102.5L179.6 100.9L177.6 100L175.6 97.6L173.9 96.7L174.2 95.5L176.1 95.8L177.2 94.7L176.7 93.4L178.6 90L177.7 89.6L177.8 87.7L176.7 86.6L176.6 85.2L175.4 84L174.7 82L174.8 79.4L173.8 78.4L173.5 74.9L174.6 73.3L174.9 70.6L174.5 68.6L172 63.3L170.5 61.9L169.5 60.9L170.7 59.3L171 55.7L169 54.5L166.3 54.5L164.6 52.3L162.6 52.4L161.2 51.5L160.8 52.5L158.4 52.7L154.4 55.2L152.3 54.9L151 55.8L150.9 59.6L147.1 63.3L146 63.9L146 61.9L143.7 63.6L143.2 64.8L140.6 66.4L139.8 65.7L137.9 66.4L136.8 68.2L134.9 68L134.7 70.7L132.3 71L130.6 74.6L129.2 75.3L128.4 74.2L129.8 72.3L128.5 69.8L126.3 69.9L123.5 71.6L122.9 72.8L120.2 73.8L119.3 73.3L117.7 73.9L109.8 66.4L106.4 67.4L106.6 63.2L106.2 58.8L105.3 57L103.6 56.6L101.9 51L100 52.1L98.5 54.4L96.2 54.2L93.8 57.3L91.6 56.2L90.8 55L89.3 55.8L89 57.3L90.6 58.8L72.4 58.8L70.3 58.1L68.5 59L65.7 59.2L65.7 68.7L67.8 68.1L73.4 68.6L74.5 69.2L76.1 71.7L75.4 73.8L76.5 75.3L73 75.8L71.1 73.9L68.9 75.6L68 75L66 76.1L62.7 76.6L62.7 84.1L62.6 88L64.6 90.2L65.7 90.4L69.2 92.9L69.8 94.8L68.9 96.5L70.4 99.1L71.9 100.3L72.3 102.5L71.8 106.2L69.1 122.2L65.8 141.2L64.1 150L62.7 151.6L61.5 150.2L60.5 151.3L58.9 149.7L59.1 148.4L55.7 148L54.3 148.9L52.2 148.3L50.7 149.8L49.6 151.7L44.7 151.8L41.3 152.6L39.6 154L37.2 153.3L35.2 154L34.7 155.2L30.4 157.8L28.4 158.2L27.8 159.6L25.1 160.9L20.8 163.6L21.1 165.7L19.7 168.7L19.7 171.1L16.9 174.2L15.5 178.5L17.6 182.6L16 185.1L13.9 185.4L9.7 187.9L8 190.6L8.5 191.9L7.4 193.2L8.3 193.6L20.6 198.2L25.3 199.9L31.4 200.6L34.7 201L43 202L47.4 202.6L55.8 203.6L62.6 204.4L66.3 207.6L71.6 212.3L75 215.3L79.3 219.1L83.4 222.7L89.7 225.6L93.3 227.3L100 230.4L102.9 230.9L105.7 232.2L110.5 234.4L113.4 232L115 231.6L116.6 229.5L116.4 228.1L119.9 228.5L122.9 228.2L125 230L126.4 230.5L127.1 228.8L128.5 228.2L130.8 228.9L130.7 226.7L131.4 227.1L133.2 225.9L134 226.2L135.1 228.7L136.4 228L138.3 225.3L138 223.8L140 221.7L142.9 222.2L147.1 220.8L147.3 221.9L149.8 221.1L149.8 218L151.4 217.3L153 215.2L152.3 214L152.7 211.8L153.8 211.1L155 211.8L155.6 209.9L157.5 207.2L157.5 206.4L168.6 206.4L171.2 208.1L171.7 210.2L173.1 211L173.8 212.6L174.5 211.9L176.1 212.8L176 214.2L177.1 216.4L177.4 215.5L178.6 215.7L179.6 218.9L180.9 218.9L181.6 220L182.8 219.8L183.8 217.9L185.6 217.2L187.6 218.9L204.7 218.8L223.8 218.9L233.9 218.9L235.6 217.5L234 217.4L234.7 215.8L234.2 214.2L235.8 211.6L236.2 208.1L234.8 204.1L236.1 203.2L237.4 201L237.3 198.5L238.4 196.9Z"/><text x="147" y="124">AM</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/bahia" data-uf="BA" aria-label="Bahia"><path d="M515.4 215L513.6 215.7L511.1 216.7L510.7 218.7L507.5 219.3L507.7 221L506.2 222.8L504 223.6L502.8 222.9L501.8 223.2L500.6 227.7L499.7 227.3L496.7 229.3L495.3 228.7L496 224.7L493.8 223.1L493.3 221.2L491.7 219.5L489.6 218.6L489.4 217.4L487 217.9L485.8 217.5L485.1 218.5L483.1 221L480.5 222.1L480.3 223.3L478.5 225.6L477.6 226.1L475.4 225.8L473 226.2L471.7 226.7L469.1 229.4L467.5 229.8L466.2 230.2L465 231.3L462.3 229.7L462.2 228.4L460.8 228L458.4 228L457.4 228.3L455.2 226L453.7 226.6L452.7 227.3L450.1 228.8L449.1 230.3L450.1 233.5L452 234.7L451.2 235.9L451.4 238L450.4 238.3L449.3 241.7L448.1 243.1L447 243.5L445.6 246.1L444.4 246.9L441.8 245.5L439.5 247L438.4 246.6L437 247.6L437 248.7L434.1 250.6L432.9 251.1L430.9 249.9L428.5 249.6L426 246.9L425.5 244.9L426.3 243.9L424.9 241.7L423.9 240.4L423.2 238.8L421.5 239.5L421.8 241.1L420.4 242L420 244.1L415.5 246.6L414.3 249.3L413.5 249.5L413.4 251.3L412.3 251.4L409.2 256.4L409.1 258L410.9 260.2L412.2 260L415.7 261.5L412 261.9L412.8 262.8L411.8 263.7L412.4 264.7L411.8 265.4L412.8 266.6L411.6 268.3L411.9 269L411.9 272.8L413.1 273.3L413.5 275.2L414.5 275.2L413 276.3L413.2 279.1L412.5 282L415.7 281.5L413 283.7L412.5 286.6L413.1 287.5L415.9 286.6L413.7 289.3L413.7 291.5L415 291.9L413.9 293.5L413.5 297.1L414.3 298.1L414.7 300.3L416.5 301.4L418.8 303.3L417.4 304.7L417.5 307.9L416.8 311.2L417.9 312.6L416.2 317.1L417.8 315.5L421.2 315L423 313.3L427.6 310.6L429.1 309.2L430.7 309.4L431.5 308.3L433.9 307L434.6 305.5L435.9 305L438.7 303L440.8 302.2L442.5 301.8L446.2 302.2L447.3 302.1L450.1 303.1L449.6 303.8L448.6 306.5L448.6 307.8L451.1 308.8L453.8 310.3L457 308.1L459 307.8L462.5 308.7L463.5 309.5L467.3 312.2L468.8 312.9L472.3 314.8L473.8 314.4L475.7 315.7L477.1 315.8L479.2 314.7L479.9 315.2L484.4 319.4L485.8 320.6L486.1 322.8L486.3 324.4L489 324.9L493.8 323L494.6 324L495.5 323.3L496.4 324.2L498.2 325.2L499.2 324.7L502.4 325.3L504 326.9L505.8 328.3L507.1 328.3L508 330L507.1 332.6L505.6 333.6L504.2 335.1L503.5 337.1L501.8 337L501.3 338.6L501.7 342L500 341.9L498.6 341.8L497.3 345.8L497.8 347.8L497 348.9L498.2 350.3L498.7 350.9L499.8 352.8L500.8 352.9L502.3 354.7L502.7 357.1L502.6 358.4L507.2 361.4L510.8 363.8L511.3 362.3L513.4 358.7L516.8 356.1L518.6 353.9L517.8 350.3L517.5 346L518.9 341.9L518.5 339.9L519.1 338.9L519.7 334.9L520.5 333.6L520.5 332.1L521.4 329.7L522.8 326L522.2 324.8L521.6 323.2L521 319L520.7 314.4L520.2 309.8L520.1 305.8L520.4 304.3L520.8 301.2L521.7 296.5L521.1 295.6L520.8 293.6L522.2 292.5L521.6 291L522.2 289.7L521.3 288.6L521.8 286L523.6 284.8L525.9 283L526.7 282.9L528.5 282.9L530.9 281.4L534.9 276.6L536.9 273.7L538.8 271.1L540 269L542.6 263.6L545.1 259L541.6 260.7L540.8 260.2L540.2 261L538.3 260.2L535.6 257.6L535.6 255.3L534.7 255.1L533.8 252.7L532.7 251.5L531.9 249.3L532.3 247.9L533.2 248L534.7 247.8L535.8 248.6L538.2 247.6L538.2 246.2L538.1 245L537.6 243.9L539.2 242.3L538.8 241.5L538.8 240.1L538.3 238.8L538.5 237.6L536.8 235.9L535.3 235.7L534.5 230.9L535.3 229.7L534.2 228.6L532.3 228.3L532.2 227.3L530.8 224.2L530.6 221.8L529.4 222.5L527.8 221.3L528.4 219.9L527 219.3L526.4 221.3L525.1 220.7L525 219.8L522.8 218.6L521.3 218.9L519.7 217.8L517.3 217.5L516.6 215.6L515.4 215Z"/><text x="476" y="279">BA</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/ceara" data-uf="CE" aria-label="Ceará"><path d="M500.4 127.9L499.2 127.7L497.2 128.4L494.7 128.4L489.6 129.2L487.1 129L486.4 129.5L487.1 130.3L487.3 131.5L486.4 133.5L485 136L486.3 136.6L486.7 138.2L485.7 139.3L486.2 141.1L487.6 141.6L487.5 144.3L487.7 145.4L488.4 146.2L489.1 147.8L489.7 148.7L489.4 150.8L488.5 153L487.6 154.6L488.5 156L487.7 158.2L487.4 159.1L489.3 161.5L489.9 162.5L492.2 163.7L492.1 167.8L492.2 168.6L492.5 170.9L492.5 172.8L493 175.9L492.5 177L493.2 177.9L493.3 179.7L494.4 181.5L494.2 183.9L495 185.4L495.4 186.6L498.8 187.5L500.4 188.5L499.6 190.5L499.1 192.7L498.4 194.7L498.1 196.4L499.5 197.1L500.8 196.5L502.3 196.4L503.6 197.2L507.3 196.7L509.7 196.5L511.8 198L512.6 198.9L513.8 198.7L514 200.2L514.8 200.8L516.7 201.6L518.5 202.4L519.1 203.2L519.3 204.6L520.4 203.9L521.1 204.4L522.2 202.9L524.8 201L525.3 200.3L527.3 196.6L527.2 195.3L526.2 194.9L525.5 192.2L524.1 191.4L524.1 190.2L525.5 189.2L526.3 188.2L525.5 187.1L525.8 185.9L526.4 184.4L527.4 182.7L527.1 181.7L527 180.8L527.7 179.7L528.5 178.2L529.4 177.2L530.4 177.5L531.3 177.3L531.7 176.5L533 175.4L534.5 172.6L534.1 171.3L535 170.6L536.8 168.7L538.1 165.9L538.5 164.8L540.1 161.9L540.7 160L543.2 159.4L544.9 159L546.4 158.6L545.3 156.6L542.1 155.7L541.2 155.3L538.8 152.4L537.7 151.7L533.2 147.5L532.1 146L529.4 143.2L528.5 141.5L526.7 141.3L525.7 141.1L523.5 139.1L521.6 137.8L519.7 136.9L518.2 135.7L516.8 134.1L515 133.5L512.5 131.9L510 130.7L506.7 128.7L503.1 127.9L500.4 127.9Z"/><text x="514" y="173">CE</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/goias" data-uf="GO" aria-label="Goiás"><path d="M384.4 323.2L384.9 320.8L386.8 320.8L395.4 320.7L397.9 322L398 324.5L397 326.6L397.2 328.4L398.1 328.9L400.6 327.2L403.3 327.1L405.5 326.4L404.4 322.4L403.4 321.7L403.7 319.9L404.9 318.8L404.5 317.5L403.6 316.2L403.7 314L404.7 313.3L408.2 314.5L409.6 314L409.1 310.3L410 308.6L412.6 310.3L412.7 311.6L414.8 312.4L416.8 311.2L417 308.2L417.4 304.7L418.8 303.3L416.5 301.4L414.7 300.3L414 298.7L413.5 297.1L413.9 293.5L415 291.9L413.7 291.5L414.3 289.8L416.4 287.2L413.1 287.5L412.5 286.6L413 283.7L415.7 281.5L412 282.6L411.2 280L410.8 281.7L408 282.3L406.3 282.3L404.8 283.7L396.8 286.7L394.2 284.5L392.8 286L393.5 288.3L392.6 289.8L390.9 287.7L388.4 287.5L386.8 286.4L385.4 287.3L385.8 285L381.1 287L380.3 284.8L379.3 287.5L379.4 284.6L378.4 282.9L375 279.7L373.5 282.1L371.4 279.5L369.6 281L367.9 285.1L367.7 286.9L359.7 282.3L355.7 281.1L353.8 279.6L354.8 276.6L355.5 276.1L355.2 274.8L356.3 273.5L353.9 275L352 277.4L350.9 280.6L350 283.2L349.4 287.6L348.6 289.3L347.2 290.6L346.5 293.3L345.5 293.9L346 299.5L345 300.2L343.7 304.2L344.2 306L342.3 311.4L339.6 313.8L339.1 312.8L335.8 314.1L334.1 315.8L333.3 320.5L332.1 321.4L332.3 323.1L330.7 325.6L329.3 325.9L328.8 326.6L325.1 326.7L323.6 329.6L321.9 330.2L320.8 331.7L318.8 332.9L319.6 336.2L318.1 337.2L318.3 338L316.6 340.1L315.4 340.7L313.9 341.5L313.3 344.7L312.5 345.2L310.9 348L310.6 351.2L310.6 352.6L310.7 354.4L311.7 355.2L313.1 359.2L312 360L312.7 363.5L316.8 363.4L317.7 364.2L316.5 365.2L314.7 367.1L315.3 368L316 368.5L317.9 369.2L321.5 369L322.8 370L324 371.3L326.2 371.6L327.7 373.2L329.8 373.4L331.1 374.7L333.4 375.7L335.7 376.1L337 376.4L342.3 378.6L344.6 381L346.2 381.1L345.5 380.3L346.2 378.6L347.5 377.2L348.9 376L350.5 375.4L351.4 372.7L353.2 370.3L354.4 369.1L357.2 368.9L358 367.9L361.4 368.5L362.5 368L365.1 366.9L366 366.8L367.6 368.4L368.8 367.3L369.5 366.7L370.1 365L372.3 364.8L373.7 363.6L376.3 364.1L378.2 363.9L382.8 364.4L383.9 363.7L387.5 365.3L388.6 366.3L389.9 365.5L391.3 365.1L392.6 364.1L393.6 363.5L393.7 362.5L396.3 361.2L398.5 359.3L397.2 356.2L398.7 352.8L398 351.8L395.7 351.6L394.7 350.5L395.1 348.5L397.4 346.1L399.9 344.5L400.8 343.2L399.6 341.6L399.3 339.3L398.3 337.8L396.5 337.1L395.9 335.4L397.9 331.5L398.1 329.1L392.6 329.1L388.8 329.1L387.6 329.1L386.6 329.1L383.8 329.1L383.7 325.7L384.8 324L384.4 323.2Z"/><text x="359" y="354">GO</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/maranhao" data-uf="MA" aria-label="Maranhão"><path d="M387.5 157.8L385 159.8L381.2 162.8L376.7 166.4L378.9 166.2L379.6 164.6L380.7 164.1L382.5 163.7L384.6 164.7L386.9 165.2L387.7 164.7L388.8 164.8L389.9 165.8L390.4 167L392.6 167.4L394.4 168.2L395.6 170.6L396.1 173.7L396.2 176.5L396.3 177.4L397 180.1L396.3 182.7L396.4 183.9L395.8 185.2L395.3 186.9L395 189.1L394.6 191.8L392.9 193.8L391.6 194L392.5 195.3L393 196.1L394.6 195.6L395.6 196.6L393.9 198.2L395.2 198.2L396.3 199.8L399 203.8L399.8 204.3L402.4 207.6L405.5 206L408.4 205.1L410 206.3L410.5 207.8L409.4 211.5L406.7 212.5L405.8 212.3L404.9 214.8L404.1 215.7L403.8 219.7L402.1 221.9L401.6 222.9L403.5 222.9L403.7 224L405.3 225.1L404.9 226.4L406.3 228.2L408 228.2L409.4 230.4L408.6 230.8L407.9 233.2L409.8 234L410.4 235.7L410.8 238.3L412.6 239.9L414.5 239.9L417 239.9L417.2 240.9L418.2 241L419.7 236.2L419.4 235.2L419.9 232.3L419.7 230.5L420.5 229.3L419 227.1L418.3 222.5L417.5 220.8L418.3 218.7L419.7 217.6L421.7 212.6L422.3 210.5L423.5 209.1L424.4 205L425.4 201.7L427.1 200.4L430.9 199.2L432.3 198.9L434.8 197L436.7 197.5L438.5 195L441.2 193.4L442.3 193.3L442.8 192.4L443.2 191.5L445.2 188.6L447.9 188L450.5 187L452.2 187.3L454.4 188.8L455.9 189L458 188L461.7 187.7L462.9 186.2L463.3 184L463.9 180.5L461.9 178.4L460.9 177.9L460.2 174.9L460.2 170.5L461.6 169.4L462.1 168L464.3 166L464.6 164L463.3 159.5L462.3 156.4L463.8 153.5L462.4 151.8L461.8 149.3L462.5 148.5L463.8 147.1L464.7 145.6L465.7 144.2L466.5 142.8L466.3 141.3L467 140.3L468.1 139.2L469.1 137.5L470.5 137.9L472.4 137.5L473.4 137.3L474.5 136L474.6 134.8L476.6 134.1L478.3 131.6L479.4 130.1L478.8 129.4L478.9 127L475.7 126.6L473.1 126L472.5 127L469.2 126.2L466.9 125L461.4 122.5L458.1 121L457 120.7L456.1 120.7L454.5 121.4L454.8 122.9L453.7 121.9L453.1 123.2L451.4 123.3L450.7 122.1L452.1 121.6L452.9 119.8L451 119.9L450.4 121.9L449.3 121.9L449.1 123.3L447.9 124.1L445.7 126.8L444.7 127.2L443 127.1L444.3 126.2L445.5 124.3L446.3 124L446.1 122.6L446.4 121.7L444.3 122.5L442.4 122.9L440.8 127.7L440.6 129.9L439.6 131.1L438.8 131.4L437.1 130.9L437.3 129.1L437.3 127.8L438.7 124.6L441.6 120.7L440.1 117.7L437.4 120L439.5 115.9L438.4 116L439.8 115.3L438.7 113.8L439 112.8L437.8 111.9L435.7 112.2L436.5 111.3L435.1 111L437.5 109.7L436.2 108.8L434.3 109.7L434.2 106.6L432.8 108.8L432 107.7L429.2 107.7L428.2 109.4L427.4 109.4L427.6 105.4L425.1 107.6L424.5 105L423.1 104.5L422 104.5L420.6 103.2L419.6 103.6L419.5 101.1L418.1 103.4L417.5 101.1L415.8 103.4L415 104.6L415.9 105.4L414.8 107.6L415 109.8L414.3 111.4L412.7 111.6L412.8 112.6L414.3 113L414.1 114.2L413.5 116.3L413.2 117.9L411.2 119.7L410.9 121.8L411 122.7L409.9 124.9L408.4 125.2L407.5 126.7L408.7 128.4L407.3 129.1L407.4 132.2L406 133.4L405.4 135.3L403.5 136.5L403.4 138L402.1 139.3L401.3 143.8L397.5 147.6L397.2 149.7L396.1 150.3L393.6 154.4L392.6 155.2L390.6 155.3L387.5 157.8ZM439.8 126.6L438.2 127.9L437.5 130.4L438.6 131.1L439.8 130.1L439.8 126.6ZM432.6 104.4L431.7 105.2L432.3 106.4L434.1 105.3L432.6 104.4Z"/><text x="443" y="163">MA</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso" data-uf="MT" aria-label="Mato Grosso"><path d="M265.9 228L260 227.5L258.8 228.1L257.8 225.7L255.2 225.5L254.3 224.7L254.6 223.4L252.1 220.7L249 219.8L249 218.8L246.4 218.2L245.8 214.7L245 212.9L245.7 210.1L242.9 206.1L241.9 201.8L239.5 197.5L238.4 196.9L237.3 198.5L237.4 201L236.1 203.2L234.8 204.1L236.2 208.1L235.8 211.6L234.2 214.2L234.7 215.8L234 217.4L235.6 217.5L233.9 218.9L223.8 218.9L204.7 218.8L187.6 218.9L189.2 220.7L188 223.3L188.3 225.7L186.9 225.8L187.1 226.9L187.6 228.9L189.1 231.5L187.7 232.8L188.7 235L188.2 237.1L187.5 238.1L188 241.8L189.3 243.5L189.1 248.8L188 252.1L189.8 252.1L196.1 252.2L204.1 252.2L205.1 253.7L211.2 254.2L211.2 256L212.1 257.5L211.9 258.8L209.3 261.2L209.4 265.2L211.1 266.2L211.2 268L212.4 269.3L212.6 271.2L214.2 272.7L211.7 276.6L210.5 276.9L209.2 282.1L208.2 282.2L207 283.9L206 286.6L205.4 287.6L205.2 289.6L201.6 291.4L200.4 293.3L203.9 294.8L204.3 297L205.3 297.8L203.8 299.4L204.2 302.7L206.9 307.4L207.3 314.6L202.4 314.6L207.4 320.3L208.3 332.4L218.7 332.6L228.8 333L234 333.2L235.6 332.4L235.3 336.2L234 337.3L233.4 342.6L234.6 344.1L234.5 346.3L236.8 348.9L240.5 351.4L242.1 350.4L244.1 352.1L244.9 353.1L245.1 354.4L246.3 355.8L248.6 356.8L249.5 356.1L253.4 355.4L255.3 353.5L255.4 352.3L257 351.6L259.2 348.2L263.4 348.5L266.2 346.8L269.2 346.1L270.1 347.4L275.7 349.1L277.2 350.9L280.2 351.7L282.6 353.4L286.7 353L288.4 351.4L292 350.8L294.9 353.6L296.6 352.7L298.3 352.9L299.1 350.8L302 348L304.1 347.4L303.8 353.6L303 353.7L301.5 354.2L300.1 357.4L302.7 358.7L305.1 358.4L307 359.3L308.2 358.6L310.6 358.8L313.1 359.2L311.7 355.2L310.7 354.4L310.6 352.6L310.6 351.2L310.9 348L312.5 345.2L313.3 344.7L313.9 341.5L315.2 341.1L316.6 340.1L318.3 338L318.1 337.2L319.6 336.2L318.8 332.9L320.8 331.7L321.9 330.2L323.6 329.6L325.1 326.7L328.8 326.6L329.3 325.9L330.7 325.6L332.3 323.1L332.1 321.4L333.3 320.5L334.1 315.8L335.8 314.1L338.4 313L337.5 313L338.5 313L339.6 313.8L342.1 312L344.2 306L343.7 304.2L345 300.2L346 299.5L345.5 293.9L346.5 293.3L347.2 290.6L348.6 289.3L349.4 287.6L350 283.2L350.9 280.6L349.2 280L348.3 277.4L349.2 274.4L348.9 270.9L348.3 267.4L349 265.8L347.8 263.4L348.5 261.2L347.5 260.6L348.1 257.1L349.4 253.3L349.1 251.3L350 248.6L349.5 247.2L350.4 246.4L351.4 243.3L352.2 242.5L352.5 239.5L353.9 237.7L355.1 234.7L345.9 234.1L339.2 233.7L325.1 232.7L319.8 232.3L312.2 231.7L305.5 231.2L297.8 230.6L290.3 230.1L284.7 229.6L271.9 228.5L267.6 228.2L265.9 228Z"/><text x="272" y="291">MT</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso-do-sul" data-uf="MS" aria-label="Mato Grosso do Sul"><path d="M308.2 358.6L307 359.3L305.1 358.4L302.7 358.7L300.1 357.4L301.5 354.2L303 353.7L303.8 353.6L304.1 347.4L302 348L299.8 350.7L298.3 352.9L296.6 352.7L294.9 353.6L292 350.8L288.4 351.4L286.7 353L282.6 353.4L280.2 351.7L277.2 350.9L275.8 349.1L270.1 347.4L269.2 346.1L266.2 346.8L263.4 348.5L259.2 348.2L257 351.6L255.4 352.3L255.3 353.5L253.4 355.4L249.5 356.1L248.6 356.8L246.3 355.8L245.1 354.4L244.9 353.1L244.1 352.1L243.6 353.2L244.7 354.6L244.5 356.1L246.7 360.7L248.4 362.3L246.9 362.4L243.8 372.4L244.7 374.4L243.6 374.5L238.5 385.5L242.5 388.7L237.9 391.6L239 393L239.3 395L240.5 395.9L240.2 398.4L241 399.8L242.4 400.5L241 401.2L242.5 401.7L241.4 402.7L242.9 403.4L242.4 404.9L242.5 409.1L241 412.9L242.1 414.7L240.8 417.2L241.6 417.6L240.5 420.9L244.1 421.6L246.2 421L247.5 422.2L250.4 423.3L254.4 423L257.4 424.1L261.5 422.7L262.5 421L264.1 420.7L264.8 422.3L266.8 423.7L272.2 423.9L273.3 425.4L274 427.9L275.6 430.1L274.8 432.5L275.8 437L276.7 438.4L277.2 440.5L276.4 442.1L276.8 444.3L278.2 445.6L278.1 448.7L278.7 449.5L280.8 449.8L283.7 449.8L289.3 447.3L293.1 448.9L295.2 451L296.9 449.9L298.2 447.9L298.2 447L298.6 445.2L298.9 444.3L300 441.5L302.9 440.2L303.6 439L304.8 436.6L304.8 434.8L306.1 433L308.1 431.9L309.3 431.1L310.6 430.7L312.3 429.4L313.1 427.9L314.9 426.7L319.2 424.1L322.2 422.3L323.1 421.3L324.2 419.1L326.5 416L328.1 414.6L327.4 413L329.4 411.8L330.9 409.4L330.7 407.3L332.2 405.1L334.4 403.5L334.3 400.6L335.2 398.6L337.5 396.2L338.6 394.5L342 393.4L343.6 390.6L343.1 385.9L343.1 384.4L344.7 382.9L344.6 381L342.3 378.6L337 376.4L335.7 376.1L333.4 375.7L331.1 374.7L329.8 373.4L327.7 373.2L326.2 371.6L324 371.3L322.8 370L321.5 369L317.9 369.2L316 368.5L315.3 368L314.7 367.1L316.5 365.2L317.7 364.2L316.8 363.4L312.7 363.5L312 360L313.1 359.2L310.6 358.8L308.2 358.6Z"/><text x="300" y="421">MS</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/minas-gerais" data-uf="MG" aria-label="Minas Gerais"><path d="M392.6 364.1L391.3 365.1L389.9 365.4L388.6 366.3L387.5 365.3L384.5 364L382.8 364.4L378.2 363.9L376.3 364.1L374.4 363.4L372.3 364.8L370.1 365L369.5 366.7L368.8 367.3L367.6 368.4L366 366.8L365.1 366.9L362.5 368L361.4 368.5L358 367.9L357.2 368.9L354.4 369.1L353.2 370.3L351.4 372.7L350.5 375.4L348.9 376L347.6 376.8L346.2 378.6L345.5 380.3L346.2 381.1L344.6 381L344.7 382.9L343.1 384.4L343.1 385.9L343.6 390.4L345.3 389L348.3 387.8L349.3 387L350.1 386.3L351.7 385.9L353.4 387.1L355.9 387.2L356.8 387.2L357.7 387.8L359.8 388.2L362.1 388L364.1 387.9L366.4 388.8L369.4 388.7L368.6 390.9L369.2 392.6L370.4 393.9L371.4 393.2L372.2 391.5L373.3 391.7L373.7 395.2L374.8 395.8L374.8 393.3L375.8 391.6L377.1 391.4L378.3 391.7L380 391.2L381.2 391L384.7 391.1L384.9 389.8L386.8 391.4L388.2 389.7L389.4 391L389.8 390.3L390.1 389L391.4 388.9L393.2 389.8L394.5 389L395.4 388.7L397.8 390.9L399.2 392.5L398.6 393.6L398.3 395.5L399.3 396.6L400.5 397.3L401.1 399.5L399.9 400.2L399.3 402.1L400 403.6L400.5 404.9L400.9 406.6L402 408.4L402.7 409.8L402.5 410.7L404.3 410.5L405.9 410L407.8 410.1L408.3 410.9L409.9 411.8L409.8 412.9L409.2 414.3L408.3 414.6L408.1 416L407.2 417.1L408.3 419.4L406.8 420.8L408.6 421.6L407.9 422.3L406.7 424.2L407.6 425.1L408.3 426.2L409.3 426.7L410.6 427.4L411.1 428.6L411.6 429.6L410.4 430.2L412.5 431.2L411.9 432L412.3 433.3L414.5 432.7L416.6 433.2L418 432.4L419.3 432.8L420.8 432.2L421.6 431.2L420.3 430.7L421.9 429.4L422.1 428.2L422.3 429.4L423.6 428.7L425 428.5L425.9 429L428.2 428.8L429.7 427.6L430.3 427.1L432.6 426.7L434.4 426L437.1 425.2L438.9 424.6L440.1 423.4L441.6 423.4L443 423.6L444.1 423.2L447.2 421.7L450.4 420.5L451.2 420.7L452.9 420.4L455.2 420.4L456.5 419.6L458.3 420L459.7 420L459.5 421.1L461.6 420L463 419.4L466.6 417.6L467.4 417.2L469.5 416.3L470.8 415.7L472.4 415.2L471.2 413.3L472.6 411.7L472.3 410.8L472.9 409.5L473.4 407.7L473.5 406.8L474.6 405.5L475.2 404.8L474.2 403.9L476.7 403.3L477.4 401.9L478.2 400.8L478.6 399.6L479 396.5L479.3 395.5L478.4 394.8L479 393.8L479.7 393.1L480 392.3L481.3 392.3L485 392.3L486.7 388.2L488.4 387.5L488.5 385.6L488.6 384.1L491.5 381.6L491.6 380.4L492.1 377.7L491.7 375.8L490.2 374.8L490.2 373.1L489.1 372.3L487.5 371.7L487.7 370.8L489 370.8L490.8 371.4L492.4 371.1L492 369.2L490.4 368.4L490.7 366.7L490.8 365.7L488.4 365.4L488.8 363.4L490.4 361.2L494.5 360.4L492.6 358.5L494.1 358.1L496.1 358.9L498.1 357.1L500.4 357.5L502.6 358.4L502.7 357.1L502.6 354.7L500.8 352.9L499.8 352.8L498.7 350.9L498.2 350.3L497 348.9L497.8 347.8L497.3 345.8L498.6 341.8L499.5 341.8L501.7 342L501.3 338.9L501.8 337L503.5 337.1L504.2 335.1L505.6 333.6L507.1 332.6L508 330L507.1 328.3L505.8 328.3L504 326.9L502.4 325.3L499.6 325.4L498.2 325.2L496.4 324.2L495.5 323.3L494.6 324L493.8 323L489 324.9L486.3 324.4L486.1 322.8L485.8 320.6L484.4 319.4L479.9 315.2L479.3 314.6L477.1 315.8L475.7 315.7L473.8 314.4L472.5 315L469.3 313.3L467.3 312.2L463.5 309.5L462.5 308.7L459 307.8L457 308.1L454.4 309.9L451.1 308.8L448.6 307.8L448.6 306.5L449.6 303.8L450.1 303.1L447.3 302.1L446.2 302.2L442.5 301.8L440.8 302.2L438.7 303L435.9 305L434.6 305.5L433.9 307L431.5 308.3L430.7 309.4L429.1 309.2L427.6 310.6L423 313.3L421.2 315L417.8 315.5L416.2 317.1L417.9 312.6L416.8 311.2L414.8 312.4L412.7 311.6L412.6 310.3L410 308.6L409.1 310.3L410 313.9L408.2 314.5L404.7 313.3L403.7 314L403.6 316.2L404.5 317.5L404.9 318.8L403.7 319.9L403.4 321.7L404.4 322.4L405.5 326.4L403.3 327.1L400.6 327.2L398.1 328.9L397.9 331.5L395.9 335.4L396.5 337.1L398.3 337.8L399.3 339.3L399.6 341.6L400.8 343.2L399.9 344.5L397.4 346.1L395.4 348.8L394.9 349.8L395.7 351.6L398 351.8L398.7 352.8L397.2 356.2L398.5 359.3L396.6 360.9L393.7 362.5L393.6 363.5L392.6 364.1Z"/><text x="442" y="378">MG</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/para" data-uf="PA" aria-label="Pará"><path d="M385 159.8L387 158.1L390.6 155.3L392.6 155.2L393.6 154.4L396.1 150.3L397.2 149.7L397.5 147.6L401.3 143.8L402.2 139.9L403.4 138L403.5 136.5L405.4 135.3L406 133.4L407.4 132.2L407.3 129.1L408.7 128.4L407.5 126.7L408.4 125.2L409.9 124.9L411 122.7L410.9 121.8L411.2 119.7L413.2 117.9L413.5 116.3L414.1 114.2L414.3 113L412.8 112.6L412.7 111.6L414.3 111.4L415 109.8L414.8 107.6L415.9 105.4L415 104.6L415.8 103.4L416.4 101.9L416 100.6L414.5 101.5L414.3 98.6L412.4 100.6L410.5 100.7L410.1 98.4L409.5 99.6L408 99.9L408.1 97.3L405.6 98.4L405.1 96.5L403.5 98.2L402.8 95.9L401.7 97.2L401.3 95.4L400.3 96.7L400.1 95.3L398.8 95L396.9 94.3L396.4 95.1L395.6 94.1L395.5 96.4L393.9 93.9L393.7 95.7L393.3 94.3L391.5 94.3L389.1 93.7L388.2 95.6L387.1 95.1L385.8 96.6L385.4 97.5L383.6 99.1L381.8 98.9L380.9 98.4L380.4 96.5L381.4 91.4L382.4 89.7L381.6 88.6L376.9 88.9L374.3 88.6L370.7 87.1L367.5 88L366.7 87L367.8 85.5L367.3 84.2L363.8 84L362.8 82.8L363.8 81.5L365.9 80L364.7 78.8L360 80.2L355.9 79.9L355.8 79.1L357.9 77L357.3 75.5L355.1 74.5L352.3 75.6L349.5 81.3L348.9 81.9L347.4 83.1L344 84.5L341.9 86.6L340.6 86.9L338.5 89.7L337.3 92.3L334.9 95L333.6 97.2L333.3 101.3L332.2 102.5L330.6 102.8L329.4 102.2L327.3 103.6L327.1 102.5L324 102.1L322.7 101.1L322.2 97.7L321.4 98.1L321.6 95.9L321 93.8L319.5 94L318.6 92.7L318.8 89.9L315.1 87.3L314.4 84.6L312.8 82.2L311.6 79.3L312 76L312.6 74.8L308.1 71L307.4 67.9L307.7 66.4L306.4 66.7L306.3 65L301 63.7L298.1 62.4L297.6 60.7L293.8 58.3L292.1 58.6L290.5 58L288.4 58.1L288.2 55.1L287.4 54.1L288.1 51.6L286.5 48.1L285.3 45.8L283.1 46.7L282.1 46.2L279.9 46.9L279 48.4L277.3 48L274.2 48.6L270.9 46.6L269.1 49.6L267.8 50.7L269.3 51.3L270.4 53.4L271.3 56.4L269.9 57.3L267.6 56.4L266.3 56.5L263.5 55.5L261.3 56.1L259.3 55.8L258.3 56.9L256.3 55.8L255.1 56.1L253.9 54.3L251.4 55.5L250.7 54.8L248.8 56.1L248.5 57.7L246.6 59.4L243.5 58.9L240.5 59.9L240.3 62.3L238.5 62.3L238 61.4L235.7 61.3L234.9 62.6L232.9 62.9L233.6 64.3L233.1 65.8L229.9 65.5L229.7 66.6L228.2 67.3L227.2 66.5L227.2 81.1L227.2 85.3L227.7 86.3L227.6 90.4L229.7 91.8L229.6 94.4L230.6 96L234 98.7L234.1 100.8L235.7 102.6L236.6 102.3L238.1 103.9L239.9 101.8L240.9 102.9L240.4 105.4L241 106.4L244.6 108L245.2 109.4L246.5 109.1L249.9 111.5L251.3 110.9L253.9 112.2L254.7 114.3L257.2 115.8L258.9 115.7L258.7 118.2L259.9 118.8L261.3 118.2L262.1 117.6L263.8 118.2L266.5 116.4L268.4 115.9L266.9 118.3L264.2 119.8L263 122.1L264 122.5L258.6 134.4L257.9 135.8L256.4 139.3L255.8 140.7L250 153.5L242.5 170.3L236.5 183.5L234.1 185.7L233.3 188.2L234 190.1L235.5 191.3L237.7 194.3L238.2 196.7L239.5 197.5L241.9 201.8L242.9 206.1L245.7 210.1L245 212.9L245.8 214.7L246.4 218.2L249 218.8L249 219.8L252.1 220.7L254.6 223.4L254.3 224.7L255.2 225.5L257.8 225.7L258.8 228.1L260 227.5L265.9 228L267.6 228.2L271.9 228.5L284.7 229.6L290.3 230.1L297.8 230.6L305.5 231.2L312.2 231.7L319.8 232.3L325.1 232.7L339.2 233.7L345.9 234.1L355.1 234.7L357 230L357.8 226.3L358.9 225.4L360.4 223.2L363 219.7L364.4 219.5L366 217L367.2 215L368 213.1L369 212.5L369.9 209.8L370.5 206.9L370.7 204.5L370.8 203.5L368.1 201.5L367.6 199.1L369.2 197.1L370.4 194.5L370.3 193.5L370.3 192.1L370 190.4L371.9 189.1L372.6 188.6L375.3 187.7L378.1 186.4L378.5 183.8L380.5 181.7L382.3 181.6L381.5 179.4L382.1 178.5L383.6 177.8L382.9 176.4L384.5 175.5L383.6 173.8L383.8 172.2L385.3 171.9L385.8 170.3L383 168.7L382.4 167.2L381.4 167.3L379.1 167.5L376.7 166.4L381.2 162.8L384.8 160Z"/><text x="331" y="168">PA</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/parana" data-uf="PR" aria-label="Paraná"><path d="M371.2 460.3L370.1 460.6L368.5 460L368.5 458.4L369.4 456.7L369.4 454.8L368 453.3L368.2 452L366 450.3L365.4 448.7L364.2 447.5L364.9 446.8L364.7 445L363.9 442.7L364.3 441.7L363.7 440L363.9 439L362.6 437L361.2 436.1L358.8 434.1L357.6 433.3L356.4 433.8L355.4 434L353.4 433.9L350.6 433.7L349.9 433.3L349 433.3L346.7 434L346.2 432.7L344.7 431.6L343.6 431.6L341 430.7L339.2 429.8L337.1 429.4L336 430L334.4 429.5L333 429.7L331 429.1L330.3 428.7L328.5 427.7L326.9 427.5L326.2 429.5L324.6 429.1L322.7 428.8L321 428.9L320.2 428.1L317.6 428.8L315.3 428.1L314 428.6L312.6 429L310.6 430.7L309.3 431.1L308.1 431.9L306.1 433L304.8 434.8L304.8 436.6L303.6 439L302.9 440.2L300 441.5L298.9 444.3L298.6 445.2L298.2 447L298.2 447.9L296.9 449.9L295.2 451L294.3 452.3L295.5 455.6L295 456.4L294.7 458.9L294.6 459.9L293.6 461.7L292.7 465.7L293.1 467.5L292.4 468.3L290.3 472L290.6 474.1L292.8 475.2L295 473.6L296.8 474L297.3 473L299.5 474L301.6 475.6L301.7 476.8L302.1 479L301.8 479.9L303.3 481L304.2 483L304.7 484.1L307.8 484.6L309.1 484.1L311.6 485.6L313.7 485.9L315.1 485.8L317.6 485.7L318.6 485.8L319.4 486.1L320.7 486.5L322.4 487L326.5 487.4L328.5 488.6L331.5 489.2L336.1 489.2L337.6 491.2L337.9 490.4L340.1 489.9L339.2 486.7L339.9 485.7L340.6 484.9L342.5 483.8L343.8 483.9L345.1 484.7L348 483.2L349.1 481.3L350 480.4L353 482L354.4 481L355.6 481.4L358.5 480.5L359.4 480.6L360.4 480.9L363 483.2L364.2 483.8L366 483.3L366.8 482.9L367.8 482.4L369.7 480.8L373.6 480.1L377.8 480.1L379.1 480L379.8 478.1L380.8 476L382.6 474L383.3 472.6L384.7 472.3L386.5 469.8L384.4 465L383.1 465.7L381.8 464.8L379.7 466.4L379.1 465.2L379.5 463.9L379.9 461L379 460.1L375.9 460.2L374.4 460.2L371.2 460.3Z"/><text x="335" y="472">PR</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/piaui" data-uf="PI" aria-label="Piauí"><path d="M494.6 210.4L497 208.3L497.4 207.2L497.9 206.1L497.7 204L495.9 203.1L496.7 201.5L495.3 198.8L496.3 198.1L497.8 197.5L498.1 196.4L498.4 194.7L499.1 192.7L499.6 190.5L500.4 188.5L498.8 187.5L495.4 186.6L495 185.4L494.2 183.9L494.4 181.5L493.3 179.7L493.2 177.9L492.5 177L493 175.9L492.5 172.8L492.5 170.9L492.2 168.6L492.1 167.8L492.2 163.7L489.9 162.5L489.3 161.5L487.4 159.1L487.7 158.2L488.5 156L487.6 154.6L488.5 153L488.9 151.5L489.7 148.7L489.1 147.8L488.4 146.2L487.7 145.4L487.5 144.3L487.6 141.6L486.2 141.1L485.7 139.3L486.7 138.2L486.3 136.6L485 136L486.4 133.5L487.3 131.5L487.1 130.3L486.4 129.5L484.7 129.3L481.5 128.7L479.6 127L478.8 129.4L479.4 130.1L478.3 131.6L476.7 134L474.6 134.8L474.5 136L473.4 137.3L472.4 137.5L470.5 137.9L469.4 138.1L468.1 139.2L467.3 140L466.3 141.3L466.5 142.8L465.7 144.2L464.7 145.6L463.8 147.1L462.5 148.5L461.8 149.3L462.2 151.4L463.8 153.5L462.3 156.4L463.2 159.4L464.6 164L464.3 166L462.1 168L461.6 169.4L460.2 170.5L460.5 174.3L460.9 177.9L461.9 178.4L463.9 180.5L463.3 184L462.9 186.2L461.7 187.7L458 188L455.9 189L454.9 189.2L452.2 187.3L450.5 187L447.9 188L445.2 188.6L443.2 191.5L442.8 192.4L442.3 193.3L441.2 193.4L438.5 195L436.7 197.5L434.8 197L432.3 198.8L430.9 199.2L427.1 200.4L425.4 201.7L424.2 204.6L423.5 209.1L422.3 210.5L421.7 212.6L419.7 217.6L418.3 218.7L417.5 220.8L418.3 222.5L419 227.1L420.5 229.3L419.7 230.5L419.9 232.3L419.4 235.2L419.7 236.2L418.2 241L417.2 240.9L418.7 242.8L418.9 241.1L421.2 240.8L421.5 239.5L423.2 238.8L423.9 240.4L424.9 241.7L426.3 243.9L425.5 244.9L426 246.9L428.5 249.6L430.9 249.9L432.9 251.1L434.1 250.6L437 248.7L437 247.6L438.4 246.6L439.5 247L441.8 245.5L444.4 246.9L445.6 246.1L447 243.5L448.1 243.1L449.3 241.7L450.4 238.3L451.4 238L451.2 235.9L452 234.7L450.1 233.5L449.1 230.3L450 228.9L452.7 227.3L453.7 226.6L455.2 226L457.4 228.3L458.4 228L460.5 228L462.2 228.4L462.3 229.7L465 231.3L466.2 230.2L467.5 229.8L469.1 229.4L471.7 226.7L473 226.2L475.4 225.8L477.6 226.1L478.5 225.6L480.3 223.3L480.5 222.1L483.1 221L485.1 218.5L485.5 217.5L488.1 216.3L488.9 214.8L491.4 212.8L492.2 213.5L493.2 212.4L494.4 211.2L494.6 210.4Z"/><text x="477" y="209">PI</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-sul" data-uf="RS" aria-label="Rio Grande do Sul"><path d="M300.2 570.8L303.4 573L304.2 575.1L304.6 577.4L307.7 579.9L311.5 581.5L314.2 580.5L314.6 579L317.1 578.3L318.2 577.1L316.8 576.6L318.3 573.9L319.7 573.7L318.7 576.4L320 578.5L319.7 581.2L318.2 584.2L316.6 585.4L314.1 583.6L312.3 583.6L311.6 586.8L310.3 588.4L309.3 587.7L307.2 590.6L307.9 593.4L306.7 594.8L306.4 597.2L307.9 598L317.4 591L319.7 588.3L321.6 584.7L322.7 581.1L324.6 576.7L327.5 574L327.2 570.6L325.1 569.2L325.6 568.3L326.6 566.9L328.4 566.9L328.7 565.4L328.7 563.9L330.1 561L331.7 560.7L334.5 560.4L334.4 558.6L335.7 558.1L337.1 557.6L336.3 556L337 554.4L338.1 554.4L338 550.9L338.9 550.9L339.7 548.4L341.6 547.8L340.5 545.7L338.8 544.6L339.2 541.9L340.2 543.9L342.7 545.1L342.8 547.1L344.7 547.7L344.9 546.1L348.7 545.5L349.2 544.1L350.4 545L349.8 548.6L347.6 546.7L348.3 548.7L348.2 551.9L347.3 553.6L344.1 554.7L344.3 556.4L341 558.4L341.3 560.6L340.1 563.3L338.3 564.4L337.3 563.8L333.9 568L331.3 568.5L330.3 569.6L327.4 569L328.7 570.3L327.8 573.7L331.4 570.3L337.3 566.9L340.9 564L346 559.2L347.1 558L353.5 548.7L354.7 545.8L355.1 544.7L355.9 542.6L356.6 540.8L357.3 539.4L358.1 537.7L359.4 535.4L361.3 532.7L362.6 530.9L361.5 530.3L359.8 529.2L359 529L356.7 529.8L357.9 531.2L356.3 530L356.4 528.9L358.1 528.7L359 527L359 525.1L359.1 524.3L359.4 521.8L360.7 521.6L361.6 520L362.8 520.3L362.4 518.6L361.1 517.8L358.8 517.4L357.4 518L352.1 517.3L349.3 516.7L348.1 514.8L347.3 514.5L345.5 511.3L344 509.9L342.8 509L339.6 506.7L336.9 504.8L335.6 504L334.3 502.9L333.3 502.8L332 503.3L331 502.7L329.1 501.2L328.2 500.8L327.3 500.7L325.6 500.5L325 499.4L324.5 500.4L323 500L322.5 498.8L321 499.5L318.7 499.8L317.3 498.7L316.3 498.1L314.6 498.8L314.3 497.6L313.9 496.9L313 497.2L311.4 498.4L309.4 498.7L309.8 497.5L308.9 497.2L306.9 498.5L306.1 498.2L303.6 498.3L302.1 498.2L300.2 497.8L298.6 499.5L297.7 500.1L296.6 499.5L296.2 501.4L295.2 502.3L293.3 501.7L292.4 502.8L290.7 502.5L290.1 503.8L288.7 504.1L287.3 503.7L286.1 506.1L284.7 507.5L283.9 508.5L281.7 508.6L280.5 509.7L279.6 510.2L279.1 511.2L278.2 512L273.3 514.4L274.8 515.9L274.4 517L272.1 516.1L271.6 518L269.6 518.7L269.9 519.5L267 522.5L265.5 523L265.1 524.8L263.5 527.1L261.2 527.7L260.1 530.4L258.4 532.3L255.6 535.7L253.2 537.6L251.7 537.8L250.3 539.4L250.3 540.7L248.3 542.8L246.4 543.8L246.8 545L249.4 545.7L252.1 545.5L253.4 542.8L257.4 542.5L260.2 544.2L261.8 546.6L263.1 547L264.3 548.7L265.6 549.2L267.1 550.3L267.7 551.8L269.5 553.1L269.7 557.6L271.8 557.4L274.8 555.6L276.1 553.8L278.2 556.4L279.5 556.9L281 560.2L283.5 561.4L284.1 560.6L287.1 563L289.1 562.9L290.7 563.3L292.4 565L292.7 566.2L298.1 570.5L300.2 570.8Z"/><text x="307" y="533">RS</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rondonia" data-uf="RO" aria-label="Rondônia"><path d="M175.2 284.5L177.3 285.1L178.2 284.4L179.7 285.2L179.7 286.6L183.1 289.4L184.1 290.7L187.6 290.5L189.2 291.2L192.5 290.3L193.3 290.9L196 290.4L197.3 291.1L197.9 292.1L200.4 293.3L201.6 291.4L205.2 289.6L205.4 287.6L206 286.6L207 283.9L208.2 282.2L209.2 282.1L210.5 276.9L211.7 276.6L214.2 272.7L212.6 271.2L212.4 269.3L211.2 268L211.1 266.2L209.4 265.2L209.3 261.2L211.9 258.8L212.1 257.5L211.2 256L211.2 254.2L205.1 253.7L204.1 252.2L196.1 252.2L189.8 252.1L188 252.1L189.1 248.8L189.3 243.5L188 241.8L187.5 238.1L188.2 237.1L188.7 235L187.7 232.8L189.1 231.5L187.6 228.9L187.1 226.9L186.9 225.8L188.3 225.7L188 223.3L189.2 220.7L187.6 218.9L185.6 217.2L183.8 217.9L182.8 219.8L181.6 220L180.9 218.9L179.6 218.9L178.6 215.7L177.4 215.5L177.1 216.4L176 214.2L176.1 212.8L174.5 211.9L173.8 212.6L173.1 211L171.7 210.2L171.2 208.1L168.6 206.4L157.5 206.4L157.5 207.2L155.6 209.9L155 211.8L153.8 211.1L152.7 211.8L152.3 214L153 215.2L151.4 217.3L149.8 218L149.8 221.1L147.3 221.9L147.1 220.8L143.4 221.7L140 221.7L138 223.8L138.3 225.3L136.4 228L135.1 228.7L134 226.2L133.2 225.9L131.4 227.1L130.7 226.7L130.8 228.9L128.5 228.2L127.1 228.8L126.4 230.5L125 230L122.9 228.2L119.9 228.5L116.4 228.1L116.6 229.5L115 231.6L113.4 232L110.5 234.4L113.2 235.6L119.3 234.6L120.2 233.9L122.7 234.2L124.1 233.4L126.8 233.5L129 234.6L130.6 232.1L131.9 232.9L132.9 235.1L132.2 236.3L132.9 240.5L131.4 242.8L131.5 243.6L130.8 244.4L131.2 246.9L132.1 247.8L131.8 249.3L133.1 250.4L133.5 252.1L131.8 254.6L132.7 259.9L134 260.4L134.1 263.7L135.8 263.1L136.7 267.5L139.5 267.7L141.6 269.1L141.4 270.2L143.1 270.8L144.3 270.9L144.3 272.7L145.9 274.3L148.5 274.4L152.4 275.6L153.6 274.3L156.6 274.4L160.2 276.1L162.2 277.9L165.3 277.2L166.6 280.3L168.2 280.6L169.7 282.6L171.7 282.3L172.4 283.3L175.2 284.5Z"/><text x="175" y="252">RO</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/roraima" data-uf="RR" aria-label="Roraima"><path d="M149.2 32.1L150.2 34.4L148.7 38.1L149.8 39.1L151.7 42.4L152.1 44.9L151 47.1L152.5 47.5L154.2 47.2L155.4 48L157.8 47.8L159.8 48.6L160.5 47.8L161.4 48.9L161.2 51.5L162.6 52.4L164.6 52.3L166.3 54.5L169 54.5L171 55.7L170.7 59.3L169.5 60.9L170.5 61.9L172 63.3L173.7 68.6L174.9 70.6L174.6 73.3L173.5 74.9L173.8 78.4L174.8 79.4L174.7 82L175.4 84L176.6 85.2L176.7 86.6L177.8 87.7L177.7 89.6L178.6 90L176.7 93.4L177.2 94.7L176.1 95.8L174.2 95.5L173.9 96.7L175.6 97.6L177.6 100L179.6 100.9L181.1 102.5L182.9 106.3L183.8 106.4L187.2 107.1L189.2 109.1L188.2 106.9L187 106.3L186.9 104.9L188.1 101.3L187.6 100L188.3 96.6L189.4 95.1L192.7 93.7L192.9 92.7L197.1 93.4L198.9 95.6L199.7 98L201 98.6L203 98.3L203.6 97L206.3 96L205.1 93.5L207.5 87L210.3 81.1L219.3 81.1L221.8 81.1L227.2 81.1L227.2 66.5L226.8 65.1L224.9 65L221.9 64L220.8 62.1L219.6 61.5L217.8 59L215.5 58.4L215.9 56.8L214.6 57L214.8 54.7L214.7 50.3L213.2 49.8L211.1 44.4L211.1 40.6L212.3 36.3L213.8 34.1L213.8 31.8L212.8 31L215.9 28.7L217.9 25.5L215.2 21.9L214.9 20L215.7 19L214.8 17.9L211.3 16.6L208.5 16.4L210.5 13.6L211.3 8L209.5 7L208.9 5.3L207.8 5L206.1 6L202.4 6.1L200.6 5.6L202.3 9.8L201.3 10.9L199.8 12.9L196.9 14.4L196.2 16.5L194 17L192.2 16.1L191 18L189.5 17.6L188.7 19.4L187.9 20.5L185.3 20.4L184.1 21.8L181.5 21.7L179.3 23.2L175.7 21.6L173.3 22.7L173.5 23.6L170.6 23.7L169.8 25.9L170.7 27.3L170.4 29.3L169.5 28.4L166.9 30.2L165.5 29L165.8 28.1L163.6 27.2L163.6 25.1L160 25L160.6 25.7L159.1 26.6L156.7 24L156.1 25.8L155.5 25.2L153 25.4L152.4 26.3L150.3 23L149.4 22.4L145.5 22.3L143.6 22.8L140.4 20L140 21.7L144.9 27.6L147.6 28.9L149 30.7L149.2 32.1Z"/><text x="200" y="64">RR</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/santa-catarina" data-uf="SC" aria-label="Santa Catarina"><path d="M322.4 487L321.2 486.4L319.4 486.1L318.6 485.8L317.6 485.7L315.5 485.8L313.7 485.9L311.8 485.6L309.1 484.1L307.8 484.6L304.7 484.1L304 486.8L303.5 488.5L303.4 489.5L303.6 491.7L304.2 493.1L304.2 494.7L303.3 495.6L301.8 498.1L303.6 498.3L305.3 498.4L306.9 498.5L308.9 497.2L309.8 497.5L309.4 498.7L311.4 498.4L313 497.2L313.9 496.9L314.3 497.6L314.6 498.8L316.3 498.1L317.1 498.6L318.7 499.8L320.9 499.2L322.5 498.8L322.7 499.8L324.5 500.4L325 499.4L325.6 500.5L327.3 500.7L328.2 500.8L329.1 501.2L331 502.7L332 503.3L333.3 502.8L334.3 502.9L335.1 504.3L336.9 504.8L339.1 506.5L342.9 508.7L343.6 510.2L345.5 511.3L347.3 514.5L348.1 514.8L349.3 516.7L352.1 517.3L357.4 518L358.8 517.4L361.1 517.8L362.4 518.6L362.8 520.3L361.6 520L360.7 521.6L359.4 521.8L359.1 524.3L359 525.1L359 527L358.1 528.7L356.4 528.9L356.3 530L357.8 531.3L356.7 529.8L359 529L359.8 529.2L361.5 530.3L362.6 530.9L363.6 529.5L365.5 527.4L367.6 525.3L368.9 524.1L370.4 522.9L375.2 520.1L376.9 518.4L377.5 515.9L378.5 512.4L378.7 509.9L379.4 508.3L380.3 507.4L382.4 502.4L381.7 501.3L380.1 501.7L379.1 500.3L379 498.8L380.6 498.5L380.4 497.2L379.2 497.7L379.2 496.4L378.6 494.9L378.7 492.9L378.1 492L377.8 491.2L378.1 489.1L379.1 487.2L380.6 483.6L379.5 482.9L379.1 480L377.8 480.1L373.9 480.2L369.7 480.8L367.8 482.4L366.8 482.9L366 483.1L364.2 483.8L363 483.2L360.4 480.9L359.4 480.6L358.5 480.5L355.6 481.4L354.4 481L353 482L350 480.4L349.1 481.3L348.1 483.1L345.1 484.7L343.8 483.9L342.5 483.8L340.6 484.9L339.9 485.7L339.2 486.7L340.4 489.3L337.9 490.4L337.6 491.2L336.1 489.2L331.5 489.2L328.5 488.6L326.5 487.4L322.4 487Z"/><text x="354" y="510">SC</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sao-paulo" data-uf="SP" aria-label="São Paulo"><path d="M407.2 417.1L408.1 416L408.3 414.6L409.2 414.3L409.8 412.9L409.9 411.8L408.3 410.9L407.8 410.1L406.1 409.8L404.3 410.5L402.5 410.7L402.7 409.8L402 408.4L400.9 407.1L400.5 404.9L400 403.6L399.3 402.1L399.9 400.2L401.1 399.5L400.5 397.7L399.3 396.6L398.3 395.5L398.6 393.6L399.2 392.6L397.8 390.9L395.4 388.7L394.5 389L393.2 389.8L391.4 388.9L390.1 389L389.8 390.3L389.4 391L388.2 389.7L386.8 391.4L384.9 389.8L384.7 391.1L381.2 391L380 391.2L378.3 391.7L377.1 391.4L375.8 391.6L374.8 393.3L375.1 395.2L373.7 395.2L373.3 391.7L372.2 391.5L371.4 393.2L370.4 393.9L369.3 393.1L368.6 390.9L369.4 388.7L366.4 388.8L364.1 387.9L362.1 388L359.8 388.2L357.7 387.8L356.8 387.2L355.9 387.2L353.4 387.1L351.7 385.9L350.1 386.3L349.3 387L348.3 387.8L345.9 388.6L343.6 390.4L342 393.4L338.6 394.5L337.5 396.2L335.3 398.5L334.3 400.6L334.4 403.5L332.2 405.1L330.7 407.3L330.9 409.4L329.4 411.8L327.4 413L328.1 414.6L326.5 416L324.2 419.1L323.1 421.3L322.2 422.3L319.2 424.1L314.9 426.7L313.1 427.9L312.6 429L313.6 428.9L315.3 428.1L317.3 428.7L320.2 428.1L321 428.9L322.3 428.8L324.6 429.1L326.2 429.5L326.6 428.2L328.4 427.7L330.3 428.7L331 429.1L333 429.7L334.3 429.5L336 430L337.1 429.4L338.7 429.7L340.5 430.5L343.6 431.6L344.7 431.6L346.2 432.7L346.7 434L349 433.3L349.9 433.3L350.6 433.7L353.1 433.4L355.4 434L356.4 433.8L357.6 433.3L358.8 434L360.8 435.7L362.6 437L363.9 439L363.7 440L364.3 441.7L363.9 442.7L364.3 444.6L364.9 446.8L364.2 447.5L365.2 448.8L366 450.3L368.2 452L368 453.3L369.4 454.8L369.4 456.1L368.5 458.4L368.5 460L370.1 460.6L370.8 460.1L374.4 460.2L375.9 460.2L379 460.1L379.9 461L379.5 463.9L379.1 465.2L379.7 466.4L381.8 464.8L383.1 465.7L384.4 465L386.5 469.8L389.2 467.5L389.2 465.9L391.8 463.3L396.5 460.2L401.5 456.7L404.1 453.8L406.9 452.1L408.5 451.3L411.6 449.9L412.9 449.8L414.7 449.8L415.4 447.7L419.7 446.2L423.9 446.8L424.5 447.5L426.3 447L425.8 445.5L426.1 444.2L428 443.5L431.1 442.2L433.5 439.8L434.4 440.6L436.2 440.3L433.9 437.8L434.7 437.2L435.2 434.4L437.5 433.4L439.6 432.4L442.2 432.4L444.4 429.8L443.5 428.7L441.8 428.5L440 428.9L437.4 428.7L436.7 427.4L434.9 425.7L432.6 426.7L430.6 427L429.7 427.6L428.2 428.8L426.2 429.5L425 428.5L423.6 429.4L422.3 429.4L422.1 428.2L421.4 428.9L420.3 430.7L421.6 431.2L420.8 432.2L419.3 432.8L418 432.4L416.6 433.2L414.5 432.7L412.3 433.3L411.9 432L412.5 431.2L410.4 430.2L411.6 429.6L411.1 428.6L410.6 427.4L409.3 426.7L408.3 426.2L407.6 425.1L406.7 424.2L407.3 422.8L408.6 421.6L406.8 420.8L407.8 419.7L407.2 417.1ZM427.8 447.9L428.7 446.5L427.1 445.8L425.6 448.9L428.5 448.4L427.8 447.9Z"/><text x="380" y="435">SP</text></a>
+<a class="uf" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/tocantins" data-uf="TO" aria-label="Tocantins"><path d="M396.3 182.7L397 180.1L396.3 177.4L396.2 176.5L396.2 174.1L395.6 170.8L394.4 168.2L392.6 167.4L390.4 167L389.9 165.8L388.8 164.8L387.7 164.7L386.9 165.2L385.2 165L382.5 163.7L380.7 164.1L379.6 164.6L378.9 166.2L376.7 166.4L379.1 167.5L381.4 167.3L382.4 167.2L383 168.7L385.8 170.3L385.3 171.9L383.8 172.2L383.6 173.8L384.5 175.5L382.9 176.4L383.6 177.8L382.1 178.5L381.5 179.4L382.3 181.6L380.5 181.7L378.7 183.6L378.1 186.4L375.3 187.7L372.6 188.6L371.9 189.1L370 190.4L370.3 192.1L370.3 193.5L370.4 194.5L369.2 197.1L367.6 199.1L367.8 200.9L370.8 203.5L370.7 204.5L370.5 206.9L369.9 209.8L369 212.5L368 213.1L367.2 215L366 217L364.4 219.5L363 219.7L360.6 222.9L358.9 225.4L357.8 226.3L357 230L355.1 234.7L353.9 237.7L352.5 239.5L352.2 242.5L351.4 243.3L350.4 246.4L349.5 247.1L350 248.6L349.1 251.3L349.4 253.3L348.1 257.1L347.5 260.6L348.5 261.2L347.8 263.4L349 265.8L348.3 267.4L348.3 270.8L349.2 274.4L348.3 277.4L349.2 280L350.9 280.6L352 277.4L353.9 275L356.3 273.5L355.2 274.8L355.5 276.1L354.8 276.6L353.8 279.6L355.7 281.1L359.7 282.3L367.7 286.9L367.9 285.1L369.6 281L371.4 279.5L373.5 282.1L374.9 279.9L378.4 282.9L379.4 284.6L379.3 287.5L380.3 284.8L381.1 287L385.8 285L385.4 287.3L386.8 286.4L388.4 287.5L390.9 287.7L392.6 289.8L393.5 288.3L392.8 286L394.2 284.5L396.8 286.7L404.8 283.7L406.3 282.3L408 282.3L410.7 282.3L411.2 280L412 282.6L415.7 281.5L412.5 282L413.2 279.1L413 276.3L414.5 275.2L413.5 275.2L413.1 273.3L411.9 272.8L411.9 269L411.6 268.3L412.8 266.6L411.8 265.4L412.4 264.7L411.8 263.7L412.8 262.8L412 261.9L415.3 261.8L416.2 261.8L412.2 260L410.9 260.2L409.1 258L409.2 256.4L412.3 251.4L413.4 251.3L413.5 249.5L414.3 249.3L415.5 246.6L420 244.1L420.4 242L421.8 241.1L421.5 239.5L421.2 240.8L418.9 241.1L418.7 242.8L417.2 240.9L417 239.9L414.5 239.9L412.6 239.9L410.8 238.3L410.4 235.7L409.8 234L407.9 233.2L408.6 230.8L409.4 230.4L408 228.2L406.3 228.2L404.9 226.4L405.3 225.1L403.7 224L403.5 222.9L401.6 222.9L402.1 221.9L403.8 219.7L404.1 215.7L404.9 214.8L405.8 212.3L406.7 212.5L409.4 211.5L410.5 207.8L410 206.3L408.4 205.1L405.5 206L402.4 207.6L399.8 204.3L399 203.8L396.3 199.8L395.2 198.2L393.9 198.2L395.6 196.6L394.6 195.6L393 196.1L392.5 195.3L391.6 194L392.9 193.8L394.6 191.8L395 189.1L395.3 186.9L395.8 185.2L396.4 183.9L396.3 182.7Z"/><text x="386" y="256">TO</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/alagoas" data-uf="AL" aria-label="Alagoas"><path d="M535.2 224.3L534 224.5L533.1 225.7L531.9 226.9L532.3 228.3L534.2 228.6L535.3 229.7L536.9 230.1L537.7 230.7L540.3 232L543.2 233.3L545.7 234.5L546.8 235.6L548.1 235.8L550.8 237.5L551.3 239L552.3 239.8L554.2 241.1L555.5 241L556.2 241.7L556.6 243.4L557.6 243.6L559 244.7L560.4 242.4L561 241.1L564.4 237.9L565.4 236.2L566.3 234.9L567 233.9L568 232.7L568.9 232.3L571.4 229.3L571.9 228.6L572.6 227.4L573.9 226.3L574.6 225.4L575.3 224.3L576.1 222.9L577.4 220.6L576.1 220.1L574.4 219.8L573.6 219.5L571.7 219.2L570 220.1L568.9 220.5L567.4 220L565.6 220.3L564.4 220.5L563 221.3L563.2 222.2L562 222.6L560.6 224.6L559.6 225.2L557.5 225.9L555.7 227L554.5 226.4L553.1 226.2L551.9 226.1L551.1 227.7L549.3 226.6L547.6 226L547.2 225.2L546 224.2L544.3 222.3L542.5 221.4L540.7 222L539.8 220.9L539 219.6L537.9 220.9L536.1 223.4L535.2 224.3Z"/><text x="595" y="239">AL</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/distrito-federal" data-uf="DF" aria-label="Distrito Federal"><path d="M387.6 329.1L388.8 329.1L392.6 329.1L398.1 329.1L397.2 328.4L397 326.6L398 324.5L397.9 322L395.4 320.7L387.4 320.8L384.9 320.8L384.4 323.2L384.8 324L383.7 325.7L383.8 329.1L386.6 329.1L387.6 329.1Z"/></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/espirito-santo" data-uf="ES" aria-label="Espírito Santo"><path d="M487.1 388.2L485 392.3L481.3 392.3L480 392.3L479.7 393.1L479 393.8L478.4 394.8L479.3 395.5L479.3 396.4L478.6 399.6L478.2 400.8L479.7 401.3L480.2 402.4L480.3 403.5L480.6 405.9L481.6 406.5L482.9 407L484.2 407.4L487.1 408L489.1 407.8L491.7 408.9L492.2 407.2L493.9 404.3L494.7 402.3L495.5 401.8L497.5 400.8L500.3 397.3L501.8 394L502.7 392.8L503 389.9L503.6 389.3L505.1 386.3L507.2 384.4L508.7 383.8L510.5 378.6L510 375.4L509.6 369.5L509.9 366.6L510.8 363.8L507.2 361.4L502.6 358.4L500.4 357.5L498.1 357.1L496.1 358.9L494.1 358.1L492.6 358.5L494.5 360.4L490.4 361.2L488.8 363.4L489 364.9L490.8 365.7L490.7 366.7L490.4 368.4L492 369.2L492.4 371.1L490.8 371.4L489 370.8L487.7 370.8L487.5 371.7L489.1 372.3L490.2 373.1L490.2 374.8L491.7 375.8L492.1 377.3L491.6 380.4L491.5 381.6L488.6 384.1L488.5 385.6L488.4 387.5L487.1 388.2Z"/><text x="526" y="403">ES</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/paraiba" data-uf="PB" aria-label="Paraíba"><path d="M541.7 199L542.4 198.2L543.8 196.9L545.5 195.9L546.3 195.7L547.5 196.2L549.3 197.3L550.3 198.7L548.9 199.4L547.2 201.2L547.7 202.1L547.9 203.4L545 205.9L547.9 207.1L548 208.6L549.8 211.1L550.8 211.3L551.5 210.6L553.2 209.6L554.7 209.1L555.6 208.4L556.4 205.7L558.3 205.4L559 203.8L561 204.2L561.7 203.1L563 203.4L564.5 203.8L565.7 203.5L566.6 203.2L567.4 202.9L569.6 202.2L570.5 201.6L571.8 201.3L572.2 199.3L573.2 198.7L574.3 198.3L575.5 197.4L577.3 197.5L579.8 198.5L581.8 199.7L582.5 197.4L582.5 195.2L581.9 192.4L581.5 191.2L581.1 189.5L580.7 188L580.1 185.5L580.1 183.7L578 184L577.5 184.7L576.3 184.2L574.6 184.5L573.6 183.8L571 183.7L570.2 183.2L568.2 183.7L566.8 183.7L565.4 183.7L563.5 182.7L562.3 182.9L560.5 182L560.8 181.1L559.8 180.9L557.4 182.2L557.1 183.6L557.8 184.2L558.4 185.9L557.2 185.6L557 187.5L556.8 189.1L555.2 190.4L553.7 190.2L554.1 189L552.6 187.4L551.4 187.8L550.7 188.2L550.1 187.1L549 187.8L547.9 188.5L546.7 188.9L546.2 187.4L545.5 186.8L543 187.1L543.3 184.4L544.5 183L545.2 181L546.7 179.6L547.8 178.6L547.6 177L546.3 176.8L544.5 177.6L542.4 178.6L541 179L539.7 179L538.7 180.1L537.7 181.4L536.6 182.6L535 183.5L533.6 184.3L532 183.7L531.1 184L530.3 183.3L528.8 182.5L528.6 181.3L527.1 181.7L527.4 182.7L526.4 184.4L525.8 185.9L525.5 187.1L525.7 187.8L525.5 189.2L524.1 190.2L524.1 191.4L525.4 192.2L525.9 194.3L527.2 195.3L527.3 196.6L525.3 200.3L524.8 201L526.6 203L528.6 202.4L530.1 201.8L530.8 202.8L532.1 204L533.4 203.6L534.3 203.3L535.4 203.4L536.8 202.1L538.8 201.5L539.3 200.6L541 199.5L541.7 199Z"/><text x="612" y="199">PB</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/pernambuco" data-uf="PE" aria-label="Pernambuco"><path d="M485.8 217.5L487 217.9L489.4 217.4L489.6 218.6L491.7 219.5L493.3 221.2L493.8 223.1L496 224.7L494.6 228.7L496.7 229.3L499.7 227.3L500.6 227.7L501.8 223.2L502.8 222.9L504 223.6L505.8 222.8L507.7 221L507.5 219.3L510.7 218.7L511.1 216.7L513.6 215.7L515.4 215L516.6 215.6L517.3 217.5L519.7 217.8L521.3 218.9L522.8 218.6L525 219.8L525.1 220.7L526.4 221.3L527 219.3L528.4 219.9L527.8 221.3L529.4 222.5L530.6 221.8L530.8 224.2L531.9 226.9L533.1 225.7L534 224.5L535.2 224.3L536.1 223.4L537.9 220.9L539 219.6L539.8 220.9L540.7 222L542.4 221.4L544.3 222.3L546 224.2L546.7 225.4L547.6 226L549.3 226.7L550.4 227.4L551.9 226.1L553.1 226.2L554.5 226.4L555.7 227L557.5 225.9L558.9 225.3L560.6 224.6L562 222.6L563.1 222.3L563 221.3L564.4 220.5L565.6 220.3L567.2 220L568.9 220.5L570 220.1L571 219.6L573.6 219.5L574.4 219.8L576.1 220.1L577.4 220.6L577.7 219.8L578.1 218.7L578.3 217.2L578.9 216L580.2 212.3L580.7 210.1L581 209.1L581.7 207.4L582.2 206.1L582 204.4L581.9 202L582.1 199.9L579.8 199.1L577.3 197.5L575.5 197.4L574.7 197.8L573.2 198.7L572.3 198.9L571.8 201.3L570.5 201.6L569.6 202.2L568 202.8L566.6 203.2L565.7 203.5L564.8 203.9L563 203.4L561.7 203.1L561 204.2L559 203.8L558.3 205.4L557 205.2L555.6 208.4L554.7 209.1L553.2 209.6L551.5 210.6L550.8 211.3L549.8 211.1L547.8 209.3L547.9 207.1L545 205.9L547.6 203.7L547.9 202.4L547.2 201.2L548.9 199.4L549.7 199.1L549.9 197.7L547.5 196.2L546.3 195.7L545.5 195.9L544.4 196.9L542.4 198.2L541.7 199L541 199.5L539.3 200.6L538.8 201.5L536.8 202.1L536 203.2L534.3 203.3L533.6 204L532.1 204L530.8 202.8L530.1 201.8L529 202.5L526.6 203L524.8 201L522.2 202.9L521.2 204.4L520.4 203.9L519.3 204.6L519.1 203.2L518.5 202.4L516.7 201.6L515.2 200.9L514 200.2L513.8 198.7L512.6 198.9L511.8 198L509.7 196.5L507.5 196.7L503.6 197.2L502.3 196.4L500.8 196.5L499.5 197.1L498.1 196.4L497.8 197.5L496.3 198.1L495.3 198.8L496.7 201.5L495.9 203.1L497.7 204L497.9 206.1L497.4 207.2L497 208.3L494.6 210.4L494.4 211.2L493.2 212.4L492.2 213.5L491.4 212.8L488.9 214.8L488.1 216.3L485.8 217.5Z"/><text x="619" y="214">PE</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-de-janeiro" data-uf="RJ" aria-label="Rio de Janeiro"><path d="M437.5 433.4L435.2 434.4L434.7 437.2L433.9 437.8L436.2 440.3L438.3 440.2L439 439.2L437.3 437.6L436.2 437.8L437 435.5L439.2 435.1L441.8 433.5L441.8 435.2L444.4 435.2L446.8 433.8L448.6 433.4L449.9 433.5L453.3 435.5L457.4 434.9L459.2 433.3L457.6 431.8L458.5 430.6L461.1 430L460.1 432.5L460 434L461.4 434.4L466.9 433.8L470.7 433.7L472.2 433.8L475.8 433.7L476.8 432L476.8 430.6L476.5 428.6L479.1 425.9L481 424.1L483.1 423.1L489.2 421L491.1 419.8L491.4 418.2L490.4 413.7L490.1 411.9L491.7 408.9L489.1 407.8L487.1 408L484.2 407.4L482.9 407L481.6 406.5L480.6 405.9L480.3 403.5L480.2 402.4L479.7 401.3L478.7 400.9L477.4 401.2L476.7 403.3L474.2 403.9L475.1 404.7L474.6 405.5L473.8 406.3L473.4 407.7L473.1 409.5L472.3 410.8L472.6 411.7L471.3 413.2L472.4 415.2L470.8 415.7L469.6 416.2L467.4 417.2L466.6 417.6L463 419.4L461.6 420L459.5 421.1L459.7 420.1L458.3 420L456.8 419.6L455.2 420.4L452.9 420.4L451.8 420.8L450.4 420.5L447.2 421.7L444.2 423L443 423.6L441.6 423.4L440.1 423.4L438.9 424.6L437.1 425.3L435 425.5L436.7 427.4L437.4 428.7L440 428.9L441.6 428.8L443.5 428.7L444.4 429.8L442.2 432.4L439.6 432.4L437.6 433.3ZM441.7 438L444.8 437.3L443.4 436.1L441.4 437.3Z"/><text x="471" y="458">RJ</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-norte" data-uf="RN" aria-label="Rio Grande do Norte"><path d="M557.4 182.2L559.8 180.9L560.8 181.1L560.5 182L561.5 182.9L563.4 182.7L565.4 183.7L566.8 183.7L568.1 183.7L569.8 183.1L571 183.7L573.1 183.7L574.2 184.1L576.3 184.2L577.5 184.7L578 184L580.1 183.7L579.1 181L578.2 179.1L577.8 176L577.3 174.8L576.6 172.4L576.3 170.4L575.8 169L574.8 166.9L574 165.2L572.4 163.5L570.5 162.9L568 162.3L566.2 162L564.3 161.9L563.4 162.3L560.3 162.7L558.9 162.3L554.3 162.3L552.2 160.7L550.7 159.9L548.1 160.3L546.9 159.3L546.4 158.6L544.9 159L543.5 159.3L540.7 160L540.1 161.9L538.5 164.5L538.5 165.6L536.8 168.7L535 170.6L534.1 171.3L534.5 172.6L533 175.2L531.7 176.5L531.3 177.3L530.4 177.5L529.4 177.2L528.5 178.2L527.7 179.7L527 180.8L527.1 181.7L528.6 181.3L528.8 182.5L530.3 183.3L531.1 184L532 183.7L533.6 184.3L534.3 183.4L536.6 182.6L537.7 181.4L538.7 180.1L539.7 179L541 179L542.4 178.6L544.5 177.6L546.3 176.8L547.6 177L547.8 178.6L546.7 179.6L545.2 181L544.4 182.3L543.3 184.4L543 187.1L545.5 186.8L546.2 187.4L546.7 188.9L547.9 188.5L549 187.8L550.1 187.1L550.7 188.2L551.4 187.8L552.6 187.4L554.1 189L553.7 190.2L555.2 190.4L556.5 189.6L557 187.5L557.2 185.6L558.4 185.9L557.8 184.2L557.1 183.6L557.4 182.2Z"/><text x="600" y="163">RN</text></a>
+<a class="uf peq" href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sergipe" data-uf="SE" aria-label="Sergipe"><path d="M551.3 239L550.9 238.3L548.1 235.8L546.8 235.6L545.7 234.5L543.2 233.3L540.4 232.2L537.7 230.7L536.9 230.1L535.3 229.7L534.5 230.9L535.3 235.7L536.8 235.9L538.5 237.6L538.3 238.8L538.8 240.1L538.8 241.5L539.2 242.3L537.6 243.9L538.1 245L538.2 246.2L538.2 247.6L535.8 248.6L534.7 247.8L533.2 248L532.3 247.9L531.9 249.3L532.3 251.3L533.8 252.7L534.7 255.1L535.6 255.3L535.5 257.5L537.8 259.7L540.2 261L540.8 260.2L541.6 260.7L544.7 259.3L546.3 256.7L547.8 254.8L549.6 251.7L552.3 248.4L554.9 246.7L557.7 245.3L559 244.7L557.7 243.6L556.6 243.4L556.2 241.7L555.5 241L554.8 241.2L552.4 240L551.9 239.4Z"/><text x="573" y="265">SE</text></a>
+<g id="muf-anim" aria-hidden="true"><g class="base" transform="translate(378.2 494.2)"><circle r="6.5" fill="#2E3236" stroke="#fff" stroke-width="2.4"/></g></g>
+        </svg>
+        <div class="muf-leg"><span><svg width="22" height="20" viewBox="-11 -10 22 20" aria-hidden="true"><rect x="-9" y="-8" width="18" height="16" rx="3" fill="#2E3236"/><path d="M-9 -2H9M0 -8V-2" stroke="#fff" stroke-width="1.6"/></svg>Envio</span><span><svg width="32" height="24" viewBox="-15 -12 31 23" aria-hidden="true"><path d="M-13 -7a3 3 0 0 1 3-3H4v3h5.5L14 -1.500V6H-13z" fill="#23704A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -4.500h2.700L11.500 -.800H6z" fill="#fff"/><g transform="translate(-10.500 -8.500) scale(.52)" fill="#fff"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><circle cx="-6.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/><circle cx="7.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/></svg>Equipe de manutenção</span><span><svg width="24" height="24" viewBox="-13 -13 26 26" aria-hidden="true"><circle r="11" fill="#fff" stroke="#23704A" stroke-width="2.4"/><path d="M-5 0l3.6 3.8L5 -4" fill="none" stroke="#23704A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Calibração na clínica</span><span>Animação ilustrativa</span></div>
+      </div>
+      <div class="muf-card">
+        <div aria-live="polite"><h3 id="muf-t">Qual é o seu estado?</h3><p id="muf-p">Entregamos em até 15 dias úteis depois da assinatura do contrato, com software instalado e equipe treinada.</p></div>
+        <ul class="muf-ck"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span id="muf-e">Equipes de manutenção rodando em todos os estados</span></li></ul>
+        <a class="btn btn-pri" id="muf-b" href="#proposta">Peça sua proposta</a>
+        <label for="muf-s">Ou escolha na lista</label>
+        <select id="muf-s"><option value="">Selecione o estado</option><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select>
+      </div>
+    </div>
+    <details class="muf-lista"><summary>Ver todos os estados</summary><div class="muf-regs"><div><b>Norte</b><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/acre">Acre</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amapa">Amapá</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amazonas">Amazonas</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/para">Pará</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rondonia">Rondônia</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/roraima">Roraima</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/tocantins">Tocantins</a></div><div><b>Nordeste</b><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/alagoas">Alagoas</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/bahia">Bahia</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/ceara">Ceará</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/maranhao">Maranhão</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/paraiba">Paraíba</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/pernambuco">Pernambuco</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/piaui">Piauí</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-norte">Rio Grande do Norte</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sergipe">Sergipe</a></div><div><b>Centro-Oeste</b><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/distrito-federal">Distrito Federal</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/goias">Goiás</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso">Mato Grosso</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso-do-sul">Mato Grosso do Sul</a></div><div><b>Sudeste</b><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/espirito-santo">Espírito Santo</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/minas-gerais">Minas Gerais</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-de-janeiro">Rio de Janeiro</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sao-paulo">São Paulo</a></div><div><b>Sul</b><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/parana">Paraná</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-sul">Rio Grande do Sul</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/santa-catarina">Santa Catarina</a></div></div></details>
+  </div>
+</section>
+<script>
+(function(){
+var I={"AC":["Acre","no Acre","Rio Branco","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/acre",[87.4,238.1],"M378.2 494.2Q289.1 302.2 87.4 238.1",[[87.4,238.1],[22.8,206.3],[42.1,210.4],[72.5,233.6],[52.4,220.8],[75.1,248.5],[101.4,237.1],[12.7,199.2]],0.9],"AL":["Alagoas","em Alagoas","Maceió","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/alagoas",[569.1,229.9],"M378.2 494.2Q415.5 320.1 569.1 229.9",[[569.1,229.9],[555.4,233.3],[566.9,229.2],[555.9,228.3],[566.2,232.8],[564.7,223.7],[557.8,240.6],[563.4,233.7]],0.68],"AP":["Amapá","no Amapá","Macapá","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amapa",[348.2,76.6],"M378.2 494.2Q455.1 278.8 348.2 76.6",[[348.2,76.6],[338.1,83.1],[309.6,68.4],[330.4,37.8],[329.6,86.1],[333.8,76.2],[343.7,65.4],[321.2,67.5]],0.9],"AM":["Amazonas","no Amazonas","Manaus","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/amazonas",[207.1,125.0],"M378.2 494.2Q373.9 272.0 207.1 125.0",[[207.1,125.0],[229.0,133.4],[196.8,135.2],[257.3,126.0],[129.3,153.1],[150.1,152.5],[68.2,146.3],[239.5,160.9]],0.9],"BA":["Bahia","na Bahia","Salvador","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/bahia",[527.8,280.8],"M378.2 494.2Q406.1 354.6 527.8 280.8",[[527.8,280.8],[520.1,270.5],[492.4,313.5],[532.3,277.6],[501.8,230.4],[530.5,280.7],[516.0,310.9],[517.8,309.4]],0.9],"CE":["Ceará","no Ceará","Fortaleza","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/ceara",[527.6,142.7],"M378.2 494.2Q375.6 285.6 527.6 142.7",[[527.6,142.7],[523.4,142.6],[516.4,194.3],[526.1,144.0],[502.5,143.0],[511.8,136.7],[513.4,195.1],[523.4,146.0]],0.9],"DF":["Distrito Federal","no Distrito Federal","Brasília","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/distrito-federal",[390.9,325.0],"M378.2 494.2Q347.3 406.8 390.9 325.0",[[390.9,325.0],[387.0,325.7],[387.0,328.6],[391.0,323.0],[393.0,322.5]],0.68],"ES":["Espírito Santo","no Espírito Santo","Vitória","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/espirito-santo",[501.5,393.4],"M378.2 494.2Q417.7 416.7 501.5 393.4",[[501.4,391.1],[500.3,395.7],[499.4,393.5],[501.5,393.4],[488.3,400.8],[505.4,379.7],[497.8,398.0],[505.6,370.1]],0.68],"GO":["Goiás","em Goiás","Goiânia","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/goias",[369.1,338.1],"M378.2 494.2Q408.0 414.1 369.1 338.1",[[369.1,338.1],[369.3,340.6],[373.5,332.7],[343.1,354.8],[383.7,324.6],[388.0,335.6],[388.0,329.6],[371.6,339.0]],0.9],"MA":["Maranhão","no Maranhão","São Luís","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/maranhao",[442.7,125.2],"M378.2 494.2Q329.3 295.5 442.7 125.2",[[442.7,125.2],[394.2,166.3],[445.0,124.2],[461.9,163.9],[457.2,159.1],[445.1,123.2],[448.6,155.1],[397.7,157.9]],0.9],"MT":["Mato Grosso","em Mato Grosso","Cuiabá","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso",[271.7,320.8],"M378.2 494.2Q363.1 384.1 271.7 320.8",[[271.7,320.8],[266.3,321.7],[289.3,336.9],[277.2,263.1],[274.6,278.7],[236.1,304.5],[242.8,336.5],[296.1,314.6]],0.9],"MS":["Mato Grosso do Sul","em Mato Grosso do Sul","Campo Grande","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso-do-sul",[295.7,403.0],"M378.2 494.2Q357.0 430.5 295.7 403.0",[[295.7,403.0],[287.0,421.7],[325.8,395.8],[259.2,369.7],[276.0,422.6],[299.0,435.1],[307.9,418.4],[285.5,405.7]],0.9],"MG":["Minas Gerais","em Minas Gerais","Belo Horizonte","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/minas-gerais",[447.5,387.6],"M378.2 494.2Q389.4 425.7 447.5 387.6",[[447.5,387.6],[383.0,374.3],[445.6,387.4],[454.8,415.6],[447.9,337.8],[443.9,388.3],[388.2,382.8],[445.8,385.8]],0.9],"PA":["Pará","no Pará","Belém","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/para",[381.1,104.0],"M378.2 494.2Q293.8 298.5 381.1 104.0",[[381.1,104.0],[382.2,105.4],[281.1,125.8],[351.2,178.6],[358.1,170.7],[389.7,104.4],[374.9,111.4],[365.6,119.4]],0.9],"PB":["Paraíba","na Paraíba","João Pessoa","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/paraiba",[581.5,194.0],"M378.2 494.2Q413.8 299.4 581.5 194.0",[[581.5,194.0],[565.4,195.5],[579.6,192.5],[545.4,191.4],[580.8,193.5],[532.1,187.6],[581.9,192.1],[527.4,190.3]],0.68],"PR":["Paraná","no Paraná","Curitiba","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/parana",[368.9,472.4],"M378.2 494.2Q378.3 481.3 368.9 472.4",[[368.9,472.4],[342.0,442.5],[329.4,440.8],[357.2,467.2],[308.5,465.5],[371.7,475.2],[292.3,472.2],[370.4,469.8]],0.9],"PE":["Pernambuco","em Pernambuco","Recife","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/pernambuco",[580.6,207.3],"M378.2 494.2Q416.3 306.2 580.6 207.3",[[580.6,207.3],[579.6,209.0],[497.4,222.2],[564.6,209.5],[581.6,206.6],[581.3,205.6],[578.3,210.8],[579.7,206.5]],0.68],"PI":["Piauí","no Piauí","Teresina","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/piaui",[465.4,162.7],"M378.2 494.2Q348.9 309.3 465.4 162.7",[[465.4,162.7],[480.0,130.1],[483.4,192.4],[479.8,151.0],[460.5,191.6],[470.9,148.8],[469.4,161.3],[464.7,155.0]],0.9],"RJ":["Rio de Janeiro","no Rio de Janeiro","Rio de Janeiro","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-de-janeiro",[454.9,433.6],"M378.2 494.2Q403.2 447.0 454.9 433.6",[[454.9,433.6],[461.7,432.1],[457.2,429.1],[454.2,430.0],[485.2,415.7],[456.1,430.6],[460.8,433.4],[456.2,431.5]],0.68],"RN":["Rio Grande do Norte","no Rio Grande do Norte","Natal","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-norte",[576.2,173.3],"M378.2 494.2Q406.6 290.2 576.2 173.3",[[576.2,173.3],[545.3,163.8],[576.2,175.0],[574.2,173.1],[573.3,175.2],[573.8,170.2],[575.6,171.5],[549.6,183.4]],0.68],"RS":["Rio Grande do Sul","no Rio Grande do Sul","Porto Alegre","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-grande-do-sul",[341.2,542.6],"M378.2 494.2Q349.1 510.3 341.2 542.6",[[341.2,542.6],[343.3,527.5],[341.0,539.8],[323.8,565.0],[302.0,537.9],[344.4,539.4],[342.9,537.1],[345.6,543.7]],0.9],"RO":["Rondônia","em Rondônia","Porto Velho","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rondonia",[147.4,224.3],"M378.2 494.2Q322.2 308.5 147.4 224.3",[[147.4,224.3],[185.0,244.1],[167.3,236.4],[207.2,269.0],[191.4,256.9],[184.8,263.5],[172.8,246.1],[144.0,257.0]],0.9],"RR":["Roraima","em Roraima","Boa Vista","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/roraima",[200.3,37.7],"M378.2 494.2Q389.7 226.8 200.3 37.7",[[200.3,37.7],[196.0,84.5],[170.5,38.4],[189.2,70.1],[198.5,21.8],[202.9,50.6],[181.5,47.0],[209.9,26.2]],0.9],"SC":["Santa Catarina","em Santa Catarina","Florianópolis","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/santa-catarina",[380.4,504.3],"M378.2 494.2Q381.5 498.8 380.4 504.3",[[373.9,484.0],[380.4,504.3],[371.7,493.8],[378.2,504.3],[376.8,495.0],[319.3,497.4],[378.1,507.3],[367.5,521.6]],0.9],"SP":["São Paulo","em São Paulo","São Paulo","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sao-paulo",[407.8,444.6],"M378.2 494.2Q382.1 462.9 407.8 444.6",[[407.8,444.6],[410.7,440.8],[402.0,433.0],[409.3,447.1],[410.9,445.8],[405.7,442.8],[396.0,441.8],[390.5,407.5]],0.9],"SE":["Sergipe","em Sergipe","Aracaju","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sergipe",[548.7,252.2],"M378.2 494.2Q410.2 335.7 548.7 252.2",[[548.7,252.2],[548.0,250.3],[543.9,247.5],[540.3,250.8],[546.9,251.7],[544.2,256.1],[535.3,253.0],[537.9,248.6]],0.68],"TO":["Tocantins","no Tocantins","Palmas","https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/tocantins",[385.6,240.5],"M378.2 494.2Q326.1 365.7 385.6 240.5",[[385.6,240.5],[379.2,196.6],[374.8,262.2],[380.6,245.4],[375.7,240.4],[380.1,207.9],[386.3,171.2],[381.6,217.8]],0.9]};
+var svg=document.getElementById('muf'),an=document.getElementById('muf-anim'),t=document.getElementById('muf-t'),p=document.getElementById('muf-p'),b=document.getElementById('muf-b'),s=document.getElementById('muf-s');
+var VEL=70;function criaVan(pai,pts,esc,ini){var NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.setAttribute('class','van');
+  g.innerHTML='<g class="c"><path d="M-13 -7a3 3 0 0 1 3-3H4v3h5.5L14 -1.500V6H-13z" fill="#23704A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -4.500h2.700L11.500 -.800H6z" fill="#fff"/><g transform="translate(-10.500 -8.500) scale(.52)" fill="#fff"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><circle cx="-6.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/><circle cx="7.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/></g><g class="selo" transform="translate(0 -21)"><circle r="9.500" fill="#fff" stroke="#23704A" stroke-width="2"/><g class="gira"><g transform="translate(-6.200 -6.200) scale(.52)" fill="#23704A"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></g></g>';pai.appendChild(g);
+  var c=g.firstChild,a=ini%pts.length,b=a,q=1,d=1,t=Math.random()*2200,v={g:g,esc:esc};
+  function poe(x,y){g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+v.esc+')');}
+  v.anda=function(dt){t-=dt;if(q>=1){if(t>0){poe(pts[a][0],pts[a][1]);return;}
+      if(pts.length<2)return;do{b=Math.floor(Math.random()*pts.length);}while(b===a);q=0;d=Math.max(1800,Math.hypot(pts[b][0]-pts[a][0],pts[b][1]-pts[a][1])*VEL);
+      g.classList.remove('para');c.setAttribute('transform',pts[b][0]<pts[a][0]?'scale(-1 1)':'');}
+    q=Math.min(1,q+dt/d);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;poe(pts[a][0]+(pts[b][0]-pts[a][0])*e,pts[a][1]+(pts[b][1]-pts[a][1])*e);
+    if(q>=1){a=b;t=1600+Math.random()*2200;g.classList.add('para');}};
+  poe(pts[a][0],pts[a][1]);g.classList.add('para');return v;}
+var cel=innerWidth<700?1.25:1,camada=document.createElementNS('http://www.w3.org/2000/svg','g');an.appendChild(camada);
+var vans=Object.keys(I).map(function(u,i){var v=criaVan(camada,I[u][6],I[u][7]*cel,i);v.base=I[u][7]*cel;v.uf=u;return v;});
+var NS='http://www.w3.org/2000/svg',atual='',toque=false,links=[].slice.call(svg.querySelectorAll('.uf'));
+function mostra(u){if(!I[u])return;atual=u;links.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-uf')===u);});
+  t.textContent=I[u][0];p.textContent='Entregamos, instalamos e calibramos '+I[u][1]+', na capital e no interior.';document.getElementById('muf-e').textContent='Equipe de manutenção rodando '+I[u][1];vans.forEach(function(v){v.esc=v.base*(v.uf===u?1.7:1);if(v.uf===u)v.g.parentNode.appendChild(v.g);v.anda(0);});b.textContent='Ver atendimento '+I[u][1];b.setAttribute('href',I[u][3]);b.setAttribute('data-local',I[u][3]);s.value=u;}
+links.forEach(function(a){var u=a.getAttribute('data-uf');
+  a.addEventListener('pointerdown',function(e){toque=e.pointerType!=='mouse';});
+  a.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')mostra(u);});
+  a.addEventListener('focus',function(){if(!toque)mostra(u);});
+  // no celular o primeiro toque escolhe (dá para corrigir o dedo) e o segundo abre a página
+  a.addEventListener('click',function(e){if(toque&&atual!==u){e.preventDefault();e.stopPropagation();mostra(u);}});});
+s.addEventListener('change',function(){mostra(s.value);});
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+function el(n,at,html){var x=document.createElementNS(NS,n);for(var k in at)x.setAttribute(k,at[k]);if(html)x.innerHTML=html;an.appendChild(x);return x;}
+var CX='<rect x="-9" y="-8" width="18" height="16" rx="3" fill="#2E3236"/><path d="M-9 -2H9M0 -8V-2" stroke="#fff" stroke-width="1.6"/>',OK='<circle r="11" fill="#fff" stroke="#23704A" stroke-width="2.4"/><path d="M-5 0l3.6 3.8L5 -4" fill="none" stroke="#23704A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',ordem=Object.keys(I).filter(function(u){return u!=='SC';}).sort(function(){return Math.random()-.5;}),prox=0,vivo=false,N=innerWidth<700?2:3,vs=[];
+for(var i=0;i<N;i++)vs.push({r:el('path',{'class':'rota'}),c:el('g',{'class':'caixa'},CX),k:el('g',{'class':'ok'},OK),t:-i*1100,f:0});
+function quadro(ag){if(!vivo)return;var dt=Math.min(50,ag-(quadro.u||ag));quadro.u=ag;vans.forEach(function(v){v.anda(dt);});
+  vs.forEach(function(v){v.t+=dt;if(v.t<0)return;
+    if(v.f===0){v.u=ordem[prox++%ordem.length];v.r.setAttribute('d',I[v.u][5]);v.L=v.r.getTotalLength();v.d=1500+v.L*6;v.r.classList.add('on');v.c.classList.add('on');v.f=1;v.t=0;}
+    if(v.f===1){var q=Math.min(1,v.t/v.d),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2,o=v.r.getPointAtLength(v.L*e);v.c.setAttribute('transform','translate('+o.x.toFixed(1)+' '+o.y.toFixed(1)+')');
+      if(q===1){v.k.setAttribute('transform','translate('+I[v.u][4].join(' ')+')');v.c.classList.remove('on');v.r.classList.remove('on');v.k.classList.add('on');v.f=2;v.t=0;}}
+    else if(v.f===2&&v.t>2200){v.k.classList.remove('on');v.f=0;v.t=-600;}});
+  requestAnimationFrame(quadro);}
+new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!vivo){vivo=true;quadro.u=0;requestAnimationFrame(quadro);}else if(!on)vivo=false;}).observe(svg);
+})();
+</script>
+<!-- mapa-uf:fim -->
+
+<!-- 8 · Quem já roda -->
+<section class="verde-esc">
+  <div class="wrap social">
+    <div class="big">
+      <div><b>600+</b><span>equipamentos em operação</span></div>
+      <div><b>100+</b><span>clínicas e hospitais</span></div>
+    </div>
+    <div>
+      <h2>Mais de 600 equipamentos em operação, todo dia.</h2>
+      <p>Mais de 100 clínicas e hospitais já atendem com aparelhos da InovaEquip.</p>
+      <div class="caso"><p>Uma das clínicas ocupacionais que atendemos tem mais de 30 equipamentos conosco e realiza até 50 exames por dia. Antes, um aparelho quebrado significava agenda parada. Hoje, qualquer problema é resolvido por quem conhece o aparelho.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 9 · Regra em dia -->
+<section id="regra">
+  <div class="wrap">
+    <h2>A responsabilidade pelo equipamento é da clínica. O cuidado pode ser nosso.</h2>
+    <div class="regra-lista">
+      <div><h3>ANVISA, RDC 509/2021</h3><p>A clínica responde pelos equipamentos que usa, mesmo terceirizados, e precisa ter rastreabilidade deles.</p></div>
+      <div><h3>NR-7 (espirometria)</h3><p>Segue o Consenso Brasileiro, que pede a verificação do espirômetro com seringa de calibração.</p></div>
+      <div class="nos"><h3>Na InovaEquip</h3><p>Equipamento certificado pela ANVISA, calibração documentada com certificado rastreável e histórico de cada aparelho.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 7 · Como funciona -->
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Da proposta ao primeiro exame, em 4 passos.</h2>
+    <ol class="passos">
+      <li><p><strong>Proposta.</strong> Você conta quais aparelhos precisa e quantos exames faz. A proposta é montada para a sua clínica.</p></li>
+      <li><p><strong>Contrato.</strong> Tudo escrito: o que está incluso, a calibração e a assistência.</p></li>
+      <li><p><strong>Entrega e instalação.</strong> Em até 15 dias úteis, para todo o Brasil. O software é instalado e sua equipe recebe treinamento.</p></li>
+      <li><p><strong>Cuidado contínuo.</strong> Calibração na clínica todo ano, assistência técnica e periféricos novos.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- 10 · Perguntas frequentes -->
+<section id="perguntas" class="enf">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Vocês atendem a minha cidade?</summary><p>Sim. Entregamos e calibramos em todo o Brasil.</p></details>
+      <details><summary>Em quanto tempo o equipamento chega?</summary><p>Em até 15 dias úteis depois da confirmação do contrato.</p></details>
+      <details><summary>Os laudos estão inclusos?</summary><p>Sim. O pacote de laudos é feito por uma empresa parceira especializada e já vem no contrato.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende de quais aparelhos e de quantos exames a sua clínica faz. Por isso a proposta é feita sob medida. <a href="#proposta">Peça a sua</a></p></details>
+      <details><summary>Quem calibra o equipamento?</summary><p>Nosso técnico, dentro da sua clínica, todo ano e sem custo, com certificado rastreável.</p></details>
+      <details><summary>E se o aparelho der problema?</summary><p>A assistência técnica está inclusa no aluguel. Você abre um chamado e a gente cuida.</p></details>
+      <details><summary>Vocês vendem os equipamentos?</summary><p>Trabalhamos com comodato: você usa o aparelho sem comprar e sem se preocupar com manutenção.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<!-- 11 · Fechamento + formulario -->
+<section class="fecha" id="proposta">
+  <div class="wrap fecha-grid">
+    <div>
+      <h2>Sua agenda não para.</h2>
+      <p class="lead">Conte quais aparelhos a sua clínica precisa. A proposta chega montada para o seu volume de exames.</p>
+      <div class="btns">
+        <a class="btn btn-pri" href="#form-nome">Peça sua proposta</a>
+        <a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato%20para%20a%20minha%20cl%C3%ADnica." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+          Falar no WhatsApp</a>
+      </div>
+    </div>
+    <form id="form-proposta" novalidate>
+      <h3>Peça sua proposta</h3>
+      <p class="nota">Ao enviar, abrimos o WhatsApp do nosso comercial com os seus dados já escritos. É só tocar em enviar.</p>
+      <div class="campo"><label for="form-nome">Nome</label><input id="form-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="form-clinica">Clínica</label><input id="form-clinica" name="clinica" autocomplete="organization" required></div>
+      <div class="campo"><label for="form-cidade">Cidade</label><input id="form-cidade" name="cidade" autocomplete="address-level2" required></div>
+      <div class="campo"><label for="form-whats">WhatsApp</label><input id="form-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+      <fieldset>
+        <legend>Aparelhos de interesse</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="aparelhos" value="ECG">ECG</label>
+          <label><input type="checkbox" name="aparelhos" value="Espirometria">Espirometria</label>
+          <label><input type="checkbox" name="aparelhos" value="Holter">Holter</label>
+          <label><input type="checkbox" name="aparelhos" value="MAPA">MAPA</label>
+          <label><input type="checkbox" name="aparelhos" value="EEG">EEG</label>
+        </div>
+      </fieldset>
+      <button class="btn btn-pri" type="submit">Peça sua proposta</button>
+      <p class="ok" id="form-ok" role="status" aria-live="polite">Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.</p>
+    </form>
+  </div>
+</section>
+
+</main><script>/* Monitor da primeira dobra: 5 exames em simulacao ilustrativa (canvas, sem biblioteca).
+   Troca sozinha a cada 6 s; clique numa aba mostra o exame e segura 10 s.
+   Para quando a aba do navegador esta escondida ou o monitor fora da tela.
+   prefers-reduced-motion: quadro parado de cada exame, troca so no clique. */
+(function(){
+  var cv=document.getElementById('tela-canvas'); if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d');
+  var abas=[].slice.call(document.querySelectorAll('.abas [role="tab"]'));
+  var painel=document.getElementById('tela-exame');
+  var elNome=document.getElementById('ex-nome'), elValor=document.getElementById('ex-valor');
+  var monitor=cv.closest('.monitor');
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var VERDE='#40B078', VERDE_CLARO='#9ED9BB', EIXO='rgba(230,235,239,.22)', EIXO_FORTE='rgba(230,235,239,.45)', TXT='#A3ABB3';
+  var FONTE=getComputedStyle(document.body).fontFamily;
+  var W=0,H=0,DPR=1,principal=true; // principal: desenhando no monitor (e não numa cena do topo)
+
+  /* ---------- utilidades ---------- */
+  function g(x,mu,s,a){var d=x-mu;return a*Math.exp(-(d*d)/(2*s*s));}
+  function rnd(seed){return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+  function fmt(n,c){return n.toFixed(c).replace('.',',');}
+  function txt(t,x,y,al,cor,tam,peso){ctx.fillStyle=cor||TXT;ctx.font=(peso||600)+' '+(tam||10)+'px '+FONTE;ctx.textAlign=al||'left';ctx.fillText(t,x,y);}
+  function linhaH(y,x0,x1,cor,trac){ctx.strokeStyle=cor;ctx.lineWidth=1;ctx.setLineDash(trac||[]);ctx.beginPath();ctx.moveTo(x0,Math.round(y)+.5);ctx.lineTo(x1,Math.round(y)+.5);ctx.stroke();ctx.setLineDash([]);}
+  function pequeno(){return W<330;}
+
+  /* ---------- ECG (modelo por gaussianas, tempo em s relativo ao pico R) ---------- */
+  var DER={
+    I:  [[-.17,.024,.10],[-.03,.009,-.05],[0,.011,.75],[.03,.010,-.12],[.28,.055,.22],[.33,.03,.05]],
+    II: [[-.17,.025,.15],[-.03,.009,-.12],[0,.011,1.25],[.03,.010,-.30],[.28,.055,.33],[.33,.03,.08]],
+    V1: [[-.185,.02,.07],[-.145,.02,-.05],[-.005,.010,.32],[.035,.014,-1.05],[.29,.055,-.12]]
+  };
+  function ecg(t,lead,rr){
+    var fase=((t%rr)+rr)%rr - rr*.42, v=0, k, j, p=DER[lead];
+    for(k=-1;k<=1;k++){var d=fase+k*rr; if(d<-.4||d>.6)continue; for(j=0;j<p.length;j++)v+=g(d,p[j][0],p[j][1],p[j][2]);}
+    return v+.012*Math.sin(t*2*Math.PI*.25);
+  }
+
+  function desenhaECG(t){
+    var leads=['I','II','V1'], rr=60/72, esq=pequeno()?20:24, larg=W-esq, vel=larg/2.6;
+    var T=t+8, cx=(T*vel)%larg, lacuna=12, linhaH_=H/3;
+    for(var L=0;L<3;L++){
+      var base=linhaH_*L+linhaH_*(L===2?.42:.66), esc=linhaH_*(L===2?.34:.46);
+      txt(leads[L],2,linhaH_*L+14,'left',TXT,10,700);
+      ctx.strokeStyle=VERDE;ctx.lineWidth=pequeno()?1.6:1.9;ctx.lineJoin='round';ctx.beginPath();
+      var desce=true;
+      for(var x=0;x<=larg;x+=1){
+        if(x>cx&&x<cx+lacuna){desce=true;continue;}
+        var ts=x<=cx?T-(cx-x)/vel:T-(cx-x+larg)/vel;
+        var y=base-ecg(ts,leads[L],rr)*esc;
+        if(desce){ctx.moveTo(esq+x,y);desce=false;}else ctx.lineTo(esq+x,y);
+      }
+      ctx.stroke();
+      // ponto de varredura
+      var yc=base-ecg(T,leads[L],rr)*esc; ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(esq+cx,yc,2.2,0,7);ctx.fill();
+    }
+  }
+
+  /* ---------- Espirometria: curva fluxo-volume ---------- */
+  var CVF=4.2, TAU=.6, PFE_REF=9.2;
+  function fluxoExp(v){return PFE_REF*(1-Math.exp(-v/.13))*Math.pow(Math.max(0,(CVF-v)/(CVF-.32)),1.05);}
+  function fluxoIns(v){return -5.6*Math.sin(Math.PI*v/CVF);}  // v = volume no eixo, de CVF ate 0
+  var PFE=(function(){var m=0;for(var v=0;v<CVF;v+=.005)m=Math.max(m,fluxoExp(v));return m;})();
+  var VEF1=CVF*(1-Math.exp(-1/TAU));
+
+  function desenhaEspiro(t){
+    var m={l:pequeno()?28:32,r:8,t:16,b:pequeno()?26:28}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+    var vMax=5, fMin=-7, fMax=10;
+    function X(v){return m.l+v/vMax*pw;} function Y(f){return m.t+(fMax-f)/(fMax-fMin)*ph;}
+    // eixos e grade
+    for(var f=-5;f<=10;f+=5){linhaH(Y(f),m.l,W-m.r,f===0?EIXO_FORTE:EIXO); txt(String(f),m.l-5,Y(f)+3.5,'right');}
+    for(var v=1;v<=5;v++){ctx.strokeStyle=EIXO;ctx.beginPath();ctx.moveTo(Math.round(X(v))+.5,m.t);ctx.lineTo(Math.round(X(v))+.5,m.t+ph);ctx.stroke(); txt(String(v),X(v),Y(0)+12,'center');}
+    ctx.strokeStyle=EIXO_FORTE;ctx.beginPath();ctx.moveTo(m.l+.5,m.t);ctx.lineTo(m.l+.5,m.t+ph);ctx.stroke();
+    txt('Fluxo (L/s)',m.l+4,m.t-5,'left',TXT,10,700);
+    txt('Volume (L)',W-m.r,H-4,'right',TXT,10,700);
+    // progresso: expiracao forcada em tempo comprimido, depois inspiracao
+    var a=Math.max(0,(t-.3)*1.6), vAt=CVF*(1-Math.exp(-a/TAU)), fimExp=a>=4.2;
+    ctx.strokeStyle=VERDE;ctx.lineWidth=2.2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(X(0),Y(0));
+    var vFim=fimExp?CVF:vAt;
+    for(v=0;v<=vFim;v+=.01)ctx.lineTo(X(v),Y(fluxoExp(v)));
+    if(fimExp)ctx.lineTo(X(CVF),Y(0));
+    ctx.stroke();
+    var pi=fimExp?Math.min(1,(t-.3-4.2/1.6)/1.3):0;
+    if(pi>0){
+      ctx.beginPath();ctx.moveTo(X(CVF),Y(0));
+      var vi;for(vi=CVF;vi>=CVF*(1-pi);vi-=.01)ctx.lineTo(X(vi),Y(fluxoIns(vi)));
+      ctx.stroke();
+    }
+    // ponta de desenho
+    var px,py; if(!fimExp){px=X(vAt);py=Y(fluxoExp(vAt));} else if(pi<1){px=X(CVF*(1-pi));py=Y(fluxoIns(CVF*(1-pi)));}
+    if(px!==undefined){ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(px,py,2.6,0,7);ctx.fill();}
+    // marca do VEF1 no traco e quadro de valores
+    if(a>=1){var fv=fluxoExp(VEF1);ctx.fillStyle=VERDE_CLARO;ctx.beginPath();ctx.arc(X(VEF1),Y(fv),3,0,7);ctx.fill(); txt('VEF1',X(VEF1)+5,Y(fv)-5,'left',VERDE_CLARO,9.5,700);}
+    var lin=[['CVF',fmt(CVF,1)+' L'],['VEF1',fmt(VEF1,1)+' L'],['VEF1/CVF',Math.round(VEF1/CVF*100)+'%'],['PFE',fmt(PFE,1)+' L/s']];
+    var bx=W-m.r-6, by=m.t+12, mostra=fimExp?4:(a>=1?2:0), ls=pequeno()?12:13.5;
+    var tf=pequeno()?9.5:10.5; ctx.font='700 '+tf+'px '+FONTE; var lv=0; lin.forEach(function(l){lv=Math.max(lv,ctx.measureText(l[1]).width);});
+    for(var i=0;i<mostra;i++){txt(lin[i][0],bx-lv-6,by+i*ls,'right',TXT,tf,600); txt(lin[i][1],bx,by+i*ls,'right','#E6EBEF',tf,700);}
+  }
+
+  /* ---------- Holter: tendencia da FC em 24 h + tira de ECG ---------- */
+  var HOLTER=(function(){
+    var k=[[0,60],[1,57],[3,55],[5,56],[6,60],[6.7,78],[7.5,86],[8.2,94],[9,80],[11,76],[12.5,86],[13.5,78],[15,76],[17,82],[18,97],[18.7,88],[20,76],[21.5,70],[22.5,64],[23.3,60],[24,59]];
+    var r=rnd(7), pts=[], soma=0, n=288, i, h, j, val;
+    for(i=0;i<=n;i++){h=i*24/n; for(j=0;j<k.length-1&&k[j+1][0]<h;j++); var a=k[j],b=k[Math.min(j+1,k.length-1)]; var u=b[0]===a[0]?0:(h-a[0])/(b[0]-a[0]); val=a[1]+(b[1]-a[1])*u; var dia=(h>6.5&&h<22)?1:.45; val+=(r()-.5)*7*dia; pts.push([h,val]); if(i<n)soma+=val;}
+    var desl=74-soma/n; for(i=0;i<pts.length;i++)pts[i][1]+=desl;
+    return pts;
+  })();
+  function desenhaHolter(t){
+    var m={l:pequeno()?26:30,r:8,t:8,b:16}, tira=H*.28, ph=H-tira-m.t-m.b-8, pw=W-m.l-m.r, yMin=40, yMax=120;
+    function X(h){return m.l+h/24*pw;} function Y(v){return m.t+(yMax-v)/(yMax-yMin)*ph;}
+    [60,80,100].forEach(function(v){linhaH(Y(v),m.l,W-m.r,EIXO);txt(String(v),m.l-5,Y(v)+3.5,'right');});
+    linhaH(m.t+ph,m.l,W-m.r,EIXO_FORTE);
+    for(var h=0;h<=24;h+=6)txt((h<10?'0':'')+h+'h',X(h),m.t+ph+12,h===0?'left':(h===24?'right':'center'));
+    txt('bpm',m.l+4,m.t+9,'left',TXT,9.5,700);
+    var p=Math.min(1,t/4.5), lim=24*p, ult=null;
+    ctx.strokeStyle=VERDE;ctx.lineWidth=1.6;ctx.lineJoin='round';ctx.beginPath();
+    for(var i=0;i<HOLTER.length&&HOLTER[i][0]<=lim;i++){var q=HOLTER[i];if(i===0)ctx.moveTo(X(q[0]),Y(q[1]));else ctx.lineTo(X(q[0]),Y(q[1]));ult=q;}
+    ctx.stroke();
+    if(ult&&p<1){ctx.fillStyle='#CFF0DE';ctx.beginPath();ctx.arc(X(ult[0]),Y(ult[1]),2.6,0,7);ctx.fill();}
+    // tira de ECG rolando (canal 1, 74 bpm)
+    var ty=H-tira, esc=tira*.5, base=ty+tira*.66, vel=(W-m.l)/2.2;
+    linhaH(ty-2,0,W,EIXO);
+    txt('ECG',2,ty+12,'left',TXT,9.5,700);
+    ctx.strokeStyle=VERDE;ctx.lineWidth=1.5;ctx.beginPath();
+    for(var x=0;x<=W-m.l;x++){var ts=t+5-(W-m.l-x)/vel, y=base-ecg(ts,'II',60/74)*esc; if(x===0)ctx.moveTo(m.l+x,y);else ctx.lineTo(m.l+x,y);}
+    ctx.stroke();
+  }
+
+  /* ---------- MAPA: pressao em 24 h, medida a cada 30 min ---------- */
+  var MAPA=(function(){
+    var r=rnd(11), out=[];
+    for(var i=0;i<48;i++){
+      var h=i/2, dorme=(h>=23||h<6), trans=(h>=6&&h<7.5)?(h-6)/1.5:((h>=22&&h<23)?1-(h-22):1);
+      var s=dorme?110:110+(125-110)*trans, d=dorme?66:66+(79-66)*trans;
+      s+=(r()-.5)*(dorme?8:12); d+=(r()-.5)*(dorme?6:8);
+      out.push([h,Math.round(s),Math.round(d)]);
+    }
+    out[0][1]=112;out[0][2]=67;
+    return out;
+  })();
+  var MAPA_RES=(function(){var sd=0,dd=0,nd=0,sn=0,dn=0,nn=0;MAPA.forEach(function(p){var dorme=(p[0]>=23||p[0]<6);if(dorme){sn+=p[1];dn+=p[2];nn++;}else{sd+=p[1];dd+=p[2];nd++;}});
+    var r={sd:Math.round(sd/nd),dd:Math.round(dd/nd),sn:Math.round(sn/nn),dn:Math.round(dn/nn)};r.desc=Math.round((1-r.sn/r.sd)*100);return r;})();
+  function desenhaMAPA(t){
+    var m={l:pequeno()?28:32,r:8,t:22,b:16}, pw=W-m.l-m.r, ph=H-m.t-m.b, yMin=50, yMax=150;
+    function X(h){return m.l+h/24*pw;} function Y(v){return m.t+(yMax-v)/(yMax-yMin)*ph;}
+    // faixa do sono
+    ctx.fillStyle='rgba(230,235,239,.06)';ctx.fillRect(X(0),m.t,X(6)-X(0),ph);ctx.fillRect(X(23),m.t,X(24)-X(23),ph);
+    txt('sono',X(3),m.t+ph-5,'center',TXT,9.5,700);
+    [60,80,100,120,140].forEach(function(v){linhaH(Y(v),m.l,W-m.r,EIXO);txt(String(v),m.l-5,Y(v)+3.5,'right');});
+    linhaH(m.t+ph,m.l,W-m.r,EIXO_FORTE);
+    for(var h=0;h<=24;h+=6)txt((h<10?'0':'')+h+'h',X(h),m.t+ph+12,h===0?'left':(h===24?'right':'center'));
+    txt('mmHg',m.l+4,m.t-8,'left',TXT,9.5,700);
+    var n=Math.min(48,Math.floor(t/.1)+1);
+    [[1,VERDE,true],[2,VERDE_CLARO,false]].forEach(function(c){
+      ctx.strokeStyle=c[1];ctx.lineWidth=1.4;ctx.beginPath();
+      for(var i=0;i<n;i++){var p=MAPA[i];if(i===0)ctx.moveTo(X(p[0]),Y(p[c[0]]));else ctx.lineTo(X(p[0]),Y(p[c[0]]));}
+      ctx.stroke();
+      for(var j=0;j<n;j++){var q=MAPA[j];ctx.beginPath();ctx.arc(X(q[0]),Y(q[c[0]]),pequeno()?1.7:2.1,0,7);if(c[2]){ctx.fillStyle=c[1];ctx.fill();}else{ctx.fillStyle='#1F2326';ctx.fill();ctx.strokeStyle=c[1];ctx.lineWidth=1.2;ctx.stroke();}}
+    });
+    var at=MAPA[n-1], hh=Math.floor(at[0]), mm=at[0]%1?'30':'00';
+    if(principal)elValor.textContent=(reduz||t<.1?'122/78':at[1]+'/'+at[2])+' mmHg';
+    if(!reduz&&n<48){txt((hh<10?'0':'')+hh+':'+mm,X(at[0]),Y(at[1])-8,'center','#E6EBEF',9.5,700);}
+    if(n>=48||reduz){txt('vigília '+MAPA_RES.sd+'/'+MAPA_RES.dd+' · sono '+MAPA_RES.sn+'/'+MAPA_RES.dn+' · queda '+MAPA_RES.desc+'%',W-m.r,m.t-8,'right','#E6EBEF',pequeno()?8.5:9.5,700);}
+  }
+
+  /* ---------- EEG: 8 canais, montagem bipolar 10-20 ---------- */
+  var CANAIS=['Fp1-F3','F3-C3','C3-P3','P3-O1','Fp2-F4','F4-C4','C4-P4','P4-O2'];
+  var EEG=(function(){
+    var r=rnd(23), perfil=[[.12,.14,.08,.18],[.10,.10,.18,.10],[.08,.08,.35,.08],[.09,.08,.56,.08],[.12,.14,.08,.18],[.10,.10,.18,.10],[.08,.08,.35,.08],[.09,.08,.52,.08]];
+    // perfil: [beta, teta, alfa, lento]
+    return perfil.map(function(pf){
+      var c=[],i;
+      for(i=0;i<4;i++)c.push([14+r()*14,pf[0]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<2;i++)c.push([4.5+r()*2.5,pf[1]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<4;i++)c.push([8.8+r()*2.2,pf[2]*(.35+r()*.4),r()*6.28]);
+      for(i=0;i<2;i++)c.push([.8+r()*1.6,pf[3]*(.6+r()*.6),r()*6.28]);
+      for(i=0;i<5;i++)c.push([22+r()*22,.05,r()*6.28]);
+      return {c:c,env:[.25+r()*.35,r()*6.28]};
+    });
+  })();
+  function eeg(t,ch){var o=EEG[ch],v=0,c=o.c,amb=.62+.38*Math.sin(2*Math.PI*o.env[0]*t+o.env[1]);
+    for(var i=0;i<c.length;i++){var a=c[i][1]; if(c[i][0]>8.5&&c[i][0]<11.5)a*=amb; v+=a*Math.sin(2*Math.PI*c[i][0]*t+c[i][2]);}
+    return v;}
+  function desenhaEEG(t){
+    var esq=pequeno()?42:48, larg=W-esq, vel=larg/2.6, linha=H/8, T=t+4;
+    for(var ch=0;ch<8;ch++){
+      var base=linha*ch+linha*.5, esc=linha*.42;
+      if(ch===4)linhaH(linha*4,0,W,EIXO);
+      txt(CANAIS[ch],0,base+3.5,'left',TXT,pequeno()?8.5:9.5,700);
+      ctx.strokeStyle=VERDE;ctx.lineWidth=1.2;ctx.lineJoin='round';ctx.beginPath();
+      for(var x=0;x<=larg;x++){var ts=T-(larg-x)/vel, y=base-Math.max(-1.15,Math.min(1.15,eeg(ts,ch)))*esc; if(x===0)ctx.moveTo(esq+x,y);else ctx.lineTo(esq+x,y);}
+      ctx.stroke();
+    }
+    // escala de tempo: 1 s
+    var sx=W-vel-2, sy=H-2; ctx.strokeStyle=EIXO_FORTE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,sy-3);ctx.lineTo(sx,sy);ctx.lineTo(sx+vel,sy);ctx.lineTo(sx+vel,sy-3);ctx.stroke(); txt('1 s',sx+vel/2,sy-4,'center',TXT,9,700);
+  }
+
+  /* ---------- exames ---------- */
+  var EX=[
+    {nome:'ECG · ritmo sinusal',valor:'FC 72 bpm',rot:'ECG com 3 derivações (I, II e V1) em ritmo sinusal, 72 bpm',f:desenhaECG},
+    {nome:'Espirometria · fluxo-volume',valor:'VEF1/CVF 81%',rot:'Espirometria, curva fluxo-volume com CVF 4,2 L e VEF1 3,4 L',f:desenhaEspiro},
+    {nome:'Holter · 24 h',valor:'FC média 74 bpm',rot:'Holter de 24 horas, tendência da frequência cardíaca com média de 74 bpm',f:desenhaHolter},
+    {nome:'MAPA · 24 h',valor:'122/78 mmHg',rot:'MAPA de 24 horas, pressão arterial medida a cada 30 minutos, com queda noturna normal',f:desenhaMAPA},
+    {nome:'EEG · 8 canais · 10-20',valor:'alfa 10 Hz',rot:'EEG de 8 canais na montagem bipolar 10-20, ritmo alfa posterior',f:desenhaEEG}
+  ];
+  var atual=0, relogio=0, inicio=0, dur=6, ultimo=null, raf=0, visivel=true, naTela=true;
+
+  function mede(){
+    var r=cv.getBoundingClientRect(); DPR=Math.min(2,window.devicePixelRatio||1);
+    W=r.width; H=r.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  }
+  function desenha(){
+    if(!W)return;
+    ctx.setTransform(DPR,0,0,DPR,0,0); ctx.clearRect(0,0,W,H);
+    var t=reduz?30:relogio-inicio;
+    EX[atual].f(t);
+    var p=reduz?100:Math.min(100,(relogio-inicio)/dur*100);
+    abas[atual].style.setProperty('--p',p.toFixed(1)+'%');
+  }
+  function mostra(i,manual){
+    abas[atual].style.removeProperty('--p');
+    atual=i; inicio=relogio; dur=manual?10:6;
+    abas.forEach(function(b,k){var on=k===i;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
+    painel.setAttribute('aria-labelledby',abas[i].id);
+    elNome.textContent=EX[i].nome; elValor.textContent=EX[i].valor; cv.setAttribute('aria-label',EX[i].rot+', simulação ilustrativa');
+    desenha();
+  }
+  function quadro(ts){
+    raf=0; if(!visivel||!naTela){ultimo=null;return;}
+    if(ultimo!==null)relogio+=Math.min(.1,(ts-ultimo)/1000);
+    ultimo=ts;
+    if(relogio-inicio>=dur)mostra((atual+1)%EX.length,false);
+    desenha();
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!reduz&&!raf&&visivel&&naTela)raf=requestAnimationFrame(quadro);}
+
+  abas.forEach(function(b,i){
+    b.addEventListener('click',function(){mostra(i,true);liga();});
+    b.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d)return;
+      e.preventDefault(); var n=(atual+d+EX.length)%EX.length; mostra(n,true); abas[n].focus(); liga();
+    });
+  });
+  document.addEventListener('visibilitychange',function(){visivel=!document.hidden; if(visivel)liga();});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){naTela=es[0].isIntersecting; if(naTela)liga();}).observe(monitor);}
+  if('ResizeObserver' in window){new ResizeObserver(function(){mede();desenha();}).observe(cv);} else window.addEventListener('resize',function(){mede();desenha();});
+  mede(); mostra(0,false); liga();
+  // reaproveitado pelas cenas do topo (cenas-topo.js): desenha o exame i num outro canvas 2D
+  window.InovaExames={total:EX.length,reduz:reduz,pinta:function(c2,w,h,i,t){
+    var sc=ctx,sw=W,sh=H; ctx=c2;W=w;H=h;principal=false;
+    try{EX[i].f(t);}finally{ctx=sc;W=sw;H=sh;principal=true;}
+  }};
+  window._monitorExames={mostra:function(i){mostra(i,true);},estado:function(){return {atual:atual,relogio:relogio,raf:!!raf};}};
+})();
+</script><script>/* Cenas do topo: 5 fotos (pessoa fazendo cada exame + computador), em crossfade lento (3 s cada).
+   Na tela do computador de cada foto, um <canvas> desenha o gráfico do exame correspondente,
+   com os mesmos desenhos do monitor (monitor-exames.js: window.InovaExames).
+   Posição da tela na foto: variáveis CSS do slide, em % da foto (--tx, --ty, --tw, --th; --tt opcional para inclinar).
+   Enquanto não houver foto (data-src vazio), fica o bloco provisório e nada anima.
+   prefers-reduced-motion: primeira cena parada, sem troca. Pausa com a aba escondida ou o bloco fora da tela. */
+(function(){
+  var box=document.querySelector('.cenas'); if(!box)return;
+  var slides=[].slice.call(box.querySelectorAll('.cena'));
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR=3, prontos=[], atual=-1, anterior=-1, inicio=0, relogio=0, ultimo=null, raf=0, visivel=true, naTela=true, DPR=1;
+  var FUNDO='#1F2326', GRADE='rgba(64,176,120,.08)';
+
+  function pinta(sl,t){
+    var cv=sl.querySelector('canvas'), ex=window.InovaExames; if(!cv||!ex)return;
+    var w=cv.offsetWidth, h=cv.offsetHeight; if(!w||!h)return;
+    var pw=Math.round(w*DPR), ph=Math.round(h*DPR); if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}
+    var c=cv.getContext('2d');
+    /* tela pequena na foto: desenha num tamanho virtual mínimo e reduz, para os textos não encavalarem */
+    var k=Math.max(1,300/w); c.setTransform(DPR/k,0,0,DPR/k,0,0); w*=k; h*=k;
+    c.fillStyle=FUNDO; c.fillRect(0,0,w,h);
+    c.strokeStyle=GRADE; c.lineWidth=1; c.beginPath();
+    for(var x=10;x<w;x+=20){c.moveTo(Math.round(x)+.5,0);c.lineTo(Math.round(x)+.5,h);}
+    for(var y=10;y<h;y+=20){c.moveTo(0,Math.round(y)+.5);c.lineTo(w,Math.round(y)+.5);}
+    c.stroke();
+    var m=Math.max(4,w*.03); c.save(); c.translate(m,m);
+    ex.pinta(c,w-2*m,h-2*m,+sl.getAttribute('data-ex'),t);
+    c.restore();
+  }
+  /* data-quad no slide: os 4 cantos da tela na foto, em % (sup. esq., sup. dir., inf. dir., inf. esq.).
+     O canvas é deformado em perspectiva (matrix3d) para casar com a tela, mesmo inclinada. */
+  function homografia(w,h,q){
+    var x0=q[0][0],y0=q[0][1],x1=q[1][0],y1=q[1][1],x2=q[2][0],y2=q[2][1],x3=q[3][0],y3=q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
+    var g=(sx*dy2-dx2*sy)/den, hh=(dx1*sy-sx*dy1)/den;
+    var a=x1-x0+g*x1, b=x3-x0+hh*x3, d=y1-y0+g*y1, e=y3-y0+hh*y3;
+    a/=w; d/=w; g/=w; b/=h; e/=h; hh/=h;
+    return 'matrix3d('+[a,d,0,g, b,e,0,hh, 0,0,1,0, x0,y0,0,1].join(',')+')';
+  }
+  function encaixa(){
+    slides.forEach(function(sl){
+      var qs=sl.getAttribute('data-quad'), cv=sl.querySelector('canvas'); if(!qs||!cv)return;
+      var W=sl.offsetWidth, H=sl.offsetHeight; if(!W||!H)return;
+      var q=qs.trim().split(/\s+/).map(function(p){var v=p.split(',');return [parseFloat(v[0])/100*W,parseFloat(v[1])/100*H];});
+      var w=Math.round((Math.hypot(q[1][0]-q[0][0],q[1][1]-q[0][1])+Math.hypot(q[2][0]-q[3][0],q[2][1]-q[3][1]))/2);
+      var h=Math.round((Math.hypot(q[3][0]-q[0][0],q[3][1]-q[0][1])+Math.hypot(q[2][0]-q[1][0],q[2][1]-q[1][1]))/2);
+      var s=cv.style; s.left='0'; s.top='0'; s.width=w+'px'; s.height=h+'px'; s.transformOrigin='0 0'; s.borderRadius='2px';
+      s.transform=homografia(w,h,q);
+    });
+  }
+  function mostra(k){
+    anterior=atual; atual=k; inicio=relogio;
+    slides.forEach(function(sl,i){sl.classList.toggle('ativa',i===prontos[k]);sl.setAttribute('aria-hidden',i===prontos[k]?'false':'true');});
+  }
+  function quadro(ts){
+    raf=0; if(!visivel||!naTela){ultimo=null;return;}
+    if(ultimo!==null)relogio+=Math.min(.1,(ts-ultimo)/1000); ultimo=ts;
+    if(prontos.length>1&&relogio-inicio>=DUR)mostra((atual+1)%prontos.length);
+    pinta(slides[prontos[atual]],relogio-inicio);
+    if(anterior>=0&&relogio-inicio<1.6)pinta(slides[prontos[anterior]],relogio-inicio+DUR); // a que está saindo continua viva no crossfade
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!reduz&&!raf&&visivel&&naTela&&prontos.length)raf=requestAnimationFrame(quadro);}
+  function pronta(i){
+    if(prontos.indexOf(i)>=0)return;
+    prontos.push(i); prontos.sort(function(a,b){return a-b;});
+    slides[i].classList.add('tem-foto'); box.classList.add('tem-foto');
+    if(atual<0){mostra(0);} else {atual=prontos.indexOf(slides.indexOf(box.querySelector('.cena.ativa')));}
+    encaixa(); if(reduz)pinta(slides[prontos[atual]],30); else liga();
+  }
+  function carrega(){
+    DPR=Math.min(2,window.devicePixelRatio||1);
+    slides.forEach(function(sl,i){
+      var img=sl.querySelector('img'), src=img&&img.getAttribute('data-src');
+      if(!src)return;
+      img.addEventListener('load',function(){pronta(i);},{once:true});
+      img.src=src; if(img.complete&&img.naturalWidth)pronta(i);
+    });
+  }
+  document.addEventListener('visibilitychange',function(){visivel=!document.hidden;liga();});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){naTela=es[0].isIntersecting;liga();}).observe(box);
+  window.addEventListener('resize',function(){encaixa();if(reduz&&atual>=0)pinta(slides[prontos[atual]],30);});
+  carrega();
+  window._cenasTopo={carrega:carrega,estado:function(){return {prontos:prontos.slice(),atual:atual,raf:!!raf};}};
+})();
+</script><script>/* Secao 3: cinco telas de exame (simulacao ilustrativa), com cara de software de equipamento.
+   Cada tela alterna defeitos de aparelho desatualizado; o alarme aparece numa faixa de aviso.
+   Embaixo, a fila de pacientes conta ate 150. Pausa fora da tela e com a aba escondida.
+   Movimento reduzido: quadro parado no pior defeito. */
+(function(){
+  var reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* mesmas cores e fonte do monitor da primeira dobra (monitor-exames.js) */
+  var COR={traco:'#40B078',ponta:'#CFF0DE',ref:'rgba(230,235,239,.45)',eixo:'rgba(230,235,239,.22)',texto:'#A3ABB3',claro:'#E6EBEF',buraco:'rgba(214,150,60,.18)',falha:'rgba(222,160,80,.75)'};
+  var FONTE=getComputedStyle(document.body).fontFamily;
+  var DUR=4.6;
+  function h(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  function g(x,mu,s,a){var d=x-mu;return a*Math.exp(-(d*d)/(2*s*s));}
+  function ecg(t){var rr=.84,p=((t%rr)+rr)%rr;return g(p,.12,.022,.12)+g(p,.205,.007,-.12)+g(p,.22,.009,1)+g(p,.238,.008,-.26)+g(p,.42,.04,.28);}
+
+  /* grade de papel: linha fina a cada 1 mm, grossa a cada 5 mm */
+  function papel(){} // grade verde vem do CSS da tela, igual ao monitor de cima
+  function eixos(c,m,W,H,k){c.strokeStyle=COR.ref;c.lineWidth=1;c.lineWidth=k;c.beginPath();c.moveTo(m.l,m.t);c.lineTo(m.l,H-m.b);c.lineTo(W-m.r,H-m.b);c.stroke();}
+  function linha(c,W,f,cor,lw,tr){c.strokeStyle=cor;c.lineWidth=lw;c.lineJoin='round';c.setLineDash(tr||[]);c.beginPath();var ini=true;for(var x=0;x<=W;x++){var y=f(x);if(y===null){ini=true;continue;}if(ini){c.moveTo(x,y);ini=false;}else c.lineTo(x,y);}c.stroke();c.setLineDash([]);}
+  function txt(c,s,x,y,px,cor,al,peso,mono){c.fillStyle=cor||COR.texto;c.font=(peso||'600')+' '+px+'px '+(mono?'ui-monospace,Menlo,Consolas,monospace':FONTE);c.textAlign=al||'left';c.textBaseline='middle';c.fillText(s,x,y);}
+  function horas(c,X,y,k){['0h','6h','12h','18h','24h'].forEach(function(s,i){txt(c,s,X(i*6),y,9*k,COR.texto,i===0?'left':i===4?'right':'center');});}
+
+  var EXAMES={
+    ecg:{pior:2,defeitos:[
+      {rot:'INTERFERÊNCIA DA REDE 60 Hz',par:'25 mm/s · sem filtro',lei:[['FC','72','bpm'],['PR','---',''],['QRS','---','']],f:function(ts,x,L){return ecg(ts+L*.03)*(L?1.1:.8)+.16*Math.sin(x*2.2);}},
+      {rot:'ELETRODO OXIDADO · LINHA DE BASE INSTÁVEL',par:'25 mm/s · 10 mm/mV',lei:[['FC','7?','bpm'],['Ruído','alto',''],['Contato','ruim','']],f:function(ts,x,L){return ecg(ts)*(L?1.1:.8)+(h(Math.floor(ts*90)+L*999)-.5)*.42+.55*Math.sin(2*Math.PI*.35*ts+L)+.25*Math.sin(2*Math.PI*.9*ts);}},
+      {rot:'DERIVAÇÃO SOLTA · II',par:'25 mm/s · 10 mm/mV',lei:[['FC','72','bpm'],['II','sem sinal',''],['Laudo','bloqueado','']],f:function(ts,x,L){return L?(h(Math.floor(ts*200))-.5)*.03:ecg(ts)*.8;}},
+      {rot:'CALIBRAÇÃO VENCIDA · PULSO DE 1 mV FORA DA ALTURA',par:'25 mm/s · 10 mm/mV',cal:true,lei:[['FC','72','bpm'],['Cal.','0,6 mV',''],['Validade','vencida','']],f:function(ts,x,L){return ecg(ts)*(L?1.1:.8)*.6;}}],
+      desenha:function(c,W,H,t,d,k){
+        var mm=Math.max(4,W/60);papel(c,W,H,mm);
+        var esc=mm*10*.9,bases=[H*.38,H*.82],janela=2.6,x0=d.cal?Math.round(mm*9):Math.round(mm*3);
+        for(var L=0;L<2;L++){
+          var b=bases[L];
+          linha(c,W,function(x){if(x<x0)return null;var ts=t-(W-x)/W*janela;return Math.max(2,Math.min(H-2,b-d.f(ts,x,L)*esc*.9));},COR.traco,k*1.8);
+          txt(c,L?'II':'I',4*k,b-esc*.95,10*k,COR.claro,'left','600');
+          if(d.cal){var px=mm*2.5,pw=mm*4;
+            c.strokeStyle=COR.ref;c.lineWidth=k;c.setLineDash([3*k,3*k]);c.strokeRect(px,b-esc,pw,esc);c.setLineDash([]);
+            c.strokeStyle=COR.traco;c.lineWidth=k*1.6;c.beginPath();c.moveTo(px,b);c.lineTo(px,b-esc*.6);c.lineTo(px+pw,b-esc*.6);c.lineTo(px+pw,b);c.stroke();}
+        }
+        if(d.cal)txt(c,'1 mV',mm*2.5,bases[0]-mm*10*.9-7*k,9*k,COR.texto);
+      }},
+    espiro:{pior:2,defeitos:[
+      {rot:'TURBINA SUJA · CURVA FORA DO PADRÃO',par:'fluxo × volume',lei:[['CVF','3,12','L'],['VEF1','2,41','L'],['PFE','5,8','L/s']]},
+      {rot:'ESFORÇO INVÁLIDO · SOPRO DUPLO',par:'fluxo × volume',lei:[['PFE 1º','7,8','L/s'],['PFE 2º','6,1','L/s'],['Manobra','repetir','']]},
+      {rot:'VERIFICAÇÃO 3 L REPROVADA',par:'seringa 3 L',lei:[['Seringa','3,00','L'],['Medido','3,24','L'],['Erro','+8,0','%']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},p=Math.min(1,tl/2),iw=W-m.l-m.r,ih=H-m.t-m.b;
+        var mm=Math.max(4,iw/40);papel(c,W-m.r,H-m.b,mm,m.l,m.t);eixos(c,m,W,H,k);
+        if(d.rot.indexOf('ESFORÇO')===0){
+          // quem sopra duas vezes: o fluxo cai e sobe de novo antes do fim (duplo pico)
+          var fp=function(v){return v<.35?9*Math.pow(v/.35,.7):9*Math.pow(Math.max(0,1-(v-.35)/3.85),1.25);};
+          var f2=function(v){var a=v<.35?7.8*Math.pow(v/.35,.7):7.8*Math.exp(-(v-.35)*1.4);return a+g(v,2.05,.34,5.45);};
+          var Yd=function(f){return H-m.b-f/10*ih;},Vd=function(x){return (x-m.l)/iw*5;};
+          linha(c,W,function(x){var v=Vd(x);if(v<0||v>4.2)return null;return Yd(fp(v));},COR.ref,k*1.2,[4*k,3*k]);
+          linha(c,W,function(x){var v=Vd(x);if(v<0||v>4*p)return null;return Yd(Math.max(0,f2(v)));},COR.traco,k*1.6);
+          [0,5,10].forEach(function(f){txt(c,String(f),m.l-5*k,Yd(f),9*k,COR.texto,'right');});
+          [0,1,2,3,4,5].forEach(function(v){txt(c,String(v),m.l+v/5*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'L/s',m.l+4*k,m.t+6*k,9*k,COR.texto);txt(c,'L',W-m.r,H-m.b-8*k,9*k,COR.texto,'right');
+          txt(c,'- - previsto',W-m.r-2*k,m.t+8*k,9*k,COR.ref,'right');
+          if(p>.15)txt(c,'1º',m.l+.35/5*iw,Yd(7.8)-9*k,10*k,COR.claro,'center','700');
+          if(p>.55)txt(c,'2º',m.l+2.05/5*iw,Yd(f2(2.05))-9*k,10*k,COR.claro,'center','700');
+        }else if(d.rot.indexOf('TURBINA')===0){
+          var fv=function(v){return v<.35?9*Math.pow(v/.35,.7):9*Math.pow(Math.max(0,1-(v-.35)/3.85),1.25);};
+          var Y=function(f){return H-m.b-f/10*ih;},V=function(x){return (x-m.l)/iw*5;};
+          linha(c,W,function(x){var v=V(x);if(v<0||v>4.2)return null;return Y(fv(v));},COR.ref,k*1.2,[4*k,3*k]);
+          linha(c,W,function(x){var v=V(x);if(v<0||v>4*p)return null;var f=Math.min(fv(v)*.94,5.8)+(h(Math.floor(v*28))-.5)*1.3*(v>.05?1:0);return Y(Math.max(0,f));},COR.traco,k*1.6);
+          [0,5,10].forEach(function(f){txt(c,String(f),m.l-5*k,Y(f),9*k,COR.texto,'right');});
+          [0,1,2,3,4,5].forEach(function(v){txt(c,String(v),m.l+v/5*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'L/s',m.l+4*k,m.t+6*k,9*k,COR.texto);txt(c,'L',W-m.r,H-m.b-8*k,9*k,COR.texto,'right');
+          txt(c,'- - previsto',W-m.r-2*k,m.t+8*k,9*k,COR.ref,'right');
+        }else{
+          var Y2=function(v){return H-m.b-v/4*ih;},S=function(x){return (x-m.l)/iw*3;};
+          var y3=Y2(3);c.strokeStyle=COR.ref;c.lineWidth=k*1.2;c.setLineDash([4*k,3*k]);c.beginPath();c.moveTo(m.l,y3);c.lineTo(W-m.r,y3);c.stroke();c.setLineDash([]);
+          linha(c,W,function(x){var s=S(x);if(s<0||s>3*p)return null;return Y2(3.24*(1-Math.exp(-s*2.4)));},COR.traco,k*1.6);
+          [0,1,2,3,4].forEach(function(v){txt(c,String(v),m.l-5*k,Y2(v),9*k,COR.texto,'right');});
+          [0,1,2,3].forEach(function(s){txt(c,s+'s',m.l+s/3*iw,H-m.b+9*k,9*k,COR.texto,'center');});
+          txt(c,'3,00 L',W-m.r-2*k,y3+9*k,9*k,COR.ref,'right');
+          if(p>.8)txt(c,'3,24 L',W-m.r-2*k,Y2(3.24)-9*k,11*k,COR.claro,'right','700',true);
+        }
+      }},
+    holter:{pior:0,defeitos:[
+      {rot:'SEM SINAL · 6 h 20 min SEM REGISTRO',par:'FC · 24 h',lei:[['Gravado','17h40','/ 24h'],['FC méd.','74','bpm'],['Perda','26','%']]},
+      {rot:'BATERIA FRACA · GRAVAÇÃO INTERROMPIDA',par:'FC · 24 h',lei:[['Gravado','9h30','/ 24h'],['Bateria','3','%'],['Exame','repetir','']]},
+      {rot:'ARTEFATO DE MOVIMENTO',par:'tira · 25 mm/s',lei:[['FC','---','bpm'],['Ruído','alto',''],['Análise','inválida','']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        if(d.rot.indexOf('ARTEFATO')===0){
+          var mm=Math.max(4,W/60);papel(c,W,H,mm);var esc=mm*9,b=H*.6;
+          linha(c,W,function(x){var ts=t-(W-x)/W*2.6,fase=((ts%2.2)+2.2)%2.2,burst=fase>.5&&fase<1.4?1:0;return Math.max(2,Math.min(H-2,b-(ecg(ts)+burst*((h(Math.floor(ts*45))-.5)*2.2+.9*Math.sin(ts*7)))*esc));},COR.traco,k*1.5);
+          txt(c,'CM5',4*k,b-esc*1.1,10*k,COR.claro,'left','600');return;
+        }
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},iw=W-m.l-m.r,ih=H-m.t-m.b;
+        papel(c,W-m.r,H-m.b,Math.max(4,iw/48),m.l,m.t);eixos(c,m,W,H,k);
+        var X=function(hr){return m.l+hr/24*iw;},Y=function(b){return H-m.b-(b-40)/100*ih;},hrv=function(hh){return 74+16*Math.sin((hh-15)/24*2*Math.PI)+(h(Math.floor(hh*20))-.5)*10;};
+        var bur=d.rot.indexOf('SEM SINAL')===0?[[2.5,6.5],[13,15.3]]:[],fim=d.rot.indexOf('BATERIA')===0?9.5:24,ate=Math.min(fim,24*Math.min(1,tl/2.4));
+        c.fillStyle=COR.buraco;bur.forEach(function(r){c.fillRect(X(r[0]),m.t,X(r[1])-X(r[0]),ih);});
+        linha(c,W,function(x){var hh=(x-m.l)/iw*24;if(hh<0||hh>ate)return null;for(var i=0;i<bur.length;i++)if(hh>=bur[i][0]&&hh<bur[i][1])return null;return Y(hrv(hh));},COR.traco,k*1.4);
+        [60,100,140].forEach(function(v){txt(c,String(v),m.l-5*k,Y(v),9*k,COR.texto,'right');});
+        txt(c,'bpm',m.l+4*k,m.t+6*k,9*k,COR.texto);horas(c,X,H-m.b+9*k,k);
+        if(fim<24&&tl>1.2){c.strokeStyle=COR.ref;c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(X(9.5),m.t);c.lineTo(X(9.5),H-m.b);c.stroke();c.setLineDash([]);txt(c,'fim 9h30',X(9.5)+4*k,m.t+8*k,9*k,COR.claro,'left','600');}
+      }},
+    mapa:{pior:1,defeitos:[
+      {rot:'BRAÇADEIRA VAZANDO · LEITURAS PERDIDAS',par:'PA · 24 h',lei:[['Válidas','14','/ 24'],['PA méd.','124/79','mmHg'],['Falhas','10','']]},
+      {rot:'ERRO DE LEITURA',par:'última medida',lei:[['PA','---/---','mmHg'],['Código','E04',''],['Hora','14:32','']]}],
+      desenha:function(c,W,H,t,d,k,tl){
+        if(d.rot.indexOf('ERRO')===0){
+          papel(c,W,H,Math.max(4,W/48));
+          c.fillStyle='#171A1D';c.fillRect(W*.1,H*.12,W*.8,H*.76);c.strokeStyle=COR.eixo;c.lineWidth=k;c.strokeRect(W*.1,H*.12,W*.8,H*.76);
+          txt(c,'SIS',W*.16,H*.26,9*k,COR.texto);txt(c,'DIA',W*.16,H*.56,9*k,COR.texto);
+          txt(c,'---',W*.84,H*.32,Math.round(H*.2),COR.claro,'right','700',true);
+          txt(c,'---',W*.84,H*.6,Math.round(H*.14),COR.texto,'right','700',true);
+          txt(c,'E04 · reinflando',W*.16,H*.8,9*k,COR.texto);return;
+        }
+        var m={l:30*k,r:10*k,t:12*k,b:22*k},iw=W-m.l-m.r,ih=H-m.t-m.b;
+        papel(c,W-m.r,H-m.b,Math.max(4,iw/48),m.l,m.t);eixos(c,m,W,H,k);
+        var X=function(hr){return m.l+hr/24*iw;},Y=function(p){return H-m.b-(p-40)/140*ih;};
+        c.fillStyle='rgba(64,176,120,.10)';c.fillRect(m.l,Y(135),iw,Y(110)-Y(135));c.fillRect(m.l,Y(88),iw,Y(68)-Y(88));
+        var ate=24*Math.min(1,tl/2.4);
+        for(var i=0;i<24;i++){if(i>ate)break;var xx=X(i+.5);
+          if(h(i*7+3)<.38){c.strokeStyle=COR.falha;c.lineWidth=k;c.beginPath();c.moveTo(xx-2.5*k,H-m.b-6*k);c.lineTo(xx+2.5*k,H-m.b-1*k);c.moveTo(xx+2.5*k,H-m.b-6*k);c.lineTo(xx-2.5*k,H-m.b-1*k);c.stroke();continue;}
+          var sp=h(i*13+1)<.35?1:0,s=122+(h(i+5)-.5)*14+sp*(h(i*3)-.5)*90,di=78+(h(i+9)-.5)*10+sp*(h(i*5)-.5)*60;
+          c.fillStyle=COR.traco;c.beginPath();c.arc(xx,Y(s),2.5*k,0,7);c.fill();
+          c.strokeStyle=COR.traco;c.lineWidth=1.3*k;c.beginPath();c.arc(xx,Y(di),2.5*k,0,7);c.stroke();}
+        [60,100,140,180].forEach(function(v){txt(c,String(v),m.l-5*k,Y(v),9*k,COR.texto,'right');});
+        txt(c,'mmHg',m.l+4*k,m.t+6*k,9*k,COR.texto);horas(c,X,H-m.b+9*k,k);
+      }},
+    eeg:{pior:1,defeitos:[
+      {rot:'IMPEDÂNCIA ALTA · Fp2 E T4',par:'30 mm/s · 7 µV/mm',lei:[['Fp2','48','kΩ'],['T4','35','kΩ'],['Limite','10','kΩ']]},
+      {rot:'CANAL MORTO · O1',par:'30 mm/s · 7 µV/mm',lei:[['O1','0','µV'],['Canais','7','/ 8'],['Laudo','parcial','']]},
+      {rot:'INTERFERÊNCIA DA REDE 60 Hz',par:'30 mm/s · sem filtro',lei:[['Canais','5','/ 8'],['60 Hz','alto',''],['Leitura','ruim','']]}],
+      desenha:function(c,W,H,t,d,k){
+        var nomes=['Fp1','Fp2','C3','C4','T3','T4','O1','O2'],N=8,lab=26*k,dy=H/(N+.3),esc=dy*.3;
+        papel(c,W,H,Math.max(4,W/60),lab,0);
+        c.strokeStyle=COR.eixo;c.beginPath();c.moveTo(lab+.5,0);c.lineTo(lab+.5,H);c.stroke();
+        for(var ch=0;ch<N;ch++){
+          var b=dy*(ch+.65);txt(c,nomes[ch],4*k,b,9*k,COR.claro,'left','600');
+          linha(c,W,function(x){if(x<lab+2)return null;var ts=t-(W-x)/W*3,v=.55*Math.sin(2*Math.PI*(9+ch*.3)*ts+ch)+.35*Math.sin(2*Math.PI*3.7*ts+ch*2)+(h(Math.floor(ts*120)+ch*77)-.5)*.35;
+            if(d.rot.indexOf('IMPED')===0){if(ch===1)v=(h(Math.floor(ts*70)+5)-.5)*4.2;if(ch===5)v*=.15;}
+            if(d.rot.indexOf('CANAL')===0&&ch===6)v=(h(Math.floor(ts*300))-.5)*.04;
+            if(d.rot.indexOf('INTERF')===0&&(ch===0||ch===2||ch===3||ch===5||ch===7))v+=.9*Math.sin(x*2.3);
+            return Math.max(b-dy*.55,Math.min(b+dy*.55,b-v*esc));},COR.traco,k*1.05);
+        }
+      }}
+  };
+
+  /* ---------- telas ---------- */
+  var ICONE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var paineis=[];
+  document.querySelectorAll('.painel-defeito[data-exame]').forEach(function(el){
+    var id=el.getAttribute('data-exame'),ex=EXAMES[id];if(!ex)return;
+    /* data-pula="TEXTO": deixa de fora o defeito que começa com esse texto (ex.: falha do paciente, não do aparelho) */
+    var pula=el.getAttribute('data-pula');if(pula){var pr=ex.defeitos[ex.pior],ls=ex.defeitos.filter(function(d){return d.rot.indexOf(pula)!==0;});ex={desenha:ex.desenha,defeitos:ls,pior:Math.max(0,ls.indexOf(pr))};}
+    var cv=el.querySelector('canvas');if(!cv||!cv.getContext)return;
+    var al=el.querySelector('.alarme');if(al)al.innerHTML=ICONE+'<span></span>';
+    paineis.push({el:el,ex:ex,cv:cv,ctx:cv.getContext('2d'),al:al,alTxt:al&&al.querySelector('span'),par:el.querySelector('.mon-param'),lei:el.querySelector('.mon-leituras'),atual:-1,vis:false,W:0,H:0,k:1,off:paineis.length*1.3});
+  });
+  function mede(p){var dpr=Math.min(window.devicePixelRatio||1,2),r=p.cv.getBoundingClientRect();p.k=dpr;p.W=Math.max(1,Math.round(r.width*dpr));p.H=Math.max(1,Math.round(r.height*dpr));if(p.cv.width!==p.W||p.cv.height!==p.H){p.cv.width=p.W;p.cv.height=p.H;}}
+  function desenha(p,t,fixo){
+    var n=p.ex.defeitos.length,tt=t+p.off,i=fixo!=null?fixo:Math.floor(tt/DUR)%n,tl=fixo!=null?99:tt%DUR,d=p.ex.defeitos[i];
+    var c=p.ctx;c.clearRect(0,0,p.W,p.H);
+    p.ex.desenha(c,p.W,p.H,tt,d,p.k,tl);
+    if(p.atual!==i){
+      p.atual=i;
+      if(p.alTxt){p.alTxt.textContent=d.rot;p.al.hidden=false;}
+      if(p.par)p.par.textContent=d.par;
+      if(p.lei)p.lei.innerHTML=d.lei.map(function(l){return '<span><i>'+l[0]+'</i><b>'+l[1]+'</b>'+(l[2]?'<em>'+l[2]+'</em>':'')+'</span>';}).join('');
+    }
+  }
+
+  /* fila de pacientes */
+  var num=document.getElementById('fila-num'),fila=document.getElementById('fila'),filaVis=false,tFila=0;
+  function poeFila(n){if(!num)return;num.textContent=n;var bolas=document.querySelectorAll('#fila i'),on=Math.round(n/150*bolas.length);for(var i=0;i<bolas.length;i++)bolas[i].classList.toggle('on',i<on);}
+
+  var relogio=0;
+  paineis.forEach(function(p){mede(p);desenha(p,0,reduz?p.ex.pior:null);});
+  if('ResizeObserver' in window)new ResizeObserver(function(){paineis.forEach(function(p){mede(p);desenha(p,relogio,reduz?p.ex.pior:null);});}).observe(document.querySelector('.defeitos')||document.body);
+  if(reduz){poeFila(150);return;}
+  poeFila(0);
+
+  var ultimo=null,raf=0;
+  function algumVisivel(){if(filaVis)return true;for(var i=0;i<paineis.length;i++)if(paineis[i].vis)return true;return false;}
+  function quadro(ts){
+    raf=0;if(document.hidden||!algumVisivel()){ultimo=null;return;}
+    var dt=ultimo===null?0:Math.min(.1,(ts-ultimo)/1000);ultimo=ts;relogio+=dt;
+    paineis.forEach(function(p){if(p.vis)desenha(p,relogio);});
+    if(filaVis){tFila=(tFila+dt)%16;poeFila(Math.min(150,Math.floor(tFila/13*150)));}
+    raf=requestAnimationFrame(quadro);
+  }
+  function liga(){if(!raf&&!document.hidden&&algumVisivel())raf=requestAnimationFrame(quadro);}
+  document.addEventListener('visibilitychange',liga);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===fila)filaVis=e.isIntersecting;else paineis.forEach(function(p){if(p.el===e.target)p.vis=e.isIntersecting;});});liga();},{threshold:.1});
+    paineis.forEach(function(p){io.observe(p.el);});if(fila)io.observe(fila);
+  }else{paineis.forEach(function(p){p.vis=true;});filaVis=true;liga();}
+  window._monitorDefeito={ir:function(t,tf){relogio=t;paineis.forEach(function(p){desenha(p,t);});if(tf!=null){tFila=tf;poeFila(Math.min(150,Math.floor(tFila/13*150)));}}};
+})();
+</script><script>
+// fila de pacientes (secao 3): 45 bolinhas = 3 dias x 15, so ilustrativo
+(function(){var f=document.getElementById('fila');if(!f)return;for(var i=0;i<45;i++){f.appendChild(document.createElement('i'));}})();
+// links das paginas de cada aparelho: ainda nao existem
+// abrindo do arquivo (prévia), os links limpos apontam para as páginas locais
+if(location.protocol==='file:'){document.querySelectorAll('a[data-local]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-local'));});}
+// menu de celular: fecha ao escolher um item
+document.querySelectorAll('.menu-cel a.mc').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open');});});
+// seletor de modelo nos cartoes com 2 aparelhos: troca a foto e o nome
+var MEDIDAS={'contec-90a':'20,7 × 9,6 × 6,2 cm','ecafix-12s-pc':'16 × 7,6 × 3,9 cm','contec-sp80b':'16 × 6,5 × 4,5 cm','mir-minispir':'14,2 × 5 × 2,6 cm','contec-kt88':'18,6 × 13,5 cm (frente)','vertex-sc823':'19,4 × 11 × 6,8 cm'};
+var NOMES={'contec-90a':'Eletrocardiógrafo Contec 90A','ecafix-12s-pc':'Eletrocardiógrafo ECAFIX 12S PC','contec-sp80b':'Espirômetro Contec SP80B','mir-minispir':'Espirômetro MIR Minispir','contec-kt88':'Eletroencefalógrafo Contec KT88','vertex-sc823':'Eletroencefalógrafo Vertex SC823'};
+document.querySelectorAll('.modelos[role="group"]').forEach(function(g){
+  var img=g.parentNode.querySelector('[data-foto] img');
+  g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!img)return;var m=b.getAttribute('data-modelo');
+    g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    img.src='fotos/'+m+'/foto.webp';img.alt=NOMES[m]||'';
+    var md=g.parentNode.querySelector('.medidas span');if(md&&MEDIDAS[m]){md.textContent=MEDIDAS[m];md.parentNode.setAttribute('aria-label','Medidas: '+MEDIDAS[m]);}});
+});
+// inclinacao em perspectiva (no maximo 9 graus) ao passar o mouse ou arrastar
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('[data-foto]').forEach(function(f){
+    var inc=f.querySelector('.incl'),MAX=9;
+    function mexe(e){if(f.classList.contains('tem3d'))return;var r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      x=Math.max(-.5,Math.min(.5,x));y=Math.max(-.5,Math.min(.5,y));
+      f.classList.add('ativa');inc.style.setProperty('--ry',(x*2*MAX).toFixed(2)+'deg');inc.style.setProperty('--rx',(-y*2*MAX).toFixed(2)+'deg');}
+    function solta(){f.classList.remove('ativa');inc.style.removeProperty('--rx');inc.style.removeProperty('--ry');}
+    f.addEventListener('pointermove',mexe);f.addEventListener('pointerdown',mexe);
+    f.addEventListener('pointerleave',solta);f.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')solta();});f.addEventListener('pointercancel',solta);
+  });
+})();
+// modelos 3D dos aparelhos: o visualizador (three.js, local) so carrega quando a secao chega perto da tela;
+// com movimento reduzido ou sem WebGL ficam as fotos
+(function(){var sec=document.getElementById('equipamentos');if(!sec||!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+    var s=document.createElement('script');s.src='visualizador3d.js';s.async=true;document.body.appendChild(s);},{rootMargin:'400px 0px'});
+  io.observe(sec);})();
+// botao flutuante do WhatsApp: escondido enquanto a primeira dobra esta na tela (la ja tem o botao)
+(function(){var b=document.querySelector('.wa-float'),h=document.querySelector('.hero-grid');if(!b||!h||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(function(es){b.classList.toggle('escondido',es[0].isIntersecting);}).observe(h);})();
+// formulario de previa: nao envia
+// formulário: confere os obrigatórios, monta a mensagem e abre o WhatsApp do comercial (sem servidor)
+(function(){var f=document.getElementById('form-proposta');if(!f)return;var ok=document.getElementById('form-ok'),ORIGEM='página inicial',NUM='554731704341';
+  function rot(el){var l=el.id&&f.querySelector('label[for="'+el.id+'"]');return l?l.textContent.trim():(el.name||'');}
+  function aviso(t,erro,url){ok.className='ok'+(erro?' erro':'');ok.textContent=t;if(url){ok.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Se não abriu, toque aqui.';ok.appendChild(a);}ok.style.display='block';}
+  f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim())e.target.setAttribute('aria-invalid','false');});
+  f.addEventListener('submit',function(e){e.preventDefault();var primeiro=null;
+    [].slice.call(f.querySelectorAll('[required]')).forEach(function(c){var v=c.value.trim(),ruim=!v||(c.type==='tel'&&v.replace(/\D/g,'').length<10);c.setAttribute('aria-invalid',ruim?'true':'false');if(ruim&&!primeiro)primeiro=c;});
+    if(primeiro){aviso('Preencha '+rot(primeiro).toLowerCase()+(primeiro.type==='tel'?' com DDD':'')+' para enviar.',true);primeiro.focus();return;}
+    var linhas=['Olá! Quero uma proposta de comodato. Enviei pelo formulário da '+ORIGEM+' do site da InovaEquip.',''];
+    [].slice.call(f.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea')).forEach(function(c){var v=c.value.trim();if(v)linhas.push(rot(c)+': '+v);});
+    [].slice.call(f.querySelectorAll('fieldset')).forEach(function(fs){var m=[].slice.call(fs.querySelectorAll('input:checked')).map(function(i){return i.value;});var lg=fs.querySelector('legend');linhas.push((lg?lg.textContent.trim():'Opções')+': '+(m.length?m.join(', '):'a definir'));});
+    var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(linhas.join('\n'));
+    var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=url;}
+    aviso('Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.',false,url);});
+})();
+</script><script>
+// Dentro do Wix o bloco não consegue rolar nem trocar a página sozinho: ele pede ao Wix
+// (código da página no Wix: mensagem {inovaequip:'rolar', y} e {inovaequip:'abrir', url})
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+function alvo(id){return id==='topo'?document.body.firstElementChild:document.getElementById(id);}
+function vaiPara(id){var el=alvo(id);if(!el)return false;
+  window.__ultimoIr={id:id,t:Date.now()};
+  var y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-8);
+  avisaWix({inovaequip:'rolar',y:y});try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
+  if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},900);}
+  return true;}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  if(e.defaultPrevented)return;var h=a.getAttribute('href');
+  if(h.charAt(0)==='#'){if(vaiPara(h.slice(1)))e.preventDefault();return;}
+  var u=new URL(h,document.baseURI); // o link do mapa é SVG e não tem hostname
+  if(/(^|\.)inovaequip\.com\.br$/.test(u.hostname)){e.preventDefault();avisaWix({inovaequip:'abrir',url:u.href});}});
+// o cabeçalho (outro bloco) pede para ir a um ponto da página
+try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(document.visibilityState==='visible'&&e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.inovaequip==='ir'&&d.id)vaiPara(d.id);});
+try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1500);}}catch(_){}
+try{var q=new URLSearchParams(location.search).get('ir');if(q)setTimeout(function(){vaiPara(q);},1500);}catch(_){}
+// perguntas: uma aberta por vez (a altura do bloco no Wix é fixa)
+document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#perguntas details[open]').forEach(function(o){if(o!==d)o.removeAttribute('open');});});});
+// tamanho: o Wix dá ao bloco uma altura fixa (uma no computador, outra no celular) e o bloco se ajusta a ela.
+// No celular o Wix desenha a página com 320 px e depois amplia: o zoom 0,82 desfaz isso (fica como num celular de 390 px).
+// No computador, em janela estreita, o bloco diminui um pouco até caber; o que sobra no fim fica verde, como a proposta.
+(function(){
+  var teste=new URLSearchParams(location.search).get('altura');
+  if(window===window.top&&!teste)return;
+  var raiz=document.documentElement,main=document.getElementById('topo'),ench=document.createElement('div');
+  ench.setAttribute('aria-hidden','true');ench.style.cssText='background:#40B078;height:0';ench.style.position='relative';ench.style.marginTop='-2px';main.after(ench);
+  var z=1,larg=0;
+  function H(){return teste?+teste:window.innerHeight;}
+  function alto(){return main.getBoundingClientRect().height;}
+  function poe(v){z=Math.round(v*1000)/1000;raiz.style.zoom=z;}
+  // guarda, dentro da seção de perguntas, o espaço da maior resposta: abrir uma pergunta não empurra o resto
+  // e a sobra não aparece como um vão verde no fim da página
+  function reserva(){var s=document.getElementById('perguntas');if(!s)return;var ds=[].slice.call(s.querySelectorAll('details')),ab=ds.filter(function(d){return d.open;}),m=0;
+    s.style.minHeight='';ds.forEach(function(d){d.open=false;});
+    ds.forEach(function(d){d.open=true;m=Math.max(m,s.offsetHeight);d.open=false;});
+    ab.forEach(function(d){d.open=true;});s.style.minHeight=m+'px';}
+  function ajusta(tudo){var h=H();if(!h)return;var z0=z;
+    if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}}
+    else{while(alto()>h&&z>0.62)poe(z-0.005);}
+    ench.style.height=Math.max(0,(h-alto()+1)/z)+'px';
+    // se o Wix pediu para ir a um ponto antes do ajuste terminar, pede de novo com a posição certa
+    var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
+  ajusta(true);
+  window.addEventListener('load',function(){ajusta(true);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){ajusta(window.innerWidth!==larg);},150);});
+  try{new ResizeObserver(function(){requestAnimationFrame(function(){ajusta(false);});}).observe(main);}catch(_){}
+})();
+</script></body></html>

@@ -1,15 +1,21 @@
 # Gera inicio.html (antes pagina-inicial.html): a prévia aprovada (site-online/index.html), do topo até a proposta,
 # como um bloco só para o Wix (Incorporar > Código). Cabeçalho e rodapé ficam no Wix.
-import re, pathlib
+import re, pathlib, sys
+ORDEM = 'ordem' in sys.argv[1:]  # nova ordem de convencimento (nova-ordem.html -> inicio-ordem.html)
 AQUI = pathlib.Path(__file__).parent
 SITE = AQUI.parent / 'site-online'
-s = (SITE / 'index.html').read_text()
+s = (SITE / ('nova-ordem.html' if ORDEM else 'index.html')).read_text()
 
 css = re.search(r'<style>(.*?)</style>', s, re.S).group(1) + re.search(r'<style id="css-novidades">(.*?)</style>', s, re.S).group(1)
+if ORDEM:
+    css += re.search(r'<style id="css-nova-ordem">(.*?)</style>', s, re.S).group(1)
 ini = s.index('<section class="hero">')
 fim = s.index('<!-- newsletter:inicio -->')  # a newsletter do Wix é nativa, no rodapé
 corpo = s[ini:fim]
 corpo = re.sub(r'</main>\s*$', '', corpo.strip())
+if ORDEM:  # os motivos são só da prévia
+    corpo = re.sub(r'<div class="pq">.*?</div></div>\n', '', corpo)
+    assert 'class="pq"' not in corpo
 
 # planos (aprovado manter): entra depois da seção da enfermagem, no estilo da prévia
 planos = '''
@@ -26,7 +32,8 @@ planos = '''
 '''
 marca = '<!-- 7 · Como funciona -->'
 assert corpo.count(marca) == 1
-corpo = corpo.replace(marca, planos + '\n' + marca)
+if not ORDEM:  # na nova ordem os planos já vêm da prévia
+    corpo = corpo.replace(marca, planos + '\n' + marca)
 
 # links das páginas: endereços do Wix
 W = 'https://www.inovaequip.com.br/'
@@ -66,6 +73,8 @@ section[id]{scroll-margin-top:72px}
 .planos .pl p{margin:0;font-size:16px;line-height:1.55}
 @media(max-width:760px){.planos-sec{padding:48px 0}.planos{grid-template-columns:1fr}}
 '''
+if ORDEM:  # o estilo dos planos já vem da prévia
+    extra_css = extra_css.split('.planos-sec{')[0]
 
 ancoras = '''<script>
 // Dentro do Wix o bloco não consegue rolar nem trocar a página sozinho: ele pede ao Wix
@@ -132,5 +141,5 @@ html = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
         '<style>' + css + extra_css + '</style></head><body><main id="topo">' + corpo +
         '</main>' + scripts + '<script>' + inline + '</script>' + ancoras + '</body></html>')
 # nome novo: o inicio.html está no ar e mudaria na hora, sem o Publicar do Wix
-(AQUI / 'inicio-mapa.html').write_text(html)
+(AQUI / ('inicio-ordem.html' if ORDEM else 'inicio-mapa.html')).write_text(html)
 print(len(html))
