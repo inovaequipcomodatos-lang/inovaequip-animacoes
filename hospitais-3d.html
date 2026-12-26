@@ -457,7 +457,7 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   var ult=main.lastElementChild;ench.setAttribute('aria-hidden','true');
   var est=ult&&getComputedStyle(ult),cor=est?est.backgroundColor:'#fff',grad=est&&est.backgroundImage.match(/rgba?\([^)]*\)/g);
   if(grad)cor=grad[grad.length-1]; // fim em degradê: a sobra segue a última cor, nunca branca
-  ench.style.cssText='height:0;background:'+cor;main.after(ench);
+  ench.style.cssText='height:0;background:'+cor;ench.style.position='relative';ench.style.marginTop='-2px';main.after(ench);
   var z=1,larg=0;
   function H(){return teste?+teste:window.innerHeight;}
   function alto(){return main.getBoundingClientRect().height;}
@@ -470,7 +470,7 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   function ajusta(tudo){var h=H();if(!h)return;var z0=z;
     if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}}
     else{while(alto()>h&&z>0.62)poe(z-0.005);}
-    ench.style.height=Math.max(0,(h-alto()-1)/z)+'px';
+    ench.style.height=Math.max(0,(h-alto()+1)/z)+'px';
     var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
   ajusta(true);
   window.addEventListener('load',function(){ajusta(true);});

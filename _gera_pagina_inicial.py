@@ -47,6 +47,7 @@ LINKS = {
 for a, b in LINKS.items():
     corpo = corpo.replace('href="%s"' % a, 'href="%s"' % b)
 corpo = re.sub(r'\s*<p class="priv".*?</p>', '', corpo)  # só depois do advogado
+corpo = re.sub(r'(?:equipamentos/)?aluguel-de-equipamentos-medicos-([a-z-]+)\.html', W + r'aluguel-de-equipamentos-medicos/\1', corpo)  # páginas de estado: roteador do Wix
 corpo = re.sub(r'\sdata-local="[^"]*"', '', corpo)
 sobra = re.findall(r'href="((?!https?:|mailto:|#)[^"]+)"', corpo)
 assert not sobra, sobra
@@ -78,11 +79,12 @@ function vaiPara(id){var el=alvo(id);if(!el)return false;
   if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},900);}
   return true;}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
-  var h=a.getAttribute('href');
+  if(e.defaultPrevented)return;var h=a.getAttribute('href');
   if(h.charAt(0)==='#'){if(vaiPara(h.slice(1)))e.preventDefault();return;}
-  if(/(^|\.)inovaequip\.com\.br$/.test(a.hostname)){e.preventDefault();avisaWix({inovaequip:'abrir',url:a.href});}});
+  var u=new URL(h,document.baseURI); // o link do mapa é SVG e não tem hostname
+  if(/(^|\.)inovaequip\.com\.br$/.test(u.hostname)){e.preventDefault();avisaWix({inovaequip:'abrir',url:u.href});}});
 // o cabeçalho (outro bloco) pede para ir a um ponto da página
-try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
+try{var canal=new BroadcastChannel('inovaequip-menu');canal.onmessage=function(e){if(document.visibilityState==='visible'&&e.data&&e.data.ir&&vaiPara(e.data.ir))canal.postMessage({ok:e.data.ir});};}catch(_){}
 window.addEventListener('message',function(e){var d=e.data;if(d&&d.inovaequip==='ir'&&d.id)vaiPara(d.id);});
 try{var pend=JSON.parse(localStorage.getItem('inovaequip-ir')||'null');if(pend&&Date.now()-pend.t<30000){localStorage.removeItem('inovaequip-ir');setTimeout(function(){vaiPara(pend.id);},1500);}}catch(_){}
 try{var q=new URLSearchParams(location.search).get('ir');if(q)setTimeout(function(){vaiPara(q);},1500);}catch(_){}
@@ -95,7 +97,7 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   var teste=new URLSearchParams(location.search).get('altura');
   if(window===window.top&&!teste)return;
   var raiz=document.documentElement,main=document.getElementById('topo'),ench=document.createElement('div');
-  ench.setAttribute('aria-hidden','true');ench.style.cssText='background:#40B078;height:0';main.after(ench);
+  ench.setAttribute('aria-hidden','true');ench.style.cssText='background:#40B078;height:0';ench.style.position='relative';ench.style.marginTop='-2px';main.after(ench);
   var z=1,larg=0;
   function H(){return teste?+teste:window.innerHeight;}
   function alto(){return main.getBoundingClientRect().height;}
@@ -109,7 +111,7 @@ document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventLi
   function ajusta(tudo){var h=H();if(!h)return;var z0=z;
     if(tudo){larg=window.innerWidth;poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}}
     else{while(alto()>h&&z>0.62)poe(z-0.005);}
-    ench.style.height=Math.max(0,(h-alto()-1)/z)+'px';
+    ench.style.height=Math.max(0,(h-alto()+1)/z)+'px';
     // se o Wix pediu para ir a um ponto antes do ajuste terminar, pede de novo com a posição certa
     var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
   ajusta(true);
@@ -129,6 +131,6 @@ html = ('<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">'
         '<base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top">'
         '<style>' + css + extra_css + '</style></head><body><main id="topo">' + corpo +
         '</main>' + scripts + '<script>' + inline + '</script>' + ancoras + '</body></html>')
-# nome novo: o pagina-inicial.html está no ar e mudaria na hora, sem o Publicar do Wix
-(AQUI / 'inicio.html').write_text(html)
+# nome novo: o inicio.html está no ar e mudaria na hora, sem o Publicar do Wix
+(AQUI / 'inicio-mapa.html').write_text(html)
 print(len(html))

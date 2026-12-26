@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, indexifembedded"><base href="https://inovaequipcomodatos-lang.github.io/inovaequip-animacoes/" target="_top"><style>
+:root{
+  --verde:#40B078; --verde-esc:#40B078; --verde-claro:#E9F6EF; --verde-borda:#CBE9D8;
+  --grafite:#2E3236; --texto:#454B52; --suave:#5F666E; --linha:#E3E6E9;
+  --frio:#EEF1F4; --frio-esc:#5E6873;
+  --fundo:#FFFFFF; --raio:14px;
+  --fonte:"Avenir Next","Avenir","Montserrat","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--fonte);color:var(--texto);background:var(--fundo);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{color:var(--grafite);line-height:1.2;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.4vw,40px);margin-bottom:20px;max-width:24ch}
+h3{font-size:22px;margin-bottom:6px}
+p+p{margin-top:14px}
+section{padding:72px 0}
+.claro{background:#F7F9FA}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;transition:background .15s,transform .15s,border-color .15s;cursor:pointer;border:2px solid transparent;font-family:inherit}
+.btn:active{transform:translateY(1px)}
+.btn-pri{background:var(--verde-esc);color:#fff}
+.btn-pri:hover{background:#389E6B}
+.btn-sec{background:#fff;color:var(--grafite);border-color:var(--linha)}
+.btn-sec:hover{border-color:var(--verde)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:600}
+header nav a.l{text-decoration:none;color:var(--texto)}
+header nav a.l:hover{color:var(--verde-esc)}
+header .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media (max-width:900px){header nav a.l{display:none}}
+@media (max-width:380px){header .logo img{height:28px} header .btn{padding:0 12px;font-size:14px}}
+
+.trilha ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--suave);margin-bottom:22px}
+.trilha li+li::before{content:"›";margin-right:6px;color:#9AA1A8}
+.trilha a{color:var(--verde-esc);text-decoration:none;font-weight:600}
+.trilha a:hover{text-decoration:underline}
+
+.hero{padding:28px 0 64px;background:linear-gradient(180deg,#F7FBF9 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px;max-width:16ch}
+.hero .sub{font-size:clamp(17px,2vw,19px);max-width:52ch}
+.vitrine{border:1px solid var(--linha);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 30px 60px -36px rgba(46,50,54,.45)}
+.vitrine .foto{aspect-ratio:1/1}
+.vitrine .modelos{border-top:1px solid var(--linha);padding:12px;justify-content:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}.vitrine .foto{aspect-ratio:4/3}}
+
+.foto{position:relative;background:#fff;overflow:hidden;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.foto .incl{position:absolute;inset:0}
+.foto img{width:100%;height:100%;object-fit:contain;animation:flutua 5.5s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.foto img{animation:none}}
+.foto canvas.v3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s;cursor:grab}
+.foto canvas.v3d:active{cursor:grabbing}
+.foto:not(.tem3d) canvas.v3d{pointer-events:none}
+.foto.tem3d canvas.v3d{opacity:1}
+.foto.tem3d .incl{opacity:0;transition:opacity .45s}
+.selo3d{position:absolute;top:12px;right:12px;font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--verde-esc);opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .selo3d{opacity:1}
+.cmp3d{position:absolute;top:12px;left:12px;font:inherit;font-size:12px;font-weight:700;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--linha);color:var(--texto);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.foto.tem3d .cmp3d{opacity:1;pointer-events:auto}
+.cmp3d[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modelos button{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linha);background:#fff;color:var(--texto);cursor:pointer;white-space:nowrap}
+.modelos button:hover{border-color:var(--verde)}
+.modelos button[aria-pressed="true"]{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-esc)}
+.modelo-nome{font-size:15px;font-weight:700;color:var(--grafite);min-height:40px;display:flex;align-items:center}
+
+.modelos-lista{display:grid;gap:28px;margin-top:12px}
+.modelo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:36px;align-items:start;border:1px solid var(--linha);border-radius:var(--raio);padding:28px;background:#fff}
+.modelo-foto{border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:#fff}
+.modelo-foto img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.tag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--verde-claro);color:var(--verde-esc);border:1px solid var(--verde-borda)}
+.modelo-desc{font-size:17px;color:var(--grafite)}
+.destaques{list-style:none;display:grid;gap:10px;margin-top:16px}
+.destaques li{position:relative;padding-left:24px;font-size:16px;line-height:1.55}
+.destaques li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--verde)}
+.destaques strong{color:var(--grafite)}
+.modelo h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-esc);margin:26px 0 10px}
+.spec{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--linha)}
+.spec tr:nth-child(odd){background:#F9FAFB}
+.spec th{width:40%;font-weight:700;color:var(--grafite)}
+.spec td.pend{color:#8A6D00;font-style:italic}
+.fonte{margin-top:8px;font-size:12.5px;color:var(--suave)}
+.uso{font-size:16px}
+.mod-fecho{margin-top:28px;font-size:18px;color:var(--grafite);font-weight:600;max-width:60ch}
+@media (max-width:800px){.modelo{grid-template-columns:minmax(0,1fr);gap:20px;padding:20px}.modelo-foto{max-width:360px}}
+@media (max-width:420px){.spec th,.spec td{padding:9px 8px;font-size:14px}.spec th{width:44%}}
+
+.cuida-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:36px}
+.cuida-grid .item{grid-column:span 2}
+.cuida-grid .item:nth-child(4){grid-column:2/4}.cuida-grid .item:nth-child(5){grid-column:4/6}
+.item{background:var(--verde-claro);border:1px solid var(--verde-borda);border-radius:var(--raio);padding:24px}
+.item .ic{width:48px;height:48px;border-radius:12px;background:var(--verde-esc);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.item .ic svg{width:26px;height:26px}
+.item p{font-size:16px;line-height:1.55}
+.item strong{color:var(--grafite)}
+@media (max-width:900px){.cuida-grid{grid-template-columns:1fr 1fr}.cuida-grid .item,.cuida-grid .item:nth-child(4),.cuida-grid .item:nth-child(5){grid-column:auto}}
+@media (max-width:560px){.cuida-grid{grid-template-columns:1fr}}
+
+.frio{background:var(--frio)}
+.frio h2{color:#3B434B}
+.custo-texto{max-width:820px}
+.custo-texto p{color:#4F5861}
+.custo-texto .fecho{margin-top:22px;padding-left:16px;border-left:4px solid var(--verde-esc);font-weight:700;color:#3B434B}
+
+.quem{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.quem li{border:1px solid var(--linha);border-radius:var(--raio);padding:24px;font-size:16px;line-height:1.55;background:#fff}
+.quem strong{display:block;color:var(--grafite);font-size:18px;margin-bottom:6px}
+@media (max-width:860px){.quem{grid-template-columns:1fr}}
+
+.passos{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:26px 22px;border:1px solid var(--linha);border-radius:var(--raio);background:#fff}
+.passos li::before{content:counter(p);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--verde-claro);color:var(--verde-esc);font-weight:700;font-size:18px;margin-bottom:14px;border:2px solid var(--verde)}
+.passos p{font-size:15.5px;line-height:1.55}
+.passos strong{color:var(--grafite)}
+@media (max-width:1000px){.passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}
+
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;color:var(--grafite);font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--verde-esc)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 0 22px}
+.faq details p.pend{color:#8A6D00;font-style:italic}
+.faq a{color:var(--verde-esc);font-weight:700}
+
+.fecha{background:linear-gradient(160deg,#389E6B 0%,#40B078 100%);color:#EAF7F0}
+.fecha h2{color:#fff;font-size:clamp(32px,5vw,48px)}
+.fecha-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fecha .lead{font-size:19px;max-width:40ch}
+.fecha .btn-pri{background:#fff;color:var(--verde-esc)}
+.fecha .btn-pri:hover{background:#F0FAF5}
+.fecha .btn-sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.fecha .btn-sec:hover{border-color:#fff}
+form{background:#fff;color:var(--texto);border-radius:18px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+form h3{font-size:22px;margin-bottom:4px}
+form .nota{font-size:14px;color:var(--suave);margin-bottom:18px}
+.campo{margin-bottom:14px}
+.campo label,fieldset legend{display:block;font-weight:700;font-size:14px;color:var(--grafite);margin-bottom:6px}
+.campo input{width:100%;min-height:48px;border:1px solid #CDD2D7;border-radius:10px;padding:0 14px;font:inherit;font-size:16px;color:var(--grafite)}
+.campo input:focus{border-color:var(--verde);outline:none;box-shadow:0 0 0 3px rgba(64,176,120,.2)}
+fieldset{border:none;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid #CDD2D7;border-radius:999px;padding:9px 14px;font-size:15px;font-weight:600;cursor:pointer;min-height:42px}
+.chips input{accent-color:var(--verde-esc);width:18px;height:18px}
+.chips label:has(input:checked){border-color:var(--verde);background:var(--verde-claro);color:var(--verde-esc)}
+form .btn{width:100%}
+.fecha form .btn-pri{background:var(--verde-esc);color:#fff}
+.fecha form .btn-pri:hover{background:#389E6B}
+.ok{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--verde-claro);color:var(--verde-esc);font-weight:600;font-size:15px}
+@media (max-width:860px){.fecha-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:420px){form{padding:20px}}
+
+.outros-grid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.card{border:1px solid var(--linha);border-radius:var(--raio);background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--verde-borda);box-shadow:0 12px 30px -18px rgba(64,176,120,.45)}
+.card>a{display:flex;flex-direction:column;height:100%;text-decoration:none}
+.foto-o{display:block;border-bottom:1px solid var(--linha)}
+.foto-o img{width:100%;aspect-ratio:4/3;object-fit:contain}
+.card .corpo{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}
+.o-nome{font-weight:700;color:var(--grafite);font-size:18px}
+.o-mod{font-size:14px;color:var(--suave);flex:1}
+.card .ver{margin-top:8px;font-weight:700;font-size:15px;color:var(--verde-esc)}
+.card>a:hover .ver{text-decoration:underline}
+.volta{margin-top:24px}
+.volta a{color:var(--verde-esc);font-weight:700}
+@media (max-width:1000px){.outros-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.outros-grid{gap:12px}.card .corpo{padding:12px}.o-nome{font-size:16px}.o-mod{font-size:13px}}
+
+footer{background:#fff;border-top:1px solid var(--linha);padding:36px 0 96px;font-size:14px;color:var(--suave)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:30px;width:auto}
+footer a{color:var(--verde-esc);font-weight:700}
+
+.previa{background:#FFF7E0;color:#6B5300;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:opacity .25s,transform .25s,visibility .25s}
+.wa-float svg{width:30px;height:30px;color:#fff}
+.wa-float.escondido{opacity:0;transform:translateY(16px);visibility:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+@media (max-width:560px){section{padding:56px 0}.hero{padding:20px 0 48px}}
+
+.menu-cel{display:none;position:relative}
+.menu-cel summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--texto)}
+.menu-cel summary::-webkit-details-marker{display:none}
+.menu-cel[open] summary{background:rgba(0,0,0,.06)}
+.menu-cel-lista{position:fixed;right:12px;top:auto;margin-top:8px;min-width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:8px;display:flex;flex-direction:column;z-index:60}
+.menu-cel-lista a.mc{display:block;padding:12px 14px;border-radius:8px;text-decoration:none;color:var(--texto);font-weight:600}
+.menu-cel-lista a.mc:hover,.menu-cel-lista a.mc[aria-current]{background:rgba(64,176,120,.12);color:var(--verde-esc)}
+@media (max-width:900px){.menu-cel{display:block} header nav{gap:10px}}
+
+footer.rodape{background:#fff;border-top:1px solid var(--linha);padding:44px 0 96px;font-size:14px;color:var(--suave)}
+footer.rodape .wrap{display:block}
+footer.rodape .rod-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:start}
+footer.rodape img{height:30px;width:auto;display:block;margin-bottom:12px}
+footer.rodape p{margin:0;line-height:1.55}
+footer.rodape .rod-tit{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grafite);margin-bottom:10px}
+footer.rodape ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.rodape a{color:var(--verde-esc);font-weight:600;text-decoration:none}
+footer.rodape a:hover{text-decoration:underline}
+footer.rodape .rod-legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--linha);font-size:13px;line-height:1.6}
+@media (max-width:760px){footer.rodape .rod-grid{grid-template-columns:1fr 1fr}footer.rodape .rod-marca{grid-column:1/-1}}
+@media (max-width:420px){footer.rodape .rod-grid{grid-template-columns:1fr}}
+
+form [aria-invalid="true"]{border-color:#C0392B !important;box-shadow:0 0 0 3px rgba(192,57,43,.12)}
+.ok.erro{background:#FDECEA;color:#A93226}
+.ok a{color:inherit;font-weight:700}
+
+
+.uf-mapa{border:1px solid var(--linha);border-radius:20px;background:#F6FBF8;padding:14px;box-shadow:0 30px 60px -36px rgba(46,50,54,.45)}
+.uf-mapa svg{display:block;width:100%;height:auto}.uf-mapa figcaption{font-size:14px;color:var(--suave);padding:6px 6px 0}
+.uf-mapa .pt{animation:uf-p 3.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes uf-p{0%{transform:scale(.4);opacity:.7}70%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.uf-mapa .pt{animation:none;opacity:0}}
+.uf-num{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.uf-num div{border:1px solid var(--verde-borda);background:var(--verde-claro);border-radius:var(--raio);padding:20px}
+.uf-num b{display:block;font-size:27px;line-height:1.15;color:var(--grafite)}.uf-num span{font-size:15.5px}
+.uf-cid{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 14px;padding:0}.uf-cid li{border:1px solid var(--linha);background:#fff;border-radius:12px;padding:14px 16px;font-weight:600;color:var(--grafite);line-height:1.3}
+.uf-cid small{display:block;font-weight:400;font-size:14px;color:var(--suave);margin-top:3px}.uf-fonte{font-size:14px;color:var(--suave)}
+.seg-ap{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;padding:0}.seg-ap .o-mod{font-size:15.5px;line-height:1.5;color:var(--texto)}
+.uf-viz{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.uf-viz a{border:1px solid var(--verde-borda);border-radius:999px;padding:10px 18px;color:#23704A;font-weight:600;text-decoration:none;background:#fff}.uf-viz a:hover{background:var(--verde-claro)}
+.uf-passos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}.uf-passos .item{border:1px solid var(--verde-borda);background:var(--verde-claro);border-radius:var(--raio);padding:22px}
+@media (max-width:860px){.seg-ap{grid-template-columns:1fr 1fr}}
+.van,.van *{pointer-events:none}.van .selo{opacity:0;transition:opacity .3s}.van.para .selo{opacity:1}
+.van .gira{transform-box:fill-box;transform-origin:center}.van.para .gira{animation:van-g .7s ease-in-out infinite alternate}@keyframes van-g{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@media (prefers-reduced-motion:reduce){.van.para .gira{animation:none}}
+.uf-leg{display:flex;align-items:center;gap:8px}
+@media (max-width:1000px){.uf-cid,.uf-passos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.seg-ap,.uf-num,.uf-passos{grid-template-columns:1fr}.uf-num{gap:12px}.uf-cid li{padding:12px}}
+
+html,body{overflow:hidden}
+.wa-float{display:none!important}
+section[id]{scroll-margin-top:72px}
+</style></head><body data-espalha><main id="topo">
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="trilha" aria-label="Você está em"><ol><li><a href="https://www.inovaequip.com.br/">Início</a></li><li aria-current="page">Minas Gerais</li></ol></nav>
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <h1>Aluguel de equipamentos médicos em Minas Gerais</h1>
+        <p class="sub">ECG, espirômetro, Holter, MAPA e EEG em comodato, com entrega, treinamento, calibração na sua clínica e assistência técnica inclusos.</p>
+        <div class="btns"><a class="btn btn-pri" href="#proposta">Peça sua proposta</a><a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20de%20Minas%20Gerais%20do%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Falar no WhatsApp</a></div>
+      </div>
+      <figure class="uf-mapa"><svg viewBox="-70 0 700 460" role="img" aria-label="Mapa de Minas Gerais com as principais cidades"><path d="M182.6 219.5L180.1 219.8L178.7 222.3L176.1 222L174.7 223.3L173.5 225L170.6 226.1L168.8 223.9L166.6 222.3L164.5 222.9L162.2 221.9L161.7 220.4L159 219.7L156.8 218.2L154.7 220L151.1 220.2L149.3 219.5L146.1 219.9L144.4 219L140.1 218.8L136.2 219.3L132.4 220.3L128.5 217.1L126.7 218L124.7 220.3L122.6 221.6L119.4 220.8L118 222.3L115.7 222.6L116.1 224.3L114 227.1L112.4 227.8L110.6 229L108.6 232.3L103.7 227.6L103.1 225.7L101.1 226.1L101 227.9L96.9 228.6L93.3 231.1L90.2 232.7L86.1 231.2L84.2 231.8L82 230.9L80 230.8L79 232.7L77.7 234L74.1 233.7L72.5 234.3L69.4 234.6L67.5 235.3L65.8 238.1L65 240.1L62.7 241.4L61.9 244.3L60.6 245.5L58.9 246.9L59.6 249.7L59.2 251.3L57.8 253.7L55.6 255.6L53 255.4L51.4 257.2L49.2 257.8L48.6 260.2L45.5 262.5L43 268.6L45.2 271L40.4 270.7L39.2 272.2L40.6 274.1L40.8 275.9L38.1 276.3L35.9 281L35.5 283.1L36.1 285.6L36.7 289.3L37.6 290.9L36.6 293.4L37.3 295.1L36.7 297.5L37.5 299.2L38.9 296.9L41.5 295L44.3 293.8L47 292.4L51.2 291.4L54.4 288.8L56 286.8L60.7 285.1L63 286.1L66.5 289.2L70.5 289.6L73.7 289.5L76.6 289.5L79.3 291.4L81.1 291.9L85.3 292.4L87.6 292.8L92.2 291.8L97.2 292.1L100.8 290.9L102.5 291.3L103.4 293L105.1 294.2L109.4 294.6L111.9 293.4L114 293.8L111.9 296.1L111.5 298L111.6 300.6L111.9 303L113.3 305.8L115.1 309.3L116.9 309.8L119.7 307.7L122.1 302.3L125.5 303.1L126.2 304.8L126.4 308.1L126.5 313.8L129.1 315.5L130.7 313.6L130.2 311.7L130.4 309.9L129.9 307.9L131.3 305.2L131.2 303.6L132.7 302.7L134.5 302.8L136.7 302.2L140.4 302.9L142.7 301.5L145.1 301.4L147.2 301.6L148.9 301.1L150.9 300.5L154.8 300.5L157 301.9L159.1 301.1L157.6 298.8L158.6 296.5L160.8 299.7L164 302L167.7 301L169.5 296.9L171 298L171.6 300.3L174.3 298.8L174.1 296.1L175.1 294.8L179 294.6L181.2 294.2L182.8 295.3L184.4 297.4L186.3 296.4L188.3 295L190.9 293.8L193.8 296L193.1 297.5L194.5 298.9L196.1 299.2L197.9 300.6L199.4 302L200.9 302.6L202.2 305.4L200.2 308.7L199.3 311.3L199.9 314L199.6 316L202.6 317.9L205.6 319.2L206.3 321.1L206.9 323.5L208.1 324.9L207.9 326.7L206.8 327.9L204.9 327.7L204.1 330.8L202.5 332.2L202.4 334.7L204.4 339.2L206 340.5L205.9 343L206.2 345.3L206.5 347.5L207.2 349.9L209 352.5L210.4 353.7L211.6 357.1L211.8 360.7L215.3 360.9L217.4 360.1L219.2 359.3L221.9 358.4L223.7 359.5L226.5 358.6L229.1 361.2L230.8 361L233.3 362.1L233.8 363.9L233.2 365.8L233.7 367.4L231.8 371.5L229.2 372.5L228.5 376.8L225.8 380L227.7 381.9L226.6 383.4L227.9 386.4L226.1 389.2L227 390.6L224.6 391.3L227.8 391.7L229.2 394.4L227.8 395.8L226.3 397.4L225.1 399.3L224.4 401.6L227.1 404.3L226.9 406.6L229.1 407.7L231.8 408L232.3 410.2L236.1 411.5L237.9 413.2L237.5 415.1L238.9 418L235.5 418.5L236.2 421L239.7 421.9L241.5 422.8L240.2 423.8L239.6 427.9L241 429.2L243.8 427.9L247.6 427.3L249.9 427.5L250 430L251.9 428.7L253.8 428.8L255.7 428.5L257.9 426.6L260 425.7L261.7 427.6L262.7 426.1L266.2 426L268.6 422.9L267.7 420.7L264.5 421.4L264.3 419.7L267.3 417.8L269.2 417.4L267.8 416L270.1 413.9L270 416.8L272.7 416.9L274.5 415.2L274.4 417.6L276.8 417.3L278.4 416.4L278.7 414.7L281.4 416.1L282.2 417.6L285.2 415.9L288 415.6L292 412.7L294.3 410.4L297.3 409.1L300.1 409L302.4 408.3L304.5 407.4L306.5 407.2L308.1 406.2L311.5 404.1L314.3 404.6L317.5 402.3L319.7 402.8L321.7 401.5L324.5 399L327.7 399.2L329.6 399.4L332.1 399.8L335.2 398.5L336.7 397.9L339 395.5L342 394.5L344.4 394.2L350.3 392L353.2 390.5L355.2 391.9L357.9 391.4L360 391.3L361.3 390L362.4 391.5L364.2 390.8L366.8 390.8L372 387.6L376.9 388.1L378.3 389.2L381.4 388.8L380.4 390.9L382.5 391.3L385.7 390.5L387 389L391.1 387L392.3 385.6L396.4 384.2L401.8 381.6L404.3 380.4L410.6 377.6L414.3 375.9L416.3 375.7L419.2 374.3L418.9 372.6L417.6 371.5L416 371.8L415.4 368.6L418.3 365.7L419.6 363.6L418.1 362.5L418.8 361.1L420.8 358.2L420.4 356L420.8 354.4L422.5 352.9L421.7 349.6L423.2 347.4L425.6 344.8L427.3 342.7L424.7 341L429.1 338L431.8 338.4L432.6 336L433.9 334.1L434 331.9L436.3 330.6L437.4 327.1L439 325.4L437.8 322.9L438.3 320.9L438.5 317.5L439.4 314.7L437 312.4L438.6 309.6L440.3 308.8L440.7 307.2L441.5 304.8L445.4 304.8L456.4 304.8L457.8 304L459 301.7L460 297.9L461 296L460.9 294L461.5 292.4L463.8 292.4L466.4 290.2L466.5 288.3L467.4 286.3L466.9 284.5L466.9 282.1L467.2 280.1L469.8 278.6L470.2 277L472.9 275.4L472.7 272.9L475 272.6L476.9 270.4L476 268.7L477.6 266.9L477.2 265.1L477.8 263.1L477.5 260.7L477.1 257.5L476.1 254.8L474.2 253.8L471.9 251.7L473.1 248.7L471.7 246.6L470 246.1L468.5 244.1L467.3 242.6L465.1 243.5L463.9 242.4L464.4 239.8L468.1 239.8L469.7 241.7L473.4 241.6L476.1 241.8L478.2 240.6L477.1 238.6L477.1 234.9L474.3 233.8L472.3 232.3L473.4 227.4L473.5 224.1L466.6 223.3L468.2 221.7L467.6 217.3L470.3 214.8L470 212.8L472.3 210.7L473.9 210.3L478.5 208.3L481.3 209.9L484.5 210.2L484.4 208L478.8 202.4L480.5 202.5L481.9 200.9L485.3 203.5L487.5 204.1L489.3 203.6L490.9 202.6L491.6 200.2L495.6 198.2L498 199.7L502.1 199.5L507.1 201.7L506.7 199.4L509 198.2L510.6 196.2L508.7 193.6L508.5 190.8L506.3 190.5L505.2 188L503.2 185.3L500 184.6L498.2 183.2L496.9 180.9L495.5 177.6L492.1 176.3L491.8 173.4L494.3 170L493.3 168.6L494 165.7L492.9 163.8L493.9 161.1L494.5 156.1L497.2 151.3L499.3 151.7L502.3 151.2L503.7 152.7L505.9 152.4L507.3 149.2L506.5 147.5L504.1 147.8L504.7 144.6L504.8 143L506.2 137.3L508.2 136.7L510.7 137.5L510.8 135L513.4 131.5L515.4 131.9L517.5 126.9L518.7 125.2L521.8 123.9L521 122.1L523.3 119.8L523.3 117.5L524.5 116.1L523.3 113.9L521.6 112.2L520.1 110.5L518 110.9L516.2 109.1L515 107.1L512.7 106.6L510.6 104.9L509.2 104.1L507.9 101.8L505.4 102.4L501.7 102.5L499.7 101.9L498.6 99.8L495.5 101.5L493.7 101.8L490.9 97.8L488.4 97L487.6 95.5L485.7 96.3L484.1 96.1L482.5 94.6L481.5 96.2L478.8 96.6L476.1 94.6L475.5 96.5L474.3 97.6L471.1 97.9L469.2 99L468.3 100.3L465.1 98.7L462.8 99.2L460.1 99L459.6 94.2L459 87.8L454.6 83.6L441.3 71.1L439.5 69.4L436.4 70.1L435.3 71.7L432.9 72.8L431.1 72.1L428.7 72.6L426.6 73.1L424 69.2L421.1 69.3L419.2 70.5L416.7 69L414.6 68.1L411.5 67.6L411.4 65.7L408.3 63.9L406.3 63L405.2 61.6L402.5 61.5L399.9 59.3L398.2 58.6L396.1 57.2L392.7 54.4L391 53L389.2 51.3L386.7 51L383.1 50.1L379.5 48.6L376.4 48.9L368.6 51.8L367 53L365.8 55.1L363.9 56.2L363.5 54.5L361.5 53.2L356 51.6L350.1 49.6L348.9 48L348.6 44.6L349.1 42.3L350.8 39.1L351.4 36.5L352.9 34.3L350.9 33.2L348.6 33L345.1 32L343.6 30.9L341.4 31.7L338.7 30.6L336 31L334.3 30L330.5 30.3L328.5 30.1L325.4 31.6L322.1 33.8L318.7 34.4L317.2 35.6L314.6 36.9L311 40.2L308 41.8L305.4 46L300.6 48.4L297.6 50.5L296.9 52.3L295.5 53.3L292.5 52.5L290.7 53L289.1 54.9L286.4 57.1L283.8 58.8L281.8 61.2L279.8 62.4L278.3 62.9L276.3 61.9L273.8 63.7L272.8 65.4L270.3 68.3L267.4 70.3L264.3 69.9L261.6 72.1L259.6 70.9L257.8 71.4L256.7 73.8L254.7 74L253.5 76.8L251.8 75.9L250.9 74.2L253.9 72.3L254.1 70.2L257.1 66.4L257.5 63.1L255.9 60.2L254.4 59L252.2 61.8L248.5 62.3L245.9 61.1L243.5 61.4L242.1 60.1L242.9 58.2L241.9 56.2L237.5 53.5L235.3 51.1L233.7 52.7L232.2 53.3L231.4 54.7L233.2 57.9L232.4 59.7L232.4 62.5L232.8 65L234.1 67.1L230.8 68.6L228.7 68.9L226.2 67.4L221.7 65.6L218.6 65.2L215.6 67.4L217.2 69.9L215.1 74.2L215.5 76.5L217.1 75.6L217.8 77.9L219.5 79.8L218.9 81.9L216.2 83.7L215.4 85.2L214.7 90.7L217.5 92.9L218.6 96.2L219.9 98.3L220.5 101L220.1 102.7L220.8 104.9L214.4 107L209.9 108L207.7 108.9L206.4 107.5L203.2 110.4L199.8 111.3L198.8 112.5L198.7 114.9L196.9 117L198.2 120.5L197 123.5L196.4 126L193.7 129.2L193.6 131L192.4 132.3L192.2 134.1L193.5 136.1L196 138.2L199.8 140.4L201.3 141.5L201.6 143.1L202 145.7L203.3 149.5L203.2 151.2L204.4 152.4L205.6 154.8L205.9 158.4L203.7 160.3L200.2 162.1L197.1 165.1L195.5 168.4L193.2 171.6L191.1 173.1L189.4 175.9L188.9 178L190.1 180L191.9 181.6L194.8 180.5L198.1 181.1L200.8 185.1L200.4 188L198.6 189.2L196.8 194.5L196.7 198.2L198.2 202.3L199.9 204.9L198.2 206.3L196.2 208.4L194.5 209.6L192.6 210.4L190.6 212.2L188.8 213L185.8 214.4L184.7 216.5L182.6 219.5Z" fill="#CBE9D8" stroke="#40B078" stroke-width="2" stroke-linejoin="round"/><circle class="pt" cx="345.2" cy="290.8" r="9" fill="#40B078"/><circle cx="345.2" cy="290.8" r="7" fill="#2E3236" stroke="#fff" stroke-width="2"/><text x="356" y="296" font-size="17" font-weight="700" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Belo Horizonte</text><circle cx="154.1" cy="250.4" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="165" y="255" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Uberlândia</text><circle cx="339.8" cy="290.0" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="308" y="277" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Contagem</text><circle cx="366.8" cy="375.7" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="378" y="380" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Juiz de Fora</text><circle cx="346.5" cy="139.5" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="358" y="144" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Montes Claros</text><circle cx="334.7" cy="292.9" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="284" y="297" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Betim</text><circle cx="169.6" cy="275.9" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><text x="181" y="280" font-size="14" font-weight="600" fill="#2E3236" stroke="#F6FBF8" stroke-width="3.5" paint-order="stroke">Uberaba</text><circle cx="340.3" cy="285.1" r="4.5" fill="#23704A" stroke="#fff" stroke-width="2"/><g id="uf-vans" aria-hidden="true"></g></svg><figcaption class="uf-leg"><svg style="width:34px;flex:none" viewBox="-15 -12 31 23" aria-hidden="true"><path d="M-13 -7a3 3 0 0 1 3-3H4v3h5.5L14 -1.500V6H-13z" fill="#23704A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -4.500h2.700L11.500 -.800H6z" fill="#fff"/><g transform="translate(-10.500 -8.500) scale(.52)" fill="#fff"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><circle cx="-6.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/><circle cx="7.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/></svg>Equipes de manutenção rodando em Minas Gerais (animação ilustrativa)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="frio">
+  <div class="wrap">
+    <h2>O estado com mais municípios do país.</h2>
+    <p class="lead">Minas tem polos de saúde espalhados: Belo Horizonte, Juiz de Fora, Uberlândia, Uberaba, Montes Claros. Seja uma clínica de mineração, uma ocupacional do Triângulo ou um consultório da Zona da Mata, o cuidado vai até a sua porta.</p>
+    <div class="uf-num"><div><b>20,5 milhões</b><span>de habitantes em Minas Gerais</span></div><div><b>853 municípios</b><span>na capital e no interior</span></div><div><b>Cerca de 920 km</b><span>em linha reta, da nossa base em Itajaí (SC) até Belo Horizonte</span></div></div>
+  </div>
+</section>
+
+<section id="aparelhos">
+  <div class="wrap">
+    <h2>Aparelhos para alugar em Minas Gerais</h2>
+    <ul class="seg-ap n5"><li class="card"><div class="foto" data-foto data-modelo3d="contec-ecg90a"><div class="incl"><img src="fotos/contec-90a/foto.webp" alt="Eletrocardiógrafo" width="960" height="720" loading="lazy" decoding="async"></div></div><div class="modelos" role="group" aria-label="Modelo do eletrocardiógrafo"><button type="button" data-modelo="contec-90a" data-modelo3d="contec-ecg90a" aria-pressed="true">Contec 90A</button><button type="button" data-modelo="ecafix-12s-pc" data-modelo3d="ecafix-12s-pc" aria-pressed="false">ECAFIX 12S PC</button></div><p class="medidas" aria-label="Medidas: 20,7 × 9,6 × 6,2 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>20,7 × 9,6 × 6,2 cm</span></p><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletrocardiograma"><span class="corpo"><span class="o-nome">Eletrocardiógrafo</span><span class="o-mod">Traçado do coração em minutos.</span><span class="ver">Ver o aparelho →</span></span></a></li><li class="card"><div class="foto" data-foto data-modelo3d="contec-sp80b"><div class="incl"><img src="fotos/contec-sp80b/foto.webp" alt="Espirômetro" width="960" height="720" loading="lazy" decoding="async"></div></div><div class="modelos" role="group" aria-label="Modelo do espirômetro"><button type="button" data-modelo="contec-sp80b" data-modelo3d="contec-sp80b" aria-pressed="true">Contec SP80B</button><button type="button" data-modelo="mir-minispir" data-modelo3d="mir-minispir" aria-pressed="false">MIR Minispir</button></div><p class="medidas" aria-label="Medidas: 16 × 6,5 × 4,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>16 × 6,5 × 4,5 cm</span></p><a href="https://www.inovaequip.com.br/comodato-equipamentos-medicos-espirometria"><span class="corpo"><span class="o-nome">Espirômetro</span><span class="o-mod">Capacidade pulmonar, muito usada em exames ocupacionais.</span><span class="ver">Ver o aparelho →</span></span></a></li><li class="card"><div class="foto" data-foto data-modelo3d="contec-tlc9824"><div class="incl"><img src="fotos/contec-tlc9824/foto.webp" alt="Holter 24 horas" width="960" height="720" loading="lazy" decoding="async"></div></div><div class="modelos"><span class="modelo-nome">Contec TLC9824</span></div><p class="medidas" aria-label="Medidas: 11,1 × 6,1 × 2,5 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>11,1 × 6,1 × 2,5 cm</span></p><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-holter24horas"><span class="corpo"><span class="o-nome">Holter 24 horas</span><span class="o-mod">O ritmo do coração por 24 horas.</span><span class="ver">Ver o aparelho →</span></span></a></li><li class="card"><div class="foto" data-foto data-modelo3d="contec-abpm50"><div class="incl"><img src="fotos/contec-abpm50/foto.webp" alt="MAPA 24 horas" width="960" height="720" loading="lazy" decoding="async"></div></div><div class="modelos"><span class="modelo-nome">Contec ABPM50</span></div><p class="medidas" aria-label="Medidas: 12,8 × 6,9 × 3,6 cm"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>12,8 × 6,9 × 3,6 cm</span></p><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dico-mapa24hrs"><span class="corpo"><span class="o-nome">MAPA 24 horas</span><span class="o-mod">A pressão acompanhada por 24 horas.</span><span class="ver">Ver o aparelho →</span></span></a></li><li class="card"><div class="foto" data-foto data-modelo3d="contec-kt88"><div class="incl"><img src="fotos/contec-kt88/foto.webp" alt="Eletroencefalógrafo" width="960" height="720" loading="lazy" decoding="async"></div></div><div class="modelos" role="group" aria-label="Modelo do eletroencefalógrafo"><button type="button" data-modelo="contec-kt88" data-modelo3d="contec-kt88" aria-pressed="true">Contec KT88</button><button type="button" data-modelo="vertex-sc823" data-modelo3d="vertex-sc823" aria-pressed="false">Vertex SC823</button></div><p class="medidas" aria-label="Medidas: 18,6 × 13,5 cm (frente)"><svg viewBox="0 0 24 12" aria-hidden="true"><rect x="1" y="2" width="22" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 2v3M9 2v4M13 2v3M17 2v4M21 2v3" stroke="currentColor" stroke-width="1.2"/></svg><span>18,6 × 13,5 cm (frente)</span></p><a href="https://www.inovaequip.com.br/comodato-equipamentos-m%C3%A9dicos-eletroencefalograma"><span class="corpo"><span class="o-nome">Eletroencefalógrafo</span><span class="o-mod">A atividade elétrica do cérebro.</span><span class="ver">Ver o aparelho →</span></span></a></li></ul><!-- cards3d:inicio --><style>
+.card>.foto{aspect-ratio:1/1;border-bottom:1px solid var(--linha)}
+.modelo-foto.foto{aspect-ratio:4/3;align-self:start}
+li.card{display:flex;flex-direction:column}
+.card>a{height:auto;flex:1}
+.card>.modelos{gap:4px;padding:10px 8px 0;min-height:40px}
+.card>.modelos button{font-size:11.5px;min-height:30px;padding:0 7px}
+.card>.modelos .modelo-nome{font-size:12.5px;font-weight:700;color:var(--suave);padding:0 6px}
+.card>.medidas{display:flex;align-items:center;gap:6px;margin:0;padding:4px 14px 0;font-size:12px;line-height:1.3;color:var(--suave);font-variant-numeric:tabular-nums}
+.medidas svg{width:18px;height:9px;flex:none}
+.card .corpo{padding-top:12px}
+.card .selo3d,.card .cmp3d,.qs-vitrine .cmp3d{font-size:11px;padding:5px 7px;top:8px}
+.card .selo3d{right:7px}.card .cmp3d{left:7px}
+@media (min-width:861px){.outros-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+@media (max-width:560px){.outros-grid{grid-template-columns:1fr}.card>.foto{aspect-ratio:4/3}.card .corpo{padding:12px 16px 16px}}
+@media (min-width:861px){.seg-ap.n5{grid-template-columns:repeat(6,1fr);gap:20px}.seg-ap.n5>.card{grid-column:span 2}.seg-ap.n5>.card:nth-child(4){grid-column:2/4}.seg-ap.n5>.card:nth-child(5){grid-column:4/6}}
+.card>.modelos .modelo-nome{min-height:30px;display:inline-flex;align-items:center}
+.qs-vitrine{position:relative}
+.qs-vitrine figure{padding:0 0 8px;overflow:hidden;background:#fff;border:1px solid var(--linha)}
+.qs-vitrine .foto{width:100%;aspect-ratio:1/1}
+.qs-vitrine .selo3d{display:none}
+.qs-vitrine .cmp3d{left:50%;top:6px;transform:translateX(-50%);white-space:nowrap;font-size:10.5px;padding:4px 6px}
+.qs-vitrine figcaption{margin-top:auto}
+.qs-vitrine figcaption a{color:inherit;text-decoration:none}.qs-vitrine figcaption a:hover{text-decoration:underline}
+/* números de Quem somos: em celular estreito o texto quebra em vez de sair da tela */
+@media (max-width:420px){.qs-numeros ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.qs-numeros b{white-space:normal;font-size:22px}}
+/* comparando: o aparelho cresce por cima da vitrine, sem mudar a altura da página */
+.qs-vitrine .foto.amplia{position:absolute;inset:0;z-index:5;width:auto;aspect-ratio:auto;border-radius:21px}
+.qs-vitrine .amplia .cmp3d{top:14px;font-size:13px;padding:8px 14px}
+</style><script>
+(function(){var MED={'contec-90a':'20,7 × 9,6 × 6,2 cm','ecafix-12s-pc':'16 × 7,6 × 3,9 cm','contec-sp80b':'16 × 6,5 × 4,5 cm','mir-minispir':'14,2 × 5 × 2,6 cm','contec-kt88':'18,6 × 13,5 cm (frente)','vertex-sc823':'19,4 × 11 × 6,8 cm','contec-tlc9824':'11,1 × 6,1 × 2,5 cm','contec-abpm50':'12,8 × 6,9 × 3,6 cm'};
+// troca de modelo dentro do cartão: foto de reserva e medidas (o 3D troca pelo visualizador)
+document.querySelectorAll('.card>.modelos[role="group"]').forEach(function(g){g.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var m=b.getAttribute('data-modelo'),c=g.parentNode,img=c.querySelector('.foto img'),md=c.querySelector('.medidas');
+  g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  img.src='fotos/'+m+'/foto.webp';img.alt=b.textContent;md.querySelector('span').textContent=MED[m];md.setAttribute('aria-label','Medidas: '+MED[m]);});});
+// vitrine de Quem somos: comparar amplia um aparelho por vez
+document.querySelectorAll('.qs-vitrine').forEach(function(v){v.addEventListener('click',function(e){var b=e.target.closest('.cmp3d');if(!b)return;
+  var on=b.getAttribute('aria-pressed')==='true';b.closest('.foto').classList.toggle('amplia',on);b.textContent=on?'Voltar para todos':'Comparar tamanho';});});
+// o visualizador 3D só carrega perto da tela, uma vez por página; sem WebGL ou com movimento reduzido ficam as fotos
+if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+window.addEventListener('DOMContentLoaded',function(){if(document.querySelector('.vitrine [data-modelo3d]'))return;
+  var io=new IntersectionObserver(function(es){if(!es.some(function(x){return x.isIntersecting;}))return;io.disconnect();
+    var s=document.createElement('script');s.src='visualizador3d.js';s.async=true;document.body.appendChild(s);},{rootMargin:'400px 0px'});
+  document.querySelectorAll('[data-foto][data-modelo3d]').forEach(function(f){io.observe(f);});});
+})();
+</script><!-- cards3d:fim -->
+  </div>
+</section>
+
+<section class="claro">
+  <div class="wrap">
+    <h2>Do envio à calibração, a InovaEquip cuida.</h2>
+    <div class="uf-passos"><div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="m10 12 1.5 1.5L14 11"/></svg></div><p><strong>Envio para Minas Gerais.</strong> O aparelho sai revisado da nossa base, em Itajaí.</p></div><div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></div><p><strong>Instalação e treinamento.</strong> Software funcionando e equipe pronta para o primeiro exame.</p></div><div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><p><strong>Calibração na sua clínica,</strong> todo ano, sem custo, com certificado rastreável.</p></div><div class="item"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><p><strong>Equipe de manutenção em Minas Gerais.</strong> Assistência técnica no contrato e cabos e eletrodos novos todo ano.</p></div></div>
+  </div>
+</section>
+
+<section id="cidades">
+  <div class="wrap">
+    <h2>Cidades que atendemos em Minas Gerais</h2>
+    <ul class="uf-cid"><li>Belo Horizonte<small>2.315.560 habitantes</small></li><li>Uberlândia<small>713.224 habitantes</small></li><li>Contagem<small>621.863 habitantes</small></li><li>Juiz de Fora<small>540.756 habitantes</small></li><li>Montes Claros<small>414.240 habitantes</small></li><li>Betim<small>411.846 habitantes</small></li><li>Uberaba<small>337.836 habitantes</small></li><li>Ribeirão das Neves<small>329.794 habitantes</small></li></ul>
+    <p class="uf-fonte">E os demais municípios de Minas Gerais. A capital reúne 11% da população do estado. Fonte: Censo 2022, IBGE.</p>
+    <h3 style="margin-top:34px">Atendemos também os estados vizinhos</h3>
+    <div class="uf-viz"><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/bahia">Bahia</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/distrito-federal">Distrito Federal</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/espirito-santo">Espírito Santo</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/goias">Goiás</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/mato-grosso-do-sul">Mato Grosso do Sul</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/rio-de-janeiro">Rio de Janeiro</a><a href="https://www.inovaequip.com.br/aluguel-de-equipamentos-medicos/sao-paulo">São Paulo</a><a href="https://www.inovaequip.com.br/" data-ir="onde-atendemos">Ver o mapa do Brasil</a></div>
+  </div>
+</section>
+
+<section id="perguntas">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq"><details><summary>Tem equipe de manutenção em Minas Gerais?</summary><p>Sim. Temos equipes de manutenção rodando em Minas Gerais, para calibração, assistência técnica e troca de periféricos na sua clínica.</p></details><details><summary>Vocês atendem o interior de Minas Gerais?</summary><p>Sim. Além de Belo Horizonte, atendemos cidades como Uberlândia, Contagem, Juiz de Fora, Montes Claros e Betim, e as demais do estado.</p></details><details><summary>A calibração é feita em Minas Gerais ou o aparelho precisa viajar?</summary><p>É feita dentro da sua clínica, em Minas Gerais, todo ano e sem custo, com certificado rastreável. O aparelho não precisa sair daí.</p></details><details><summary>Em quanto tempo o equipamento chega em Minas Gerais?</summary><p>Em até 15 dias úteis depois da assinatura do contrato, com software instalado e equipe treinada.</p></details><details><summary>E se o aparelho der problema?</summary><p>Você chama a nossa assistência técnica, que já está no contrato. Os periféricos, como cabos e eletrodos, também são renovados todo ano, sem custo.</p></details><details><summary>Quanto custa o aluguel?</summary><p>Depende de quais aparelhos e de quantos exames você faz. A proposta é feita sob medida. <a href="#proposta">Peça a sua</a></p></details></div>
+  </div>
+</section>
+
+<section class="fecha" id="proposta">
+  <div class="wrap fecha-grid">
+    <div>
+      <h2>Sua clínica em Minas Gerais com o aparelho funcionando.</h2>
+      <p class="lead">Conte quais exames você faz. A proposta é montada para a sua rotina.</p>
+      <div class="btns"><a class="btn btn-pri" href="#form-nome">Peça sua proposta</a><a class="btn btn-sec" href="https://wa.me/554731704341?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20de%20Minas%20Gerais%20do%20site%20da%20InovaEquip%20e%20quero%20uma%20proposta%20de%20comodato." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Falar no WhatsApp</a></div>
+    </div>
+    <form id="form-proposta" novalidate>
+      <h3>Peça sua proposta</h3>
+      <p class="nota">Ao enviar, abrimos o WhatsApp do nosso comercial com os seus dados já escritos. É só tocar em enviar.</p>
+      <div class="campo"><label for="form-nome">Nome</label><input id="form-nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="form-clinica">Clínica</label><input id="form-clinica" name="clinica" autocomplete="organization" required></div>
+      <div class="campo"><label for="form-cidade">Cidade</label><input id="form-cidade" name="cidade" autocomplete="address-level2" required></div>
+      <div class="campo"><label for="form-whats">WhatsApp</label><input id="form-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></div>
+      <fieldset>
+        <legend>Aparelhos de interesse</legend>
+        <div class="chips"><label><input type="checkbox" name="aparelhos" value="ECG">ECG</label><label><input type="checkbox" name="aparelhos" value="Espirometria">Espirometria</label><label><input type="checkbox" name="aparelhos" value="Holter">Holter</label><label><input type="checkbox" name="aparelhos" value="MAPA">MAPA</label><label><input type="checkbox" name="aparelhos" value="EEG">EEG</label></div>
+      </fieldset>
+      <button class="btn btn-pri" type="submit">Peça sua proposta</button>
+      <p class="ok" id="form-ok" role="status" aria-live="polite">Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.</p>
+    </form>
+  </div>
+</section>
+
+</main><script>
+if(location.protocol==='file:'){document.querySelectorAll('a[data-local]').forEach(function(a){a.setAttribute('href',a.getAttribute('data-local'));});}
+document.querySelectorAll(".menu-cel a.mc").forEach(function(a){a.addEventListener("click",function(){a.closest("details").removeAttribute("open")})});
+// formulário: confere os obrigatórios, monta a mensagem e abre o WhatsApp do comercial (sem servidor)
+(function(){var f=document.getElementById('form-proposta');if(!f)return;var ok=document.getElementById('form-ok'),ORIGEM='página de Minas Gerais',NUM='554731704341';
+  function rot(el){var l=el.id&&f.querySelector('label[for="'+el.id+'"]');return l?l.textContent.trim():(el.name||'');}
+  function aviso(t,erro,url){ok.className='ok'+(erro?' erro':'');ok.textContent=t;if(url){ok.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Se não abriu, toque aqui.';ok.appendChild(a);}ok.style.display='block';}
+  f.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true'&&e.target.value.trim())e.target.setAttribute('aria-invalid','false');});
+  f.addEventListener('submit',function(e){e.preventDefault();var primeiro=null;
+    [].slice.call(f.querySelectorAll('[required]')).forEach(function(c){var v=c.value.trim(),ruim=!v||(c.type==='tel'&&v.replace(/\D/g,'').length<10);c.setAttribute('aria-invalid',ruim?'true':'false');if(ruim&&!primeiro)primeiro=c;});
+    if(primeiro){aviso('Preencha '+rot(primeiro).toLowerCase()+(primeiro.type==='tel'?' com DDD':'')+' para enviar.',true);primeiro.focus();return;}
+    var linhas=['Olá! Quero uma proposta de comodato. Enviei pelo formulário da '+ORIGEM+' do site da InovaEquip.',''];
+    [].slice.call(f.querySelectorAll('input:not([type=checkbox]):not([type=radio]),select,textarea')).forEach(function(c){var v=c.value.trim();if(v)linhas.push(rot(c)+': '+v);});
+    [].slice.call(f.querySelectorAll('fieldset')).forEach(function(fs){var m=[].slice.call(fs.querySelectorAll('input:checked')).map(function(i){return i.value;});var lg=fs.querySelector('legend');linhas.push((lg?lg.textContent.trim():'Opções')+': '+(m.length?m.join(', '):'a definir'));});
+    var url='https://wa.me/'+NUM+'?text='+encodeURIComponent(linhas.join('\n'));
+    var w=window.open(url,'_blank');if(w){try{w.opener=null;}catch(x){}}else{location.href=url;}
+    aviso('Pronto! Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.',false,url);});
+})();
+
+(function(){var g=document.getElementById('uf-vans');if(!g)return;var VEL=16,P=[[345.2, 269.8], [154.1, 229.4], [339.8, 269.0], [366.8, 354.7], [346.5, 118.5], [334.7, 271.9], [169.6, 254.9], [340.3, 264.1]];function criaVan(pai,pts,esc,ini){var NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'g');g.setAttribute('class','van');
+  g.innerHTML='<g class="c"><path d="M-13 -7a3 3 0 0 1 3-3H4v3h5.5L14 -1.500V6H-13z" fill="#23704A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 -4.500h2.700L11.500 -.800H6z" fill="#fff"/><g transform="translate(-10.500 -8.500) scale(.52)" fill="#fff"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g><circle cx="-6.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/><circle cx="7.500" cy="6" r="3" fill="#2E3236" stroke="#fff" stroke-width="1.300"/></g><g class="selo" transform="translate(0 -21)"><circle r="9.500" fill="#fff" stroke="#23704A" stroke-width="2"/><g class="gira"><g transform="translate(-6.200 -6.200) scale(.52)" fill="#23704A"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></g></g>';pai.appendChild(g);
+  var c=g.firstChild,a=ini%pts.length,b=a,q=1,d=1,t=Math.random()*2200,v={g:g,esc:esc};
+  function poe(x,y){g.setAttribute('transform','translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+v.esc+')');}
+  v.anda=function(dt){t-=dt;if(q>=1){if(t>0){poe(pts[a][0],pts[a][1]);return;}
+      if(pts.length<2)return;do{b=Math.floor(Math.random()*pts.length);}while(b===a);q=0;d=Math.max(1800,Math.hypot(pts[b][0]-pts[a][0],pts[b][1]-pts[a][1])*VEL);
+      g.classList.remove('para');c.setAttribute('transform',pts[b][0]<pts[a][0]?'scale(-1 1)':'');}
+    q=Math.min(1,q+dt/d);var e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;poe(pts[a][0]+(pts[b][0]-pts[a][0])*e,pts[a][1]+(pts[b][1]-pts[a][1])*e);
+    if(q>=1){a=b;t=1600+Math.random()*2200;g.classList.add('para');}};
+  poe(pts[a][0],pts[a][1]);g.classList.add('para');return v;}
+var vs=[criaVan(g,P,1.7,0),criaVan(g,P,1.7,Math.min(3,P.length-1))];
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+var vivo=false,u=0;function q(ag){if(!vivo)return;var dt=Math.min(50,ag-(u||ag));u=ag;vs.forEach(function(v){v.anda(dt);});requestAnimationFrame(q);}
+new IntersectionObserver(function(es){var on=es[0].isIntersecting;if(on&&!vivo){vivo=true;u=0;requestAnimationFrame(q);}else if(!on)vivo=false;}).observe(g.ownerSVGElement);
+})();
+</script><script>
+// Dentro do Wix o bloco não rola nem troca a página sozinho: pede ao Wix
+// ({inovaequip:'rolar', y} e {inovaequip:'abrir', url}; código das páginas no Wix).
+function avisaWix(m){try{window.parent.postMessage(m,'*');}catch(_){}}
+function vaiPara(id){var el=id==='topo'?document.body.firstElementChild:document.getElementById(id);if(!el)return false;
+  window.__ultimoIr={id:id,t:Date.now()};
+  var y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY)-(el.matches('.leitura h2')?56:8));
+  avisaWix({inovaequip:'rolar',y:y});try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(_){}
+  if(id==='form-nome'||id==='proposta'){var n=document.getElementById('form-nome');if(n)setTimeout(function(){n.focus({preventScroll:true});},900);}
+  return true;}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href');
+  if(h.charAt(0)==='#'){if(vaiPara(h.slice(1)))e.preventDefault();return;}
+  if(!/(^|\.)inovaequip\.com\.br$/.test(a.hostname))return;
+  e.preventDefault();
+  var id=a.getAttribute('data-ir')||'';
+  if(id){try{localStorage.setItem('inovaequip-ir',JSON.stringify({id:id,t:Date.now()}));}catch(_){}}
+  avisaWix({inovaequip:'abrir',url:a.href.split('#')[0]});});
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.inovaequip==='ir'&&d.id)vaiPara(d.id);});
+try{var q=new URLSearchParams(location.search).get('ir');if(q)setTimeout(function(){vaiPara(q);},1500);}catch(_){}
+// perguntas: uma aberta por vez (a altura do bloco no Wix é fixa)
+document.querySelectorAll('#perguntas details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('#perguntas details[open]').forEach(function(o){if(o!==d)o.removeAttribute('open');});});});
+// tamanho: o Wix dá ao bloco uma altura fixa; no celular desenha com 320 px e amplia (zoom 0,82 desfaz);
+// em janela estreita o bloco diminui até caber; o que sobra no fim fica na cor do fim da página.
+(function(){
+  var teste=new URLSearchParams(location.search).get('altura');
+  if(window===window.top&&!teste)return;
+  var raiz=document.documentElement,main=document.getElementById('topo'),ench=document.createElement('div');
+  var ult=main.lastElementChild;ench.setAttribute('aria-hidden','true');
+  var est=ult&&getComputedStyle(ult),cor=est?est.backgroundColor:'#fff',grad=est&&est.backgroundImage.match(/rgba?\([^)]*\)/g);
+  if(grad)cor=grad[grad.length-1]; // fim em degradê: a sobra segue a última cor, nunca branca
+  ench.style.cssText='height:0;background:'+cor;ench.style.position='relative';ench.style.marginTop='-2px';main.after(ench);
+  var z=1,larg=0;
+  function H(){return teste?+teste:window.innerHeight;}
+  function alto(){return main.getBoundingClientRect().height;}
+  function poe(v){z=Math.round(v*1000)/1000;raiz.style.zoom=z;}
+  // guarda, dentro da seção de perguntas, o espaço da maior resposta: abrir uma pergunta não empurra o resto
+  function reserva(){var s=document.getElementById('perguntas');if(!s)return;var ds=[].slice.call(s.querySelectorAll('details')),ab=ds.filter(function(d){return d.open;}),m=0;
+    s.style.minHeight='';ds.forEach(function(d){d.open=false;});
+    ds.forEach(function(d){d.open=true;m=Math.max(m,s.offsetHeight);d.open=false;});
+    ab.forEach(function(d){d.open=true;});s.style.minHeight=m+'px';}
+  // páginas de estado: a altura no Wix é uma só para os 27; a sobra vira respiro entre as seções, não um vão no fim
+  var secs=document.body.hasAttribute('data-espalha')?[].slice.call(main.querySelectorAll('section')).slice(1):[];
+  function limpa(){secs.forEach(function(x){x.style.paddingTop=x.style.paddingBottom='';});}
+  function espalha(h){var f=(h-alto()-40)/z/secs.length/2;if(!(f>0))return;
+    secs.forEach(function(x){var c=getComputedStyle(x),a=parseFloat(c.paddingTop),b=parseFloat(c.paddingBottom);x.style.paddingTop=a+f+'px';x.style.paddingBottom=b+f+'px';});}
+  function ajusta(tudo){var h=H();if(!h)return;var z0=z;
+    if(tudo){larg=window.innerWidth;limpa();poe(larg<=480?0.82:1);reserva();while(alto()>h-60&&z>0.62){poe(z-0.005);reserva();}if(secs.length)espalha(h);}
+    else{while(alto()>h&&z>0.62)poe(z-0.005);}
+    ench.style.height=Math.max(0,(h-alto()+1)/z)+'px';
+    var u=window.__ultimoIr;if(z!==z0&&u&&Date.now()-u.t<10000)vaiPara(u.id);}
+  ajusta(true);
+  window.addEventListener('load',function(){ajusta(true);});
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){ajusta(window.innerWidth!==larg);},150);});
+  try{new ResizeObserver(function(){requestAnimationFrame(function(){ajusta(false);});}).observe(main);}catch(_){}
+})();
+avisaWix({inovaequip:'pronto'});
+</script></body></html>
